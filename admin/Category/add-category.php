@@ -19,7 +19,7 @@ if(is_post()){
         $stm = $_db->prepare('SELECT COUNT(*) FROM category WHERE name =?');
         $stm->execute([$_name]);
         if($stm->fetchColumn() > 0 ){
-        $_err['name'] = 'Cannot create a same name before ';
+        $_err['name'] = 'Cannot create a same name before';
         }
     }
 

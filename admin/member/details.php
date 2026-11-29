@@ -45,7 +45,7 @@ include '../../admin_header.php';
     <h3 class="email-u">
         <?= encode($u->email)?>
     </h3>
-
+    <?php if($borrow_record):?>
     <table>
         <tr>
             <th>Borrow Id</th>
@@ -56,21 +56,22 @@ include '../../admin_header.php';
             <th>Status</th>
             <th>Fine </th>
         </tr>
-    </table>
+  
 
-    <?php if($borrow_record):?>
+        
         <?php foreach($borrow_record as $b):?>
-            <td> <?= encode($b->borrowing_id) ?></td>
-            <td> <?= encode($b->book_id) ?></td>
-            <td> <?= encode($b->borrow_date) ?></td>
-            <td> <?= encode($b->due_date) ?></td>
-            <td> <?= encode($b->return_date) ?></td>
-            <td> <?= encode($b->status) ?></td>
-            <td> <?= encode($b->fine_amount) ?></td>
-        <?php endforeach;?>
-    <?php else: ?>
-        <p>This member has no borrow yet</p>
-    <?php endif?>
+                <td> <?= encode($b->borrowing_id) ?></td>
+                <td> <?= encode($b->book_id) ?></td>
+                <td> <?= encode($b->borrow_date) ?></td>
+                <td> <?= encode($b->due_date) ?></td>
+                <td> <?= encode($b->return_date) ?></td>
+                <td> <?= encode($b->status) ?></td>
+                <td> <?= encode($b->fine_amount) ?></td>
+            <?php endforeach;?>
+        <?php else: ?>
+            <p>This member has no borrow yet</p>
+        <?php endif?>
+    </table>
 
     </div>
 </form>

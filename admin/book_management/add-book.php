@@ -20,6 +20,14 @@ if(is_post()){
         $_err['title'] = 'Required';
     }else if(strlen($_title) > 100){
         $_err['title'] = 'Not more then 100 character';
+    }else{
+        $stm = $_db->prepare('SELECT COUNT(*) FROM book WHERE title=?');
+        $stm->execute([$_title]);
+
+        if($stm->fetchColumn() > 0){
+            $_err['title'] = 'Cannot create a same title name';
+        }
+
     }
 
     if($_author == ''){

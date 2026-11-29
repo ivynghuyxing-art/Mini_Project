@@ -21,6 +21,11 @@ include '../../admin_header.php';
 ?>
 
 <form>
+    <div class="admin-borrow-managment">
+        <h1>Borrow management</h1>
+
+        <p>All the borrow record from member</p>
+    </div>
     <div class="borrow-card">
         <?php if($borrows):?>
             <?php foreach($borrows as $row): ?>

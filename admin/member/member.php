@@ -12,6 +12,11 @@ $u = $stm->fetchAll();
 ?>
 
 <form>
+    <div class="admin-member-management">
+        <h1>Member management</h1>
+
+        <p>View all the member detail</p>
+    </div>
     <div class="member-card">
         <?php if($u):?>
             <table class="member-table">
