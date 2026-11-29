@@ -38,6 +38,7 @@ $inventory_books = [];
 
 //total member 
 $total_members = 0;
+$active_members=0;
 $members=[];
 
 //fine
@@ -59,10 +60,10 @@ $details_headers =[];
 $details_rows = [];
 
 $record_per_page = 5;
-$page = (int)post('page',1);
+$borrowing_page = (int)post('borrowing_page',1);
 
-if($page<1){
-    $page = 1;
+if($borrowing_page<1){
+    $borrowing_page = 1;
 }
 
 $chart_period = post('chart_period','daily');
@@ -104,18 +105,18 @@ if($report_type === 'borrowing'){
     ];
 
     //borrowing details 
-    $stm = $_db->prepare("SELECT bor.borrowing_id, bk.title,bor.borrow_date, bor.due_date,bor.return_date, bor.status FROM borrowing bor JOIN book bk ON bk.book_id = bor.book_id WHERE bor.borrow_date >=? AND bor.borrow_date <= CURDATE() ORDER BY bor.borrow_date DESC");
-    $stm ->execute([$start_date]);
+    $stm = $_db->prepare("SELECT bk.book_id,bk.title,(SELECT COUNT(*) FROM borrowing bor WHERE bor.book_id = bk.book_id AND bor.status ='RETURN' AND bor.borrow_date >=? AND bor.borrow_date <= CURDATE()) AS returned,(SELECT COUNT(*) FROM borrowing bor WHERE bor.book_id = bk.book_id AND bor.borrow_date >=? AND bor.borrow_date <= CURDATE()) AS total_borrowing,(SELECT COUNT(*) FROM borrowing bor WHERE bor.book_id = bk.book_id AND bor.status ='APPROVAL' AND bor.due_date >= CURDATE() AND bor.borrow_date >=? AND bor.borrow_date <= CURDATE()) AS currently_borrowed FROM book bk ORDER BY bk.book_id ASC");
+    $stm ->execute([$start_date,$start_date,$start_date]);
     $borrowings=$stm->fetchAll();
 
-    $details_headers=['Borrowing ID','Book Title','Borrow Date','Due Date','Return Date','Status'];
-    foreach($borrowings as $borrowing){
+    $details_headers=['Book ID','Book Title','Returned','Total Borrowing','Currently Borrowed'];
+    foreach($borrowings as $index => $borrowing){
         $details_rows[]=[
-            $borrowing->borrowing_id,
+            $index +1,
             $borrowing->title,
-            $borrowing->due_date,
-            ($borrowing->return_date && $borrowing->return_date != '0000-00-00')?$borrowing->return_date :'Not Returned',
-            $borrowing->status
+            $borrowing->returned,
+            $borrowing->total_borrowing,
+            $borrowing->currently_borrowed
         ];
     }
 
@@ -175,9 +176,9 @@ if($report_type === 'borrowing'){
 
     $details_headers=['Book ID','Book Title','Total Quantity','Available Quantity'];
 
-    foreach($inventory_books as $book){
+    foreach($inventory_books as $index => $book){
         $details_rows[]=[
-            $book->book_id,
+            $index +1,
             $book->title,
             $book->quantity,
             $book->available_quantity
@@ -199,16 +200,24 @@ if($report_type === 'borrowing'){
 
 //member report
 elseif($report_type === 'member'){
+
+//total member
     $stm = $_db->prepare("SELECT COUNT(*) FROM user");
     $stm -> execute();
     $total_members = $stm->fetchColumn();
 
+//active member
+    $stm = $_db -> prepare("SELECT COUNT(*) FROM user WHERE valid =1");
+    $stm -> execute();
+    $active_members = $stm -> fetchColumn();
+
     $statistics =[
-        ['Total Members',$total_members,'👥']
+        ['Total Members',$total_members,'👥'],
+        ['Active Members',$active_members,'🟢']
     ];
 
     //member details
-    $stm = $_db->prepare("SELECT user_id,username,email,role,valid,email_verified FROM user ORDER BY user_id DESC");
+    $stm = $_db->prepare("SELECT user_id,username,email,role,valid,email_verified FROM user ORDER BY user_id ASC");
     $stm ->execute();
     $members = $stm->fetchAll();
 
@@ -221,9 +230,9 @@ elseif($report_type === 'member'){
         'Email Verification'
     ];
 
-    foreach ($members as $member){
+    foreach ($members as $index=> $member){
         $details_rows[]=[
-            $member->user_id,
+            $index+1,
             $member->username,
             $member->email,
             ucfirst($member->role),
@@ -239,15 +248,15 @@ elseif($report_type === 'member'){
 //fine report
 
 
-$total_records = count($details_rows);
-$total_pages = max(1,(int)ceil($total_records/$record_per_page));
+$total_borrowing_records = count($details_rows);
+$total_borrowing_pages = max(1,(int)ceil($total_borrowing_records/$record_per_page));
 
-if($page > $total_pages){
-    $page = $total_pages;
+if($borrowing_page > $total_borrowing_pages){
+    $borrowing_page = $total_borrowing_pages;
 }
-$offset = ($page -1) * $record_per_page;
+$borrowing_offset = ($borrowing_page -1) * $record_per_page;
 
-$details_rows = array_slice($details_rows,$offset,$record_per_page);
+$details_rows = array_slice($details_rows,$borrowing_offset,$record_per_page);
 //Chart titles
 $chart_titles =[
     'borrowing' => 'Borrowing Trends',
@@ -371,28 +380,52 @@ include '../../admin_header.php';
                 <table class ="report-table">
                     <thead>
                         <tr>
-                            <th>Borrowing ID </th>
-                            <th> Book Title </th>
-                            <th>Borrow Date</th>
-                            <th>Due Date</th>
-                            <th>Return Date</th>
-                            <th>Status</th>
+                            <?php foreach($details_headers as $header):?>
+                                <th><?= encode($header) ?></th>
+                            <?php endforeach;?>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <?php foreach ($borrowings as $borrowing): ?>
+                       <?php if (!empty($details_rows)):?>
+                            <?php foreach($details_rows as $row):?>
+                                <tr>
+                                    <?php foreach ($row as $value):?>
+                                        <td><?= encode((string)($value ?? '')) ?></td>
+                                    <?php endforeach;?>
+                                </tr>
+                            <?php endforeach;?>
+                        <?php else:?>
                             <tr>
-                                <td><?= encode($borrowing->borrowing_id) ?></td>
-                                <td><?= encode($borrowing->title) ?></td>
-                                <td><?= encode($borrowing->borrow_date) ?></td>
-                                <td><?= encode($borrowing->due_date) ?></td>
-                                <td><?= ($borrowing->return_date && $borrowing->return_date != '0000-00-00')?encode($borrowing->return_date):"Not Returned" ?></td>
-                                <td><?= encode($borrowing->status) ?></td>
+                                <td colspan="<?= count($details_headers) ?>">
+                                    No record found.
+                                </td>
                             </tr>
-                        <?php endforeach; ?>
+                        <?php endif;?>
                     </tbody>
                 </table>
+                    
+                <?php if ($total_borrowing_records > 0): ?>
+                        <div class = "pagination">
+                            <span class ="page-info">
+                                Showing <?= $borrowing_offset +1; ?> - <?= min($borrowing_offset + $record_per_page,$total_borrowing_records); ?> of <?= $total_borrowing_records; ?> records
+                            </span>
+
+                            <form method ="POST" class="pagination-form">
+                                <input type = "hidden" name="report_type" value ="<?= encode($report_type); ?>">
+                                <input type = "hidden" name="date_range" value ="<?= encode($date_range); ?>">
+                                <input type="hidden" name ="chart_period" value="<?= encode($chart_period); ?>">
+                                
+                                <?php if($borrowing_page >1):?>
+                                    <button type ="submit" name="borrowing_page" value ="<?= $borrowing_page -1; ?>" class = "page-btn"> Previous</button>
+                                 <?php endif;?>
+                                    <span class = "page-info">Page<?= $borrowing_page; ?> of <?= $total_borrowing_pages ?> </span>
+                                <?php if ($borrowing_page < $total_borrowing_pages):?>
+                                    <button type ="submit" name ="borrowing_page" value ="<?= $borrowing_page +1; ?>" class = "page-btn">Next</button>
+                                <?php endif;?>
+                            </form>
+                        </div>
+                    <?php endif;?>
             </div>
     </div>
 </div>
