@@ -15,7 +15,13 @@ $message = temp('info');
 ?>
 
 <form method="post" enctype="multipart/form-data">
+    <div class="admin-category-management">
+            <h1>Category management</h1>
+
+            <p>Add and view the categories </p>
+    </div>
     <div class="home-cat-card">
+
         <?php if($message):?>
             <div class="success-message">
                 <?= encode($message) ?>

@@ -1326,7 +1326,7 @@ body {
 ===========================*/
 .home-cat-card{
     text-align: center;
-    margin: 150px auto 0px;
+    margin: 10px auto 0px;
     margin-right:120px ;
     box-sizing: border-box;
     border-radius: 10px;
@@ -1335,6 +1335,14 @@ body {
     height: 300px;
     background-color:rgb(210, 210, 210);
     border: #000 solid 1px;
+}
+.admin-category-management{
+    max-width: 900px;
+    margin: 100px auto 40px !important;
+    margin-left: 290px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
 }
 .home-cat-card table{
     width: 100%;
@@ -1404,7 +1412,15 @@ body {
     
     max-width: 800px;     
     margin-left:270px;
-    margin-top:100px ;
+    margin-top:10px ;
+}
+.admin-borrow-managment{
+    max-width: 900px;
+    margin: 100px auto 40px !important;
+    margin-left: 290px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
 }
 .borrow-card .books {
     display: contents;
@@ -1910,12 +1926,13 @@ body {
 ========================*/
 .member-card{
     text-align: center;
-    margin: 130px auto 0;
+    margin: 5px auto 0;
     box-sizing: border-box;
-    border-radius: 5px;
+    border-radius: 7px;
     padding: 20px;
     width: 600px;
     height: 400px;
+    margin-right: 120px;
 }
 .member-card table{
     width: 100%;
@@ -1946,6 +1963,14 @@ body {
     height: 60px;
     object-fit: cover;
     
+}
+.admin-member-management{
+    max-width: 900px;
+    margin: 100px auto 40px !important;
+    margin-left: 290px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
 }
 
 /* =========================================
@@ -2143,6 +2168,7 @@ body {
     color: #ffffff;
     border-color: #532fb6;
 }
+
 /* =========================================
    BOOK GRID
 ========================================= */
@@ -3305,6 +3331,12 @@ body {
     color: #ffffff;
     border-color: #532fb6;
 }
+
+.add-book-card-cat .err{
+    font-weight:10px ;
+    color: #dc2626;
+    margin-top: 10px;
+}
 /*==================================
             Category Update       
 ===================================*/
@@ -3991,7 +4023,7 @@ body {
 }
 
 .error-message {
-    background: #ffe7e7;
+    bakground: #ffe7e7;
     color: #dc2626;
 }
 
@@ -4818,17 +4850,22 @@ body {
 
 .u-card table{
     width: 100%;
-    border-collapse: collapse;
-    
-    
+    border-collapse: separate;
+    border-spacing: 1px;
 }
-.u-card th, td{
+
+.u-card tr {
+    display: table-row;
+}
+
+.u-card th,td{
     padding: 12px 10px;
-    text-align: left;
     border-bottom: 1px solid #eeeeee;
     font-size: 14px;
+    text-align: center;
     padding: 12px 10px;
 }
+
 .u-card th{
     color: #293b70;
     background: #f5f6fa;
