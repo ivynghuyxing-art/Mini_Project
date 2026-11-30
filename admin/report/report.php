@@ -211,9 +211,15 @@ elseif($report_type === 'member'){
     $stm -> execute();
     $active_members = $stm -> fetchColumn();
 
+//inactive members
+    $stm = $_db->prepare("SELECT COUNT(*) FROM user WHERE valid =0");
+    $stm -> execute();
+    $inactive_members = $stm -> fetchColumn();
+
     $statistics =[
         ['Total Members',$total_members,'👥'],
-        ['Active Members',$active_members,'🟢']
+        ['Active Members',$active_members,'🟢'],
+        ['Inactive Members',$inactive_members,'🔴']
     ];
 
     //member details
