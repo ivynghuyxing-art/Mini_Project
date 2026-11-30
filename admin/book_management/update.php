@@ -131,7 +131,12 @@ $_title = 'Update book detail';
 include '../../admin_header.php';
 ?>
 
+<main class="main-content">
+<div class="admin-update-book">
+    <h2>Update Book details</h2>
 
+    <p> Update the details </p>
+</div>
 <form method="post" enctype="multipart/form-data">
     <div class="add-book-card">
         <a href="/admin/book_management/read_book.php">Back to home</a>
@@ -183,6 +188,7 @@ include '../../admin_header.php';
     </div>
 
 </form>
+</main>
 <script>
     document.addEventListener('DOMContentLoaded', ()=>{
         const quantity = document.querySelector('input[name="quantity"]');

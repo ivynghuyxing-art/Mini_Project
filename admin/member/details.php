@@ -3,6 +3,8 @@ include '../../_base.php';
 
 $_id = req('user_id');
 $_err = [];
+
+auth(['admin']);
 $stm = $_db->prepare('SELECT username , email, profile_photo FROM user 
                     WHERE user_id = ?');
 $stm->execute([$_id]);
@@ -21,9 +23,10 @@ $email= $u->email;
 $profile_photo= $u->profile_photo;
 $photo = $u->profile_photo;
 
-
+$title = 'Member detail';
 include '../../admin_header.php';
 ?>
+<main class="main-content">
 <form method="post">
     <div class="u-card">
     <a href="/admin/member/member.php">Back member page</a>
@@ -75,7 +78,7 @@ include '../../admin_header.php';
 
     </div>
 </form>
-
+        </main>
 <?php 
 include '../../_footer.php';
 ?>

@@ -50,6 +50,12 @@ if(is_post()){
 $_title = ' Update Category';
 include '../../admin_header.php';
 ?>
+<main class="main-content">
+    <div class="admin-category-management">
+         <h2>Update category name </h2>
+    </div>
+   
+
 
 <form method="post" enctype="multipart/form-data">
     <div class="cat-update-card">
@@ -65,7 +71,7 @@ include '../../admin_header.php';
 
 
 </form>
-
+</main>
 <?php  
 include '../../_footer.php';
 ?>

@@ -88,7 +88,10 @@ $_title = 'Add book';
 include '../../admin_header.php';
 
 ?>
-
+<main class="main-content">
+    <div class="admin-book-management">
+        <h2>Book management</h2>
+    </div>
 <form method="post" enctype="multipart/form-data">
     <div class="add-book-card">
         <a href="/admin/book_management/read_book.php">Back to home</a>
@@ -135,6 +138,7 @@ include '../../admin_header.php';
     </div>
 
 </form>
+</main>
 <script>
     document.addEventListener('DOMContentLoaded', ()=>{
         const quantity = document.querySelector('input[name="quantity"]');

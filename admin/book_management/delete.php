@@ -20,7 +20,7 @@ $stm->execute([$book_id]);
 $borrow_book = $stm->fetchColumn();
 
 if($borrow_book > 0 ){
-    temp('info', "Cannot deleted,book". ($book->title). "have member borrowed");
+    temp('info', "Cannot deleted, book ". ($book->title). " have member borrowed");
     redirect('/admin/book_management/read_book.php');
 }
 
@@ -47,6 +47,9 @@ $stm->execute([$book_id]);
 $id = $stm->fetchColumn();
 include '../../admin_header.php';
 ?>
+<main class="main-content">
+
+
 <form method="post">
     <div class="delete-card">
         <label>Delete</label>
@@ -66,6 +69,7 @@ include '../../admin_header.php';
 
     </div>
 </form>
+</main> 
 
 <?php 
 

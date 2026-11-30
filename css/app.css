@@ -871,7 +871,31 @@ body {
     border-radius: 10px;
     padding: 20px;
     width: 400px;
-    height: 300px;
+    height: 460px;
+}
+.tokenForm input[type="password"], [type ="text"]{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.tokenForm button{
+    margin-top: 15px;
+    margin-bottom: 10px;
+    padding: 8px 16px;
+    height: 30px;
+    width: 80px;
+    text-align: center;
+    border-radius: 5px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+.tokenForm button:hover{
+    background-color: #320ab3;
+    color: #ffffff;
+    border-color: #532fb6;
 }
 
 /*Update password*/
@@ -1327,7 +1351,7 @@ body {
 .home-cat-card{
     text-align: center;
     margin: 10px auto 0px;
-    margin-right:120px ;
+    margin-right:400px ;
     box-sizing: border-box;
     border-radius: 10px;
     padding: 20px;
@@ -1338,8 +1362,8 @@ body {
 }
 .admin-category-management{
     max-width: 900px;
-    margin: 100px auto 40px !important;
-    margin-left: 290px !important;
+    margin: 10px auto 40px !important;
+    margin-left: 10px !important;
     padding: 1px !important; 
     text-align: left;
     color: #252b40;
@@ -1404,20 +1428,19 @@ body {
 ========================*/
 .borrow-card{
     box-sizing: border-box;
-    border: 1px solid black;
     box-shadow: 2px 2px 3px rgb(205, 203, 203);
     border-radius: 10px;
     padding: 20px;
-    width: 90%;
+    width: 100%;
     
     max-width: 800px;     
-    margin-left:270px;
+    margin-left:100px;
     margin-top:10px ;
 }
 .admin-borrow-managment{
     max-width: 900px;
-    margin: 100px auto 40px !important;
-    margin-left: 290px !important;
+    margin: 20px auto 40px !important;
+    margin-left: 20px !important;
     padding: 1px !important; 
     text-align: left;
     color: #252b40;
@@ -1926,13 +1949,13 @@ body {
 ========================*/
 .member-card{
     text-align: center;
-    margin: 5px auto 0;
+    margin: 10px auto 0;
     box-sizing: border-box;
     border-radius: 7px;
     padding: 20px;
     width: 600px;
     height: 400px;
-    margin-right: 120px;
+    margin-right: 400px;
 }
 .member-card table{
     width: 100%;
@@ -1966,8 +1989,8 @@ body {
 }
 .admin-member-management{
     max-width: 900px;
-    margin: 100px auto 40px !important;
-    margin-left: 290px !important;
+    margin: 10px auto 40px !important;
+    margin-left: 20px !important;
     padding: 1px !important; 
     text-align: left;
     color: #252b40;
@@ -2118,7 +2141,7 @@ body {
 
 .add-book-card{
     max-width: 480px;
-    margin: 90px auto;
+    margin: 10px auto;
     padding: 24px 28px;
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -2168,6 +2191,24 @@ body {
     color: #ffffff;
     border-color: #532fb6;
 }
+.admin-update-book{
+    max-width: 900px;
+    margin: 5px auto 40px !important;
+    margin-left: 10px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
+
+.admin-book-management{
+    max-width: 900px;
+    margin: 5px auto 40px !important;
+    margin-left: 10px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
+
 
 /* =========================================
    BOOK GRID
@@ -2376,7 +2417,7 @@ body {
 .card-borrow-management{
     border: 2px solid #000000;
     border-radius: 5px;
-    margin: 130px auto 0;
+    margin: 20px auto 0;
     box-sizing: border-box;
     padding: 20px;
     width: 420px;
@@ -2444,6 +2485,15 @@ body {
 .card-borrow-management a{
     
     text-decoration: none;
+}
+
+.admin-update-borrowing{
+    max-width: 900px;
+    margin: 5px auto 40px !important;
+    margin-left: 5px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
 }
 /* =========================================
    Fine page header
@@ -3289,7 +3339,7 @@ body {
 ===================================*/
 .add-book-card-cat{
     text-align: center;
-    margin: 100px auto 0;
+    margin: 10px auto 0;
     box-sizing: border-box;
     border: 1px solid black;
     border-radius: 10px;
@@ -3337,9 +3387,22 @@ body {
     color: #dc2626;
     margin-top: 10px;
 }
+
+
+
 /*==================================
             Category Update       
 ===================================*/
+.cat-update-card{
+    text-align: center;
+    margin: 20px auto 0;
+    box-sizing: border-box;
+    border: 1px solid black;
+    border-radius: 10px;
+    padding: 20px;
+    width: 400px;
+    height: 300px;
+}
 .cat-update-card label{
     display: block;
     margin: 16px 0 6px;      
@@ -4805,7 +4868,7 @@ body {
     text-decoration: none;         
     cursor: pointer;
     transition: 0.3s;
-    margin-left: 600px;          
+    margin-left: 1000px;          
 }
 
 .btn-add-book:hover {
@@ -4818,8 +4881,8 @@ body {
 ===========================*/
 .u-card{
     text-align: center;
-    margin: 130px auto 0;
-    margin-right:140px;
+    margin: 100px auto 0;
+    margin-right:360px;
     box-sizing: border-box;
     border: 1px solid black;
     border-radius: 10px;
@@ -4858,12 +4921,12 @@ body {
     display: table-row;
 }
 
-.u-card th,td{
+.u-card th,
+.u-card td{
     padding: 12px 10px;
     border-bottom: 1px solid #eeeeee;
     font-size: 14px;
     text-align: center;
-    padding: 12px 10px;
 }
 
 .u-card th{

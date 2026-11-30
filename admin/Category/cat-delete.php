@@ -40,7 +40,7 @@ $id = $stm->fetchColumn();
 $_title = ' Delete Category';
 include '../../admin_header.php';
 ?>
-
+<main class="main-content">
 <form method="post" enctype="multipart/form-data">
     <div class="cat-delete-card">
         <p>
@@ -58,7 +58,7 @@ include '../../admin_header.php';
 
 
 </form>
-
+</main>
 <?php  
 include '../../_footer.php';
 ?>

@@ -85,7 +85,7 @@ $_title = 'Book ';
 include '../../admin_header.php';
 
 ?>
-<main class="admin-book-content-m">
+<main class="main-content">
 <form method="get" action="read_book.php">
     <div class="search-section">
         <input type="text" name="search" value="<?= encode($search_term ?? '') ?>" placeholder="Search by title, author, or genre" class="search-input">

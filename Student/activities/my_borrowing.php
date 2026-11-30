@@ -80,6 +80,7 @@ if(is_post()){
 include '../../_head.php';
 
 ?>
+<main class="main-content">
 
 <form method="post" enctype="multipart/form-data">
     <div class="borrow-card">
@@ -132,6 +133,7 @@ include '../../_head.php';
         </div>
     </div>
 </form>
+</main>
 <?php
 include '../../_footer.php';
 ?>

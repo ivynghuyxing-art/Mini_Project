@@ -36,6 +36,8 @@ if(is_post()){
 $_title = 'Add category';  
 include '../../admin_header.php';
 ?>
+<main class="main-content">
+
 
 <form method="post" enctype="multipart/form-data">
     <div class="display-message-cat">
@@ -56,7 +58,7 @@ include '../../admin_header.php';
     </div>
 
 </form>
-
+</main>
 <?php
  include '../../_footer.php';
 ?>

@@ -284,8 +284,12 @@ $borrows = $stm->fetch();
 
 include '../../admin_header.php';
 ?>
+<main class="main-content">
 
 <form method="post">
+    <div class="admin-update-borrowing">
+        <h2>Update borrowning book </h2>
+    </div>
 
     <div class="card-borrow-management">
 
@@ -386,7 +390,7 @@ include '../../admin_header.php';
     </div>
 
 </form>
-
+</main>
 <?php
 include '../../_footer.php';
 ?>
