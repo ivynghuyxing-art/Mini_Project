@@ -51,9 +51,12 @@ include '../../admin_header.php';
     <div class="display-message-cat">
         <h1>Add category</h1>
     </div>
-    <div class="add-book-card-cat">
-        <a href="/admin/Category/home-category.php">&lt;--- Back to home</a>
 
+    <div>
+        <a href="/admin/Category/home-category.php">&lt;--- Back to home</a>
+    </div>
+    <div class="add-book-card-cat">
+        
         <label for="name">Name</label>
         <?php html_text('name', 'maxlength="100"') ?>
         <?php err('name') ?>

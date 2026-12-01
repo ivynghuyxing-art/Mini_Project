@@ -27,9 +27,11 @@ $title = 'Member detail';
 include '../../admin_header.php';
 ?>
 <main class="main-content">
+    <div class="Back_button">
+        <a href="/admin/member/member.php">Back member page</a>
+    </div>
 <form method="post">
     <div class="u-card">
-    <a href="/admin/member/member.php">Back member page</a>
     <label for="photo">Photo</label>
     <?php if(!empty($u->profile_photo)): ?>
         <img src="/images/profile_pic/<?= encode($u->profile_photo)?>" alt="Profile photo" class="profile_picture">
@@ -63,13 +65,15 @@ include '../../admin_header.php';
 
         
         <?php foreach($borrow_record as $b):?>
+            <tr>
                 <td> <?= encode($b->borrowing_id) ?></td>
                 <td> <?= encode($b->book_id) ?></td>
                 <td> <?= encode($b->borrow_date) ?></td>
                 <td> <?= encode($b->due_date) ?></td>
-                <td> <?= encode($b->return_date) ?></td>
+                <td> <?= encode($b->return_date ?? 'Not returned')?></td>
                 <td> <?= encode($b->status) ?></td>
                 <td> <?= encode($b->fine_amount) ?></td>
+            </tr>
             <?php endforeach;?>
         <?php else: ?>
             <p>This member has no borrow yet</p>

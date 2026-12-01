@@ -44,7 +44,8 @@ include '../../admin_header.php';
 <form method="post" enctype="multipart/form-data">
     <div class="cat-delete-card">
         <p>
-            ID: <?= $id?>
+            ID: <strong><?= $id?></strong> <br>
+            
             Name: <?= encode($cat->name) ?><br>
 
             Are you sure deleting this category? 

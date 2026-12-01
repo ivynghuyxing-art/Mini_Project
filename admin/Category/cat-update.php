@@ -63,11 +63,12 @@ include '../../admin_header.php';
          <h2>Update category name </h2>
     </div>
    
-
+    <div>
+        <a href="/admin/Category/home-category.php">&lt;--- Back to home</a>
+    </div>
 
 <form method="post" enctype="multipart/form-data">
     <div class="cat-update-card">
-        <a href="/admin/Category/home-category.php"> &lt;--- Back category</a>
         <label for="name">Name</label>
         <?php html_text('name', 'maxlength=50') ?>
 

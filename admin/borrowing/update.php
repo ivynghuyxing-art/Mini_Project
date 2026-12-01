@@ -291,11 +291,14 @@ include '../../admin_header.php';
         <h2>Update borrowning book </h2>
     </div>
 
-    <div class="card-borrow-management">
-
+    <div>
         <a href="/admin/borrowing/borrowing.php">
             &lt;--- Borrow page
         </a>
+    </div>
+    <div class="card-borrow-management">
+
+      
 
         <label>User ID</label>
         <h3><?= encode($borrows->user_id) ?></h3>

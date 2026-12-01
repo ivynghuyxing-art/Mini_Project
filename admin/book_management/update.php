@@ -147,9 +147,13 @@ include '../../admin_header.php';
 
     <p> Update the details </p>
 </div>
+
+<div>
+    <a href="/admin/book_management/read_book.php">Back to home</a>
+</div>
 <form method="post" enctype="multipart/form-data">
     <div class="add-book-card">
-        <a href="/admin/book_management/read_book.php">Back to home</a>
+        
         <label for="image">Photo</label>
         <label class="upload" tabindex="0">
         <img id="profile_Preview" src="/images/Book_pic/<?= $photo ?>" alt="<?= $_title ?>">
