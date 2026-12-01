@@ -200,6 +200,14 @@ if($report_type === 'borrowing'){
 
 //member report
 elseif($report_type === 'member'){
+    // Member registration period
+    $member_period = post('member_period', '12');
+
+    $allowed_periods = ['12', '24', '36', 'all'];
+
+    if (!in_array($member_period, $allowed_periods, true)) {
+        $member_period = '12';
+    }
 
 //total member
     $stm = $_db->prepare("SELECT COUNT(*) FROM user");
@@ -216,14 +224,24 @@ elseif($report_type === 'member'){
     $stm -> execute();
     $inactive_members = $stm -> fetchColumn();
 
+//verified members
+    $stm = $_db->prepare("SELECT COUNT(*) FROM user WHERE email_verified = 1");
+    $stm ->execute();
+    $verified = $stm->fetchColumn();
+
+    //pie chart
+    $member_status_labels =['Active','Inactive','Verified'];
+    $member_status_values =[(int)$active_members,(int)$inactive_members,(int)$verified];
+
     $statistics =[
         ['Total Members',$total_members,'👥'],
         ['Active Members',$active_members,'🟢'],
-        ['Inactive Members',$inactive_members,'🔴']
+        ['Inactive Members',$inactive_members,'🔴'],
+        ['Verified Users',$verified,'✔️']
     ];
 
     //member details
-    $stm = $_db->prepare("SELECT user_id,username,email,role,valid,email_verified FROM user ORDER BY user_id ASC");
+    $stm = $_db->prepare("SELECT user_id,username,email,role,valid,email_verified,created_at FROM user ORDER BY user_id ASC");
     $stm ->execute();
     $members = $stm->fetchAll();
 
@@ -233,7 +251,8 @@ elseif($report_type === 'member'){
         'Email',
         'Role',
         'Account Status',
-        'Email Verification'
+        'Email Verification',
+        'Created At'
     ];
 
     foreach ($members as $index=> $member){
@@ -243,13 +262,42 @@ elseif($report_type === 'member'){
             $member->email,
             ucfirst($member->role),
             $member->valid ==1 ?'Active' :'Inactive',
-            $member -> email_verified ==1?'Verified' : 'Not Verified'
+            $member -> email_verified == 1?'Verified' : 'Not Verified',
+            $member -> created_at ? date('Y-m-d',strtotime($member->created_at)) : ''
         ];
     }
 
-    //member chart
-    $chart_labels = ['Total Members'];
-    $chart_values = [(int)$total_members];
+    $chart_labels=[];
+    $chart_values=[];
+//if period is all
+    if($member_period === 'all'){
+        $stm = $_db ->prepare("SELECT YEAR (created_at) AS period,COUNT(*) AS total_members FROM user WHERE created_at IS NOT NULL GROUP BY YEAR(created_at) ORDER BY period ASC");
+        $stm->execute();
+        $registration_trend = $stm->fetchAll(PDO::FETCH_KEY_PAIR);
+
+        //generate yearly chart
+        if(!empty($registration_trend)){
+            $first_year = (int)array_key_first($registration_trend);
+            $current_year = (int)date('Y');
+
+            for($year = $first_year; $year <= $current_year; $year++){
+                $chart_labels[] = (string)$year;
+                $chart_values[] = (int)($registration_trend[$year] ?? 0);
+            }
+        }
+}else{
+    $months = (int)$member_period;
+    $start_date = date('Y-m-01', strtotime('-'.($months-1).' months'));
+    $stm = $_db->prepare("SELECT DATE_FORMAT(created_at, '%Y-%m') AS period, COUNT(*) AS total_members FROM user WHERE created_at IS NOT NULL AND created_at >= ? GROUP BY DATE_FORMAT(created_at, '%Y-%m') ORDER BY period ASC");
+    $stm->execute([$start_date]);
+    $registration_trend = $stm->fetchAll(PDO::FETCH_KEY_PAIR);
+
+        for ($i=$months -1;$i >=0;$i--){
+            $month = date('Y-m', strtotime("-$i months"));
+            $chart_labels[] = date('M Y', strtotime($month . '-01'));
+            $chart_values[] = (int)($registration_trend[$month] ?? 0);
+        }
+    }
 }
 //fine report
 
@@ -267,7 +315,7 @@ $details_rows = array_slice($details_rows,$borrowing_offset,$record_per_page);
 $chart_titles =[
     'borrowing' => 'Borrowing Trends',
     'book' => 'Inventory Overview',
-    'member' => 'Member Overview',
+    'member' => 'Member Registration Trends',
     'fine' => 'Fine Overview',
     'reservation' => 'Reservation Trends'
 ];
@@ -275,7 +323,7 @@ $chart_titles =[
 $chart_descriptions=[
     'borrowing' => 'Overview of borrowing activities',
     'book' => 'Overview of book quantities',
-    'member' => 'Overview of library members',
+    'member' => 'Overview of member registrations',
     'fine' => 'Overview of fine payments',
     'reservation' => 'Overview of reservation activities'
 ];
@@ -348,6 +396,35 @@ include '../../admin_header.php';
                             <h2><?= encode($chart_titles[$report_type]) ?></h2>
                             <p><?= encode($chart_descriptions[$report_type]) ?></p>
                         </div>
+
+                    <?php if($report_type === 'member'): ?>
+                        <form method="POST" class="chart-filter">
+                            <input type="hidden" name="report_type" value="member">
+
+                            <select name="member_period" onchange="this.form.submit()">
+
+                                <option value="12" <?= $member_period === '12' ? 'selected' : '' ?>>
+                                    Last 12 Months
+                                </option>
+
+                                <option value="24" <?= $member_period === '24' ? 'selected' : '' ?>>
+                                    Last 2 Years
+                                </option>
+
+                                <option value="36" <?= $member_period === '36' ? 'selected' : '' ?>>
+                                    Last 3 Years
+                                </option>
+
+                                <option value="all" <?= $member_period === 'all' ? 'selected' : '' ?>>
+                                    All Time
+                                </option>
+
+                            </select>
+
+                        </form>
+
+                    <?php endif; ?>
+
                     <?php if($report_type === 'borrowing' || $report_type ==='fine' || $report_type ==='reservation'):?>
                         <form method="post" class = "chart-filter" id="chartFilter">
                             <input type ="hidden" name ="date_range" id="dateRangeHidden" value ="<?= encode($date_range) ?>">
@@ -376,6 +453,19 @@ include '../../admin_header.php';
                             <canvas id = "borrowingChart"></canvas>
                         </div>
                 </div>
+
+                <?php if($report_type === 'member'): ?>
+                    <div class = "chart-container">
+                        <div class = "chart-header">
+                            <h2>Member Status Distribution</h2>
+                            <p>Distribution of active, inactive and verified members</p>
+                        </div>
+
+                        <div class = "chart-content">
+                            <canvas id = "memberStatusChart"></canvas>
+                        </div>
+                    </div>
+                <?php endif; ?>
             </div>
 
         </div>
@@ -403,7 +493,7 @@ include '../../admin_header.php';
                             <?php endforeach;?>
                         <?php else:?>
                             <tr>
-                                <td colspan="<?= count($details_headers) ?>">
+                                <td colspan="<?= count($details_headers) ?>" class = "no-records-found">
                                     No record found.
                                 </td>
                             </tr>
@@ -422,13 +512,20 @@ include '../../admin_header.php';
                                 <input type = "hidden" name="date_range" value ="<?= encode($date_range); ?>">
                                 <input type="hidden" name ="chart_period" value="<?= encode($chart_period); ?>">
                                 
+                                <?php if($report_type === 'member'): ?>
+                                    <input type="hidden" name="member_period" value="<?= encode($member_period); ?>">
+                                <?php endif;?>
+                                
                                 <?php if($borrowing_page >1):?>
                                     <button type ="submit" name="borrowing_page" value ="<?= $borrowing_page -1; ?>" class = "page-btn"> Previous</button>
+
                                  <?php endif;?>
                                     <span class = "page-info">Page<?= $borrowing_page; ?> of <?= $total_borrowing_pages ?> </span>
+
                                 <?php if ($borrowing_page < $total_borrowing_pages):?>
                                     <button type ="submit" name ="borrowing_page" value ="<?= $borrowing_page +1; ?>" class = "page-btn">Next</button>
                                 <?php endif;?>
+
                             </form>
                         </div>
                     <?php endif;?>
@@ -441,9 +538,11 @@ include '../../admin_header.php';
 
 <!-- Pass PHP data to JavaScript -->
 <script>
-    const chartLabels = <?= json_encode($chart_labels) ?>;
-    const chartValues = <?= json_encode($chart_values) ?>;
-    const reportType =<?= json_encode($report_type) ?>
+    window.chartLabels = <?= json_encode($chart_labels) ?>;
+    window.chartValues = <?= json_encode($chart_values) ?>;
+    window.reportType = <?= json_encode($report_type) ?>;
+    window.memberStatusLabels = <?= json_encode($member_status_labels ?? []) ?>;
+    window.memberStatusValues = <?= json_encode($member_status_values ?? []) ?>;
 
     function updateChartFilter() {
     const dateRange = document.getElementById('dateRange').value;
@@ -453,9 +552,6 @@ include '../../admin_header.php';
     document.getElementById('chartFilter').submit();
 }
 </script>
-
-<!-- Load app.js -->
-<script src="../../js/app.js"></script>
 
 <?php
 include '../../_footer.php';

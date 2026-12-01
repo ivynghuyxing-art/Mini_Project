@@ -92,8 +92,8 @@ if (!$_err) {
         // Insert user
         $stm = $_db->prepare('
             INSERT INTO user
-            (username, email, password, role, valid, email_verified)
-            VALUES (?, ?, SHA1(?), ?, 0, 0)
+            (username, email, password, role, valid, email_verified,created_at)
+            VALUES (?, ?, SHA1(?), ?, 0, 0, NOW())
         ');
 
         $stm->execute([
