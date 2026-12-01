@@ -27,12 +27,17 @@ body {
     color: red;
     pointer-events: none;                                       
 }
+.err{
+    font-size: 15px;
+    color: red;
+}
 
+/*Display temp message*/
 #info {
     position: fixed;
     color: #fff;
-    background: #666;
-    border: 1px solid #333;
+    background: #32ce07;
+    border: 1px solid #18ed23;
     border-radius: 5px;
     padding: 10px 20px;
     left: 50%;
@@ -2138,7 +2143,16 @@ body {
 .admin-book-content > a:hover {
     background: #344596;
 }
-
+/*Admin css add book*/
+.add-book-card img{
+    width: 410px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+    border:1px solid #000;
+    margin-bottom: 10px;
+    cursor:pointer;
+}
 .add-book-card{
     max-width: 480px;
     margin: 10px auto;
@@ -4086,7 +4100,7 @@ body {
 }
 
 .error-message {
-    bakground: #ffe7e7;
+    background: #ffe7e7;
     color: #dc2626;
 }
 
@@ -4853,7 +4867,15 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     color: #333;
 }
-
+.count-record-book{
+    text-align:left;
+    position:relative;
+}
+.book-count-m {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 .btn-add-book {
     display: inline-flex;         
     align-items: center;
@@ -4868,7 +4890,7 @@ body {
     text-decoration: none;         
     cursor: pointer;
     transition: 0.3s;
-    margin-left: 1000px;          
+    margin-left: 550px;          
 }
 
 .btn-add-book:hover {

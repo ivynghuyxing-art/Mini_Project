@@ -109,11 +109,10 @@ include '../../admin_header.php';
     </div>
 
         <div class="book-count-m">
-            Showing <strong><?= count($all_book) ?></strong> 
+            <div class="count-record-book">Showing <strong><?= count($all_book) ?></strong></div>
+            <a href="add-book.php" class="btn-add-book">+ New book</a>
         </div>
 
-        <a href="add-book.php" class="btn-add-book">+ Add new book</a>
-    
    <div class="book-grid">
             <?php if($all_book):?>
                 <?php foreach ($all_book as $b =>$book):?>

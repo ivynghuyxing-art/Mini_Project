@@ -10,10 +10,18 @@ if(is_post()){
 
     if($_name == ''){
         $_err['name'] = 'Required';
-    }else if(strlen($_name) > 50){
+    }
+    else if(strlen($_name) > 50){
         $_err['name'] = 'No more then 50 character';
-    }else if(strlen($_name) < 0 ){
+    }
+    else if(preg_match('/[!@#$%^&*()-+\s]/', $_name)){
+        $_err['name'] = 'Name cannot contain special characters';
+    }
+    else if(strlen($_name) < 0 ){
         $_err['name'] = 'No less then 0 character';
+    }
+    else if(is_numeric($_name)){
+        $_err['name'] = 'Name cannot be number';
     }
     else {
         $stm = $_db->prepare('SELECT COUNT(*) FROM category WHERE name =?');

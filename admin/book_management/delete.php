@@ -26,30 +26,25 @@ if($borrow_book > 0 ){
 
 
 if(is_post()){
-        $stm = $_db->prepare('DELETE FROM book WHERE book_id =? ');
-        $stm->execute([$book_id]);
+    $stm = $_db->prepare('DELETE FROM book WHERE book_id =? ');
+    $stm->execute([$book_id]);
 
-        $f = $_SERVER['DOCUMENT_ROOT'] . "/images/Book_pic/$book->image";
-        if ($book->image && file_exists($f)) {
-            unlink($f);
-        }
+    $f = $_SERVER['DOCUMENT_ROOT'] . "/images/Book_pic/$book->image";
+    if ($book->image && file_exists($f)) {
+        unlink($f);
+    }
             
-        temp('info', "Book ".($book->title)." has deleted");
-        redirect('/admin/book_management/read_book.php');
-    
-
-    
-   
+    temp('info', 'Book '.($book->title).' has deleted');
+    redirect('/admin/book_management/read_book.php');
 }
 
 $stm = $_db->prepare('SELECT COUNT(*) FROM book WHERE book_id <=?');
 $stm->execute([$book_id]);
 $id = $stm->fetchColumn();
+
 include '../../admin_header.php';
 ?>
 <main class="main-content">
-
-
 <form method="post">
     <div class="delete-card">
         <label>Delete</label>
