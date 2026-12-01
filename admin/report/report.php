@@ -273,7 +273,8 @@ elseif($report_type === 'member'){
     $chart_values=[];
 
 //if period is all
-if($member_period === 'all'){
+
+    if($member_period === 'all'){
         $stm = $_db ->prepare("SELECT YEAR (created_at) AS period,COUNT(*) AS total_members FROM user WHERE created_at IS NOT NULL GROUP BY YEAR(created_at) ORDER BY period ASC");
         $stm->execute();
         $registration_trend = $stm->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -289,18 +290,18 @@ if($member_period === 'all'){
             }
         }
 
-}else{
-    $months = (int)$member_period;
-    $start_date = date('Y-m-01', strtotime('-'.($months-1).' months'));
-    $stm = $_db->prepare("SELECT DATE_FORMAT(created_at, '%Y-%m') AS period, COUNT(*) AS total_members FROM user WHERE created_at IS NOT NULL AND created_at >= ? GROUP BY DATE_FORMAT(created_at, '%Y-%m') ORDER BY period ASC");
-    $stm->execute([$start_date]);
-    $registration_trend = $stm->fetchAll(PDO::FETCH_KEY_PAIR);
+    }else{
+        $months = (int)$member_period;
+        $start_date = date('Y-m-01', strtotime('-'.($months-1).' months'));
+        $stm = $_db->prepare("SELECT DATE_FORMAT(created_at, '%Y-%m') AS period, COUNT(*) AS total_members FROM user WHERE created_at IS NOT NULL AND created_at >= ? GROUP BY DATE_FORMAT(created_at, '%Y-%m') ORDER BY period ASC");
+        $stm->execute([$start_date]);
+        $registration_trend = $stm->fetchAll(PDO::FETCH_KEY_PAIR);
 
-        for ($i=$months -1;$i >=0;$i--){
-            $month = date('Y-m', strtotime("-$i months"));
-            $chart_labels[] = date('M Y', strtotime($month . '-01'));
-            $chart_values[] = (int)($registration_trend[$month] ?? 0);
-        }
+            for ($i=$months -1;$i >=0;$i--){
+                $month = date('Y-m', strtotime("-$i months"));
+                $chart_labels[] = date('M Y', strtotime($month . '-01'));
+                $chart_values[] = (int)($registration_trend[$month] ?? 0);
+            }
     }
 }
 
