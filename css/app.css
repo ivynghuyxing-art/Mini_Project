@@ -27,12 +27,17 @@ body {
     color: red;
     pointer-events: none;                                       
 }
+.err{
+    font-size: 15px;
+    color: red;
+}
 
+/*Display temp message*/
 #info {
     position: fixed;
     color: #fff;
-    background: #666;
-    border: 1px solid #333;
+    background: #32ce07;
+    border: 1px solid #18ed23;
     border-radius: 5px;
     padding: 10px 20px;
     left: 50%;
@@ -638,15 +643,28 @@ body {
 /*Password progress message */
 .pass_contain{
     color: #000000;
-    font-family: 'Times New Roman', Times, serif;
-    font-size: 15px;
+    font-family: 'Arial', Times, serif;
+    font-size: 10px;
+}
+.pass-contain ul{
+    list-style-type: outside ;
+    text-align: left;
+    margin:8px 0 0 0;
+    padding-left: 20px;
+}
+
+.pass_contain li{
+    font-family: 'Arial', Times, serif;
+    color: #000000;
+    text-align: left;
+    margin-bottom: 5px;
 }
 
 
 /* auth form login part*/
 .auth-form{
     text-align: center;
-    margin: 130px auto 0;
+    margin: 180px auto 0;
     box-sizing: border-box;
     border: 1px solid black;
     border-radius: 10px;
@@ -672,7 +690,7 @@ body {
     box-sizing: border-box;
 }
 .auth-link-muted{
-    font-size:12px;
+    font-size:15px;
     box-sizing: border-box;
     text-decoration: none;
     margin: left 10px;;
@@ -681,7 +699,14 @@ body {
     font-size:15px;
     box-sizing: border-box;
     text-decoration: none;
-    font-family: 'Times New Roman', Times, serif;
+    font-family: 'Arial', Times, serif;
+}
+.auth-link-forget{
+    font-size:15px;
+    box-sizing: border-box;
+    text-decoration: none;
+    margin-left: 120px;
+    font-family: 'Arial', Times, serif;
 }
 
 .auth-btn-primary{
@@ -712,7 +737,7 @@ body {
     border-radius: 10px;
     padding: 20px;
     width: 400px;
-    height: 575px;
+    height: 579px;
 }
 .auth-form-register label{
     display: block;
@@ -880,7 +905,31 @@ body {
     border-radius: 10px;
     padding: 20px;
     width: 400px;
-    height: 300px;
+    height: 460px;
+}
+.tokenForm input[type="password"], [type ="text"]{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.tokenForm button{
+    margin-top: 15px;
+    margin-bottom: 10px;
+    padding: 8px 16px;
+    height: 30px;
+    width: 80px;
+    text-align: center;
+    border-radius: 5px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+.tokenForm button:hover{
+    background-color: #320ab3;
+    color: #ffffff;
+    border-color: #532fb6;
 }
 
 /*Update password*/
@@ -1301,30 +1350,43 @@ body {
 ===========================*/
 .cat-delete-card{
     text-align: center;
-    margin: 130px auto 0;
+    margin:50px auto 0;
     box-sizing: border-box;
-    border: 1px solid black;
+    border: 1px solid rgb(255, 255, 255);
     border-radius: 10px;
     padding: 20px;
-    width: 300px;
-    height: 200px;
+    width: 400px;
+    height: 300px;
+    background-color:#fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     
 }
 
 .cat-delete-card p {
     display: block;
-    text-align: center;
+    text-align: start;
     margin-bottom: 5px;
-    font-size: 14px;
+    margin-top:5px;
+    font-size: 18px;
     color: #333333;
+    row-gap: 10px;
+    padding: 10px;  
 }
 .cat-delete-card button{
     margin-top: 50px;
     color: #000000; 
-    width: 30%;
-    height: 40%;
+    width: 25%;
+    height: 40px;
+    margin-left: 50px;
+    border-radius: 5px;
+    color: #000000;
+    background-color: #ffffff;
 }
-
+.cat-delete-card a{
+    margin-left: 10px;
+    text-decoration: none;
+    color: #ff1010;
+}
 .cat-delete-card button:hover{
     background:#3730A3;
     color: #ffffff;
@@ -1336,7 +1398,7 @@ body {
 .home-cat-card{
     text-align: center;
     margin: 10px auto 0px;
-    margin-right:120px ;
+    margin-right:400px ;
     box-sizing: border-box;
     border-radius: 10px;
     padding: 20px;
@@ -1347,8 +1409,8 @@ body {
 }
 .admin-category-management{
     max-width: 900px;
-    margin: 100px auto 40px !important;
-    margin-left: 290px !important;
+    margin: 10px auto 40px !important;
+    margin-left: 10px !important;
     padding: 1px !important; 
     text-align: left;
     color: #252b40;
@@ -1413,20 +1475,19 @@ body {
 ========================*/
 .borrow-card{
     box-sizing: border-box;
-    border: 1px solid black;
     box-shadow: 2px 2px 3px rgb(205, 203, 203);
     border-radius: 10px;
     padding: 20px;
-    width: 90%;
+    width: 100%;
     
     max-width: 800px;     
-    margin-left:270px;
+    margin-left:100px;
     margin-top:10px ;
 }
 .admin-borrow-managment{
     max-width: 900px;
-    margin: 100px auto 40px !important;
-    margin-left: 290px !important;
+    margin: 20px auto 40px !important;
+    margin-left: 20px !important;
     padding: 1px !important; 
     text-align: left;
     color: #252b40;
@@ -1935,13 +1996,13 @@ body {
 ========================*/
 .member-card{
     text-align: center;
-    margin: 5px auto 0;
+    margin: 10px auto 0;
     box-sizing: border-box;
-    border-radius: 7px;
+    border-radius: 10px;
     padding: 20px;
-    width: 600px;
+    width: 900px;
     height: 400px;
-    margin-right: 120px;
+    margin-right: 400px;
 }
 .member-card table{
     width: 100%;
@@ -1975,8 +2036,8 @@ body {
 }
 .admin-member-management{
     max-width: 900px;
-    margin: 100px auto 40px !important;
-    margin-left: 290px !important;
+    margin: 10px auto 40px !important;
+    margin-left: 20px !important;
     padding: 1px !important; 
     text-align: left;
     color: #252b40;
@@ -2124,10 +2185,19 @@ body {
 .admin-book-content > a:hover {
     background: #344596;
 }
-
+/*Admin css add book*/
+.add-book-card img{
+    width: 410px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+    border:1px solid #000;
+    margin-bottom: 10px;
+    cursor:pointer;
+}
 .add-book-card{
     max-width: 480px;
-    margin: 90px auto;
+    margin: 10px auto;
     padding: 24px 28px;
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -2177,6 +2247,24 @@ body {
     color: #ffffff;
     border-color: #532fb6;
 }
+.admin-update-book{
+    max-width: 900px;
+    margin: 5px auto 40px !important;
+    margin-left: 10px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
+
+.admin-book-management{
+    max-width: 900px;
+    margin: 5px auto 40px !important;
+    margin-left: 10px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
+
 
 /* =========================================
    BOOK GRID
@@ -2385,7 +2473,7 @@ body {
 .card-borrow-management{
     border: 2px solid #000000;
     border-radius: 5px;
-    margin: 130px auto 0;
+    margin: 20px auto 0;
     box-sizing: border-box;
     padding: 20px;
     width: 420px;
@@ -2453,6 +2541,15 @@ body {
 .card-borrow-management a{
     
     text-decoration: none;
+}
+
+.admin-update-borrowing{
+    max-width: 900px;
+    margin: 5px auto 40px !important;
+    margin-left: 5px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
 }
 /* =========================================
    Fine page header
@@ -3298,7 +3395,7 @@ body {
 ===================================*/
 .add-book-card-cat{
     text-align: center;
-    margin: 100px auto 0;
+    margin: 10px auto 0;
     box-sizing: border-box;
     border: 1px solid black;
     border-radius: 10px;
@@ -3346,9 +3443,22 @@ body {
     color: #dc2626;
     margin-top: 10px;
 }
+
+
+
 /*==================================
             Category Update       
 ===================================*/
+.cat-update-card{
+    text-align: center;
+    margin: 20px auto 0;
+    box-sizing: border-box;
+    border: 1px solid black;
+    border-radius: 10px;
+    padding: 20px;
+    width: 400px;
+    height: 300px;
+}
 .cat-update-card label{
     display: block;
     margin: 16px 0 6px;      
@@ -4032,7 +4142,7 @@ body {
 }
 
 .error-message {
-    bakground: #ffe7e7;
+    background: #ffe7e7;
     color: #dc2626;
 }
 
@@ -4799,7 +4909,15 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     color: #333;
 }
-
+.count-record-book{
+    text-align:left;
+    position:relative;
+}
+.book-count-m {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 .btn-add-book {
     display: inline-flex;         
     align-items: center;
@@ -4814,7 +4932,7 @@ body {
     text-decoration: none;         
     cursor: pointer;
     transition: 0.3s;
-    margin-left: 600px;          
+    margin-left: 550px;          
 }
 
 .btn-add-book:hover {
@@ -4827,14 +4945,14 @@ body {
 ===========================*/
 .u-card{
     text-align: center;
-    margin: 130px auto 0;
-    margin-right:140px;
+    margin: 100px auto 0;
+    margin-right:300px;
     box-sizing: border-box;
     border: 1px solid black;
     border-radius: 10px;
     padding: 20px;
     width: 100%;
-    max-width: 600px;
+    max-width: 700px;
     height: 400px;
 }
 .u-card label{
@@ -4867,12 +4985,12 @@ body {
     display: table-row;
 }
 
-.u-card th,td{
+.u-card th,
+.u-card td{
     padding: 12px 10px;
     border-bottom: 1px solid #eeeeee;
     font-size: 14px;
     text-align: center;
-    padding: 12px 10px;
 }
 
 .u-card th{

@@ -85,7 +85,7 @@ $_title = 'Book ';
 include '../../admin_header.php';
 
 ?>
-<main class="admin-book-content-m">
+<main class="main-content">
 <form method="get" action="read_book.php">
     <div class="search-section">
         <input type="text" name="search" value="<?= encode($search_term ?? '') ?>" placeholder="Search by title, author, or genre" class="search-input">
@@ -109,11 +109,10 @@ include '../../admin_header.php';
     </div>
 
         <div class="book-count-m">
-            Showing <strong><?= count($all_book) ?></strong> 
+            <div class="count-record-book">Showing <strong><?= count($all_book) ?></strong></div>
+            <a href="add-book.php" class="btn-add-book">+ New book</a>
         </div>
 
-        <a href="add-book.php" class="btn-add-book">+ Add new book</a>
-    
    <div class="book-grid">
             <?php if($all_book):?>
                 <?php foreach ($all_book as $b =>$book):?>

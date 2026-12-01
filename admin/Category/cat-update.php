@@ -23,11 +23,19 @@ if(is_post()){
 
     if($name == ''){
         $_err['name'] = 'Required';
-    }else if (strlen($name) > 50){
+    }else if(is_numeric($name)){
+        $_err['name'] = 'Name cannot be number';
+    }
+    else if(preg_match('/[!@#$%^&*()-+\s]/', $name)){
+        $_err['name'] = 'Name cannot contain special characters';
+    }
+    else if (strlen($name) > 50){
         $_err['name'] = 'No more then 50 character';
-    }else if(strlen($name) < 0 ){
+    }
+    else if(strlen($name) < 0 ){
         $_err['name'] = 'No less then 0 character';
-    }else {
+    }
+    else {
         $stm = $_db->prepare('SELECT COUNT(*) FROM category WHERE name =?');
         $stm->execute([$_name]);
         if($stm->fetchColumn() > 0 ){
@@ -50,10 +58,17 @@ if(is_post()){
 $_title = ' Update Category';
 include '../../admin_header.php';
 ?>
+<main class="main-content">
+    <div class="admin-category-management">
+         <h2>Update category name </h2>
+    </div>
+   
+    <div>
+        <a href="/admin/Category/home-category.php">&lt;--- Back to home</a>
+    </div>
 
 <form method="post" enctype="multipart/form-data">
     <div class="cat-update-card">
-        <a href="/admin/Category/home-category.php"> &lt;--- Back category</a>
         <label for="name">Name</label>
         <?php html_text('name', 'maxlength=50') ?>
 
@@ -65,7 +80,7 @@ include '../../admin_header.php';
 
 
 </form>
-
+</main>
 <?php  
 include '../../_footer.php';
 ?>

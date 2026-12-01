@@ -108,7 +108,7 @@
                 Show Password
             </a>
 
-            <a href="forget_pass.php" class="auth-link">
+            <a href="forget_pass.php" class="auth-link-forget">
                 Forgot password?
             </a>
         </div>

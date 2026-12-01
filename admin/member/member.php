@@ -10,7 +10,7 @@ $stm->execute();
 $u = $stm->fetchAll();
 
 ?>
-
+<main class="main-content">
 <form>
     <div class="admin-member-management">
         <h1>Member management</h1>
@@ -51,7 +51,7 @@ $u = $stm->fetchAll();
 
     </div>
 </form>
-
+</main>
 <?php 
 include '../../_footer.php'; 
 ?>

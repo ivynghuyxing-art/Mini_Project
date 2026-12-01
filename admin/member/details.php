@@ -3,6 +3,8 @@ include '../../_base.php';
 
 $_id = req('user_id');
 $_err = [];
+
+auth(['admin']);
 $stm = $_db->prepare('SELECT username , email, profile_photo FROM user 
                     WHERE user_id = ?');
 $stm->execute([$_id]);
@@ -21,12 +23,15 @@ $email= $u->email;
 $profile_photo= $u->profile_photo;
 $photo = $u->profile_photo;
 
-
+$title = 'Member detail';
 include '../../admin_header.php';
 ?>
+<main class="main-content">
+    <div class="Back_button">
+        <a href="/admin/member/member.php">Back member page</a>
+    </div>
 <form method="post">
     <div class="u-card">
-    <a href="/admin/member/member.php">Back member page</a>
     <label for="photo">Photo</label>
     <?php if(!empty($u->profile_photo)): ?>
         <img src="/images/profile_pic/<?= encode($u->profile_photo)?>" alt="Profile photo" class="profile_picture">
@@ -60,13 +65,15 @@ include '../../admin_header.php';
 
         
         <?php foreach($borrow_record as $b):?>
+            <tr>
                 <td> <?= encode($b->borrowing_id) ?></td>
                 <td> <?= encode($b->book_id) ?></td>
                 <td> <?= encode($b->borrow_date) ?></td>
                 <td> <?= encode($b->due_date) ?></td>
-                <td> <?= encode($b->return_date) ?></td>
+                <td> <?= encode($b->return_date ?? 'Not returned')?></td>
                 <td> <?= encode($b->status) ?></td>
                 <td> <?= encode($b->fine_amount) ?></td>
+            </tr>
             <?php endforeach;?>
         <?php else: ?>
             <p>This member has no borrow yet</p>
@@ -75,7 +82,7 @@ include '../../admin_header.php';
 
     </div>
 </form>
-
+        </main>
 <?php 
 include '../../_footer.php';
 ?>

@@ -20,6 +20,8 @@ if(is_post()){
         $_err['title'] = 'Required';
     }else if(strlen($_title) > 100){
         $_err['title'] = 'Not more then 100 character';
+    }else if(is_numeric($_title)){
+        $_err['title'] = 'Title cannot be number';
     }else{
         $stm = $_db->prepare('SELECT COUNT(*) FROM book WHERE title=?');
         $stm->execute([$_title]);
@@ -32,14 +34,22 @@ if(is_post()){
 
     if($_author == ''){
         $_err['author'] = 'Required';
-    }else if(strlen($_author) > 30){
+    }
+    else if(strlen($_author) > 30){
         $_err['author'] = 'No more then 30 character';
+    }
+    else if(is_numeric($_author)){
+        $_err['author'] = 'Author name cannot be number';
     }
 
     if($_descrip ==''){
         $_err['description'] = 'Required';
-    }else if(strlen($_descrip) > 999){
+    }
+    else if(strlen($_descrip) > 999){
         $_err['description'] = 'Not more than 100 character';
+    }
+    else if(is_numeric($_descrip)){
+        $_err['description'] = 'Description cannot be number';
     }
 
     if($_categoryid == ''){
@@ -50,13 +60,20 @@ if(is_post()){
         $_err['quantity'] = 'Required, enter numberic';
     }else if($_quantity > 999){
         $_err['quantity'] = 'Not more than 999';
+    }else if($_quantity < 0){
+        $_err['quantity'] = 'Cannot be negative';
     }
 
     if($available_quantity == '' || !is_numeric($available_quantity)){
         $_err['available_quantity'] = 'Required, enter numberic';
-    }else if ($available_quantity > 999){
+    }
+    else if ($available_quantity > 999){
         $_err['available_quantity'] ='Value cannot more than 999';
-    }else if ($available_quantity > $_quantity){
+    }
+    else if($available_quantity < 0){
+        $_err['available_quantity'] = 'Cannot be negative';
+    }
+    else if ($available_quantity > $_quantity){
         $_err['available_quantity'] = 'Available quantity must be same';
     }
 
@@ -67,6 +84,8 @@ if(is_post()){
         else if ($f->size > 1 * 1024 * 1024) {
             $_err['image'] = 'Maximum 1MB';
         }
+    }else if(!$_photo){
+        $_err['image'] = 'Image required';
     }
 
     if(!$_err){
@@ -78,6 +97,7 @@ if(is_post()){
                                 (?,?,?,?,?,?,?)');    
 
         $stm->execute([$_title,$_author,$_descrip,$_categoryid,$_quantity,$available_quantity,$_photo]);
+        temp('info', 'Book has added successfully');
         redirect('/admin/book_management/read_book.php');
     }
 }
@@ -88,28 +108,45 @@ $_title = 'Add book';
 include '../../admin_header.php';
 
 ?>
+<main class="main-content">
+    <div class="admin-book-management">
+        <h2>Book management</h2>
+    </div>
 
+    <div>
+        <a href="/admin/book_management/read_book.php">Back to home</a>
+    </div>
 <form method="post" enctype="multipart/form-data">
     <div class="add-book-card">
-        <a href="/admin/book_management/read_book.php">Back to home</a>
+        
         <label for="image">Photo</label>
-        <label class="upload" tabindex="0">
+
+        <label class="upload" tabindex="0">        
         <img id="profile_Preview" src="../../images/Book_pic/<?= $_photo ?>" alt="Book photo">
-        <?php html_file('image', 'image/*', 'hidden') ?>
-        </label>
-        <?php err('image') ?>
+        <div class="field">
+            <?php html_file('image', 'image/*', 'hidden') ?>
+            </label>
+            <?php err('image') ?>
+        </div>
 
         <label for="title">Title</label>
-        <?php html_text('title', 'maxlength="100"') ?>
-        <?php err('title') ?>
+        <div class="field">
+            <?php html_text('title', 'maxlength="100"') ?>
+            <?php err('title') ?>
+        </div>
+        
 
         <label for="author">Author</label>
-        <?php html_text('author', 'maxlength="100"') ?>
-        <?php err('author') ?>
+        <div class="field">
+            <?php html_text('author', 'maxlength="100"') ?>
+            <?php err('author') ?>
+        </div>
 
         <label for="description">Description</label>
-        <?php html_textarea('description', ' "maxlength="999" rows="5" ') ?>
-        <?php err('description') ?>
+        <div class="field">
+            <?php html_textarea('description', ' "maxlength="999" rows="5" ') ?>
+            <?php err('description') ?>
+        </div>
 
         <label>Category</label>
         <select name="category_id">
@@ -118,14 +155,20 @@ include '../../admin_header.php';
                 <option value="<?= $cat->category_id ?>"><?= $cat->name ?></option>
             <?php endforeach ?>
         </select>
+        <?php err('category_id') ?>
+        
 
         <label for="quantity">Quantity</label>
-        <?php html_text('quantity', 'maxlength="999"') ?>
-        <?php err('quantity') ?>
+        <div class="field">
+            <?php html_text('quantity', 'maxlength="999"') ?>
+            <?php err('quantity') ?>
+        </div>
 
         <label for="available_quantity">Available Quantity</label>
-        <?php html_text('available_quantity', 'maxlength="999"') ?>
-        <?php err('available_quantity') ?>
+        <div class="field">
+            <?php html_text('available_quantity', 'maxlength="999"') ?>
+            <?php err('available_quantity') ?>
+        </div>  
 
         <section>
         <button>Done</button>
@@ -135,6 +178,7 @@ include '../../admin_header.php';
     </div>
 
 </form>
+</main>
 <script>
     document.addEventListener('DOMContentLoaded', ()=>{
         const quantity = document.querySelector('input[name="quantity"]');

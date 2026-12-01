@@ -19,6 +19,8 @@ $borrows = $stm->fetchAll();
 auth(['admin']);
 include '../../admin_header.php';
 ?>
+<main class="main-content">
+
 
 <form>
     <div class="admin-borrow-managment">
@@ -76,7 +78,7 @@ include '../../admin_header.php';
 
 
 </form>
-
+</main>
 <?php 
 include '../../_footer.php'; 
 ?>

@@ -13,7 +13,7 @@ $_title = ' Categories';
 include '../../admin_header.php';
 $message = temp('info');
 ?>
-
+<main class="main-content">
 <form method="post" enctype="multipart/form-data">
     <div class="admin-category-management">
             <h1>Category management</h1>
@@ -61,7 +61,7 @@ $message = temp('info');
     </div>
 
 </form>
-
+</main>
 <?php
  include '../../_footer.php';
 ?>
