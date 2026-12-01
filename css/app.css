@@ -4725,9 +4725,10 @@ body {
 }
 
 .report-header h2 {
-    font-size: 28px;
-    color: #30205c;
-    margin-bottom: 10px;
+    color: #263d80;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0 0 7px;
 }
 
 .report-header p {

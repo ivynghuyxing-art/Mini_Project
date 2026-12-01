@@ -267,10 +267,13 @@ elseif($report_type === 'member'){
         ];
     }
 
+//pie chart
+
     $chart_labels=[];
     $chart_values=[];
+
 //if period is all
-    if($member_period === 'all'){
+if($member_period === 'all'){
         $stm = $_db ->prepare("SELECT YEAR (created_at) AS period,COUNT(*) AS total_members FROM user WHERE created_at IS NOT NULL GROUP BY YEAR(created_at) ORDER BY period ASC");
         $stm->execute();
         $registration_trend = $stm->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -285,6 +288,7 @@ elseif($report_type === 'member'){
                 $chart_values[] = (int)($registration_trend[$year] ?? 0);
             }
         }
+
 }else{
     $months = (int)$member_period;
     $start_date = date('Y-m-01', strtotime('-'.($months-1).' months'));
@@ -299,6 +303,7 @@ elseif($report_type === 'member'){
         }
     }
 }
+
 //fine report
 
 
