@@ -70,10 +70,14 @@
             <img src="/images/logo.png" alt="Logo">
         </div>
 </header>
-
+<main class="main-content">
 <div>
-    <form method="post" class="auth-card-pass">
+    <div class="message_reset_password_m">
         <h2>Send email to reset new password </h2>
+        <p>Forget password</p>
+    </div>
+    <form method="post" class="auth-card-pass">
+        
         <label for="email" class="sr-only">Email</label>
         <div class="field">
             <?php html_text('email', 'placeholder="Email address" maxlength="100"') ?>
@@ -87,7 +91,7 @@
         </p>
     </form>
 </div>
-
+</main>
 <?php
     include '../_footer.php';
 ?>
