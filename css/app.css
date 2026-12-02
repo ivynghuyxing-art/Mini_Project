@@ -662,28 +662,11 @@ body {
 
 
 /* auth form login part*/
-.auth-form-e{
-    text-align: center;
-    align-items: end;
-    margin: 10px auto 0;
-    margin-left: 200px;
-    box-sizing: border-box;
-    background-color: #fff;
-    border: 1px solid rgb(255, 255, 255);
-    box-shadow: 0 12px 30px rgba(31, 41, 80, 0.12) ;
-    flex:1;
-    justify-content: center;
-    border-radius: 10px;
-    padding: 20px;
-    width: 570px;
-    
-    height: 420px;
-}
 .auth-form{
     text-align: center;
     align-items: end;
-    margin: 10px auto 0;
-    margin-left:50px;
+    margin: 0px auto 0;
+    margin-left: 50px;
     box-sizing: border-box;
     background-color: #fff;
     border: 1px solid rgb(255, 255, 255);
@@ -696,41 +679,7 @@ body {
     
     height: 420px;
 }
-.auth-card{
-    max-width: 900px;
-    margin: 10px auto 40px !important;
-    margin-left: 5px !important;
-    padding: 1px !important; 
-    text-align: left;
-    color: #252b40;
-}
-.auth-form-e label{
-    display: block;
-    text-align: left;
-    margin-bottom: 5px;
-    margin-top: 5px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #333333;
-}
-.auth-form-e button{
-    margin-top: 60px;
-    margin-bottom: 10px;
-    padding: 8px 16px;
-    height: 40px;
-    width: 400px;
-    text-align: center;
-    border-radius: 29px;
-    font-weight: bold;
-    color: #fff;
-    border: none;
-    background-color:#5b45c0;
-    cursor: pointer;
-}
-.auth-form-e button:hover{
-    background-color:#4a37a6;
-    color: #ffffff;
-}
+
 .message-login{
     max-width: 900px;
     margin: 50px auto 40px !important;
@@ -1080,7 +1029,6 @@ body {
 .tokenForm{
     text-align: center;
     margin: 10px auto 0;
-    margin-left: 410px;
     box-sizing: border-box;
     border: 1px solid rgb(255, 255, 255);
     background-color: #fff ;
@@ -1088,15 +1036,6 @@ body {
     padding: 20px;
     width: 400px;
     height: 460px;
-}
-.tokenForm label{
-    display: block;
-    text-align: left;
-    margin-bottom: 5px;
-    margin-top: 5px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #333333;
 }
 .tokenForm input[type="password"], [type ="text"]{
     width: 100%;
@@ -1128,7 +1067,7 @@ body {
 .message_reset_password {
     max-width: 900px;
     margin: 10px auto 40px !important;
-    margin-left: 300px !important;
+    margin-left: 10px !important;
     padding: 1px !important; 
     text-align: left;
     color: #252b40;
@@ -1781,11 +1720,11 @@ body {
 ========================*/
 .borrow-card{
     box-sizing: border-box;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 2px 2px 3px rgb(205, 203, 203);
     border-radius: 10px;
     padding: 20px;
     width: 100%;
-    background-color: #fff;
+    
     max-width: 800px;     
     margin-left:100px;
     margin-top:10px ;
@@ -2777,14 +2716,13 @@ body {
             Borrow update           
 =======================================*/
 .card-borrow-management{
-    border: 1px solid #e8e8e8;
-    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.25);
+    border: 2px solid #000000;
     border-radius: 5px;
-    margin: 10px auto 0;
+    margin: 20px auto 0;
     box-sizing: border-box;
     padding: 20px;
     width: 420px;
-    height: auto;
+    height: 530px;
     background-color: #fff;
 }
 
@@ -3801,7 +3739,7 @@ body {
 ===================================*/
 .delete-card{
     max-width: 480px;
-    margin: 50px 0px 0px 300px;
+    margin: 160px 0px 0px 300px;
     padding: 24px 28px;
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -3815,47 +3753,21 @@ body {
     font-weight: bold;
     text-align: left;
 }
-.Message_delete_book{
-    color: #38199d;
-}
-.delete-card a {
-    text-decoration: none ;
-    padding: 5px ;
-    height: 5px;
-    font-weight: bold;
-    background-color: red;
-}
-.delete-card button, .delete-card a{
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
+
+.delete-card button{
     width: 20%;
-    min-width: 80px;
     height: 30px;
-    margin-left: 20px;
-    padding: 0 12px;
+    margin-left: 20px ;
+    cursor: pointer;
     background: #fff;
     color: #000;
-    border: 1px solid #d9d9d9;
     border-radius: 3px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: bold;
-    text-decoration: none;
-    cursor: pointer;
 }
 .delete-card button:hover{
    background-color: #320ab3;
     color: #ffffff;
     border-color: #532fb6;
     cursor: pointer;
-}
-
-.delete-card a:hover{
-    background-color: red;
-    color: white;
-    font-weight: bold;
 }
 
 
@@ -5286,7 +5198,7 @@ body {
     padding: 20px;
     width: 100%;
     max-width: 700px;
-    height: auto;
+    height: 400px;
 }
 .u-card label{
     display: block;
@@ -5482,58 +5394,76 @@ body {
 }
 
 
+
 /* SEARCH AND FILTER */
 
-.reservation-filter {
+.admin-reservation-page .reservation-filter {
     display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+    width: 100%;
+    margin-bottom: 25px;
 }
 
-.reservation-filter input,
-.reservation-filter select {
-    padding: 10px 12px;
+.admin-reservation-page .reservation-filter input,
+.admin-reservation-page .reservation-filter select {
+    height: 48px;
+    padding: 0 16px;
     border: 1px solid #ddd;
-    border-radius: 7px;
-    font-size: 12px;
+    border-radius: 9px;
+    font-size: 14px;
     outline: none;
+    box-sizing: border-box;
 }
 
-.reservation-filter input {
+.admin-reservation-page .reservation-filter input {
     flex: 1;
-    min-width: 180px;
+    min-width: 0;
 }
 
-.reservation-filter select {
-    min-width: 135px;
+.admin-reservation-page .reservation-filter select {
+    width: 168px;
+    flex-shrink: 0;
     background: white;
 }
 
-.reservation-filter input:focus,
-.reservation-filter select:focus {
+.admin-reservation-page .reservation-filter input:focus,
+.admin-reservation-page .reservation-filter select:focus {
     border-color: #6846c6;
 }
 
-.filter-btn,
-.reset-btn {
-    padding: 9px 16px;
-    border: none;
-    border-radius: 7px;
-    font-size: 12px;
+/* Search and Reset Buttons */
+
+.admin-reservation-page .reservation-filter .filter-btn,
+.admin-reservation-page .reservation-filter .reset-btn {
+    height: 48px;
+    min-width: 90px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
     text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
 }
 
-.filter-btn {
+.admin-reservation-page .reservation-filter .filter-btn {
     background: #4c55bd;
     color: white;
+    border: 1px solid #4c55bd;
 }
 
-.reset-btn {
-    background: #f0f0f5;
+.admin-reservation-page .reservation-filter .reset-btn {
+    background: white;
     color: #555;
+    border: 1px solid #ddd;
 }
+
 
 
 /* TABLE */
@@ -5570,6 +5500,11 @@ body {
 
 .admin-reservation-table tbody tr:hover {
     background: #fafaff;
+}
+
+.admin-reservation-page .reservation-filter input {
+    position: relative;
+    top: 12px;
 }
 
 
@@ -5777,9 +5712,6 @@ body {
     position: relative;
     width: 100%;
     height: 350px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
 }
 
 /* Pie chart */
@@ -5961,15 +5893,15 @@ body {
 
 .admin-feedback-filter {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     gap: 12px;
     margin-bottom: 22px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .admin-feedback-filter input,
 .admin-feedback-filter select {
-    height: 42px;
+    height: 50px;
     padding: 0 13px;
     border: 1px solid #dddde8;
     border-radius: 7px;
@@ -5978,6 +5910,7 @@ body {
     font-size: 13px;
     outline: none;
     box-sizing: border-box;
+    margin: 0;
 }
 
 .admin-feedback-filter input {
@@ -5986,7 +5919,8 @@ body {
 }
 
 .admin-feedback-filter select {
-    min-width: 145px;
+    width: 145px;
+    flex-shrink: 0;
 }
 
 .admin-feedback-filter input:focus,
@@ -5997,7 +5931,8 @@ body {
 
 .feedback-search-btn,
 .feedback-reset-btn {
-    height: 42px;
+    height: 50px;
+    min-width: 100px;
     padding: 0 19px;
     border: none;
     border-radius: 7px;
@@ -6009,6 +5944,8 @@ body {
     cursor: pointer;
     text-decoration: none;
     box-sizing: border-box;
+    flex-shrink: 0;
+    margin: 0;
 }
 
 .feedback-search-btn {
@@ -6029,7 +5966,6 @@ body {
     background: #e4e4ed;
 }
 
-
 /* ==========================================
    TABLE
 ========================================== */
@@ -6042,6 +5978,7 @@ body {
 .admin-feedback-table {
     width: 100%;
     min-width: 950px;
+    table-layout: fixed;
     border-collapse: collapse;
 }
 
@@ -6050,8 +5987,8 @@ body {
 }
 
 .admin-feedback-table th {
-    padding: 15px 13px;
-    text-align: left;
+    padding: 15px 10px;
+    text-align: center;
     color: #555;
     font-size: 13px;
     font-weight: 600;
@@ -6060,11 +5997,48 @@ body {
 }
 
 .admin-feedback-table td {
-    padding: 16px 13px;
+    padding: 16px 10px;
+    text-align: center;
     border-bottom: 1px solid #eeeeF3;
     font-size: 13px;
     color: #444;
     vertical-align: middle;
+}
+
+/* Column widths */
+.admin-feedback-table th:nth-child(1),
+.admin-feedback-table td:nth-child(1) {
+    width: 6%;
+}
+
+.admin-feedback-table th:nth-child(2),
+.admin-feedback-table td:nth-child(2) {
+    width: 14%;
+}
+
+.admin-feedback-table th:nth-child(3),
+.admin-feedback-table td:nth-child(3) {
+    width: 17%;
+}
+
+.admin-feedback-table th:nth-child(4),
+.admin-feedback-table td:nth-child(4) {
+    width: 12%;
+}
+
+.admin-feedback-table th:nth-child(5),
+.admin-feedback-table td:nth-child(5) {
+    width: 24%;
+}
+
+.admin-feedback-table th:nth-child(6),
+.admin-feedback-table td:nth-child(6) {
+    width: 15%;
+}
+
+.admin-feedback-table th:nth-child(7),
+.admin-feedback-table td:nth-child(7) {
+    width: 12%;
 }
 
 .admin-feedback-table tbody tr:hover {
@@ -6083,12 +6057,14 @@ body {
 .feedback-book-title {
     font-weight: 600;
     color: #303047 !important;
-    min-width: 130px;
+    overflow-wrap: anywhere;
 }
 
 .feedback-rating {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
 }
 
@@ -6107,11 +6083,10 @@ body {
 .feedback-comment {
     max-width: 200px;
     min-width: 120px;
+    margin: 0 auto;
     overflow-wrap: anywhere;
     line-height: 1.5;
 }
-
-
 /* ==========================================
    DELETE BUTTON
 ========================================== */
@@ -6861,116 +6836,10 @@ body {
     height: 350px;
 }
 
-/* Category Pie Chart Container */
-.category-pie-container {
-    height: auto !important;
-    min-height: 0 !important;
-}
-
-/* Pie Chart Content */
-.category-pie-content {
-    width: 100%;
-    height: 360px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
-}
-
-/* Control Pie Chart Size */
-.category-pie-wrapper {
-    width: 320px;
-    height: 320px;
+/* Canvas */
+.chart-content canvas {
+    display: block;
     max-width: 100%;
-    position: relative;
 }
 
-.category-pie-wrapper canvas {
-    width: 100% !important;
-    height: 100% !important;
-}
-.report-results-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 30px 0 20px;
-    gap: 20px;
-}
-.export-report-container {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    margin: 20px 0 25px;
-}
-
-/* Export PDF Button */
-.export-pdf-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: #f3f4f6;
-    color: #374151;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    padding: 9px 16px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    margin-top:20px;
-}
-
-.export-pdf-btn:hover {
-    background: #e5e7eb;
-    border-color: #9ca3af;
-    color: #1f2937;
-}
-.export-pdf-btn span {
-    font-size:20px;
-}
-
-/* PDF Export Layout */
-
-#reportToExport {
-    background: #ffffff;
-    width: 100%;
-    padding: 20px;
-    box-sizing: border-box;
-    color: #263238;
-}
-
-#reportToExport .statistics-container {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-#reportToExport .stat-card {
-    box-shadow: none;
-    border: 1px solid #e5e7eb;
-    break-inside: avoid;
-}
-
-#reportToExport .chart-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-#reportToExport .chart-container {
-    box-shadow: none;
-    border: 1px solid #e5e7eb;
-    break-inside: avoid;
-}
-
-#reportToExport .report-details {
-    margin-top: 25px;
-}
-
-#reportToExport .pagination {
-    display: none;
-}
 

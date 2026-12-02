@@ -73,7 +73,6 @@ if (is_post()) {
 
 $stm = $_db->query("
     SELECT
-
         COUNT(*) AS total,
 
         COALESCE(
@@ -124,6 +123,7 @@ $sql = "
     SELECT
         r.reservation_id,
         r.user_id,
+        u.username,
         r.book_id,
         r.reservation_date,
         r.expiry_date,
@@ -137,6 +137,9 @@ $sql = "
     INNER JOIN book b
         ON r.book_id = b.book_id
 
+    INNER JOIN `user` u
+        ON r.user_id = u.user_id
+
     WHERE 1 = 1
 ";
 
@@ -144,23 +147,20 @@ $params = [];
 
 
 // ==========================================
-// SEARCH BY RESERVATION ID,
-// MEMBER ID OR BOOK TITLE
+// SEARCH BY USERNAME OR BOOK TITLE
 // ==========================================
 
 if ($search !== '') {
 
     $sql .= "
         AND (
-            CAST(r.reservation_id AS CHAR) LIKE ?
-            OR CAST(r.user_id AS CHAR) LIKE ?
+            u.username LIKE ?
             OR b.title LIKE ?
         )
     ";
 
     $keyword = "%$search%";
 
-    $params[] = $keyword;
     $params[] = $keyword;
     $params[] = $keyword;
 
@@ -208,6 +208,7 @@ include '../../admin_header.php';
 
 <link rel="stylesheet" href="/css/app.css">
 
+
 <main class="main-content">
 
     <div class="admin-reservation-page">
@@ -216,8 +217,6 @@ include '../../admin_header.php';
         <!-- ==================================
              PAGE HEADER
         =================================== -->
-    
-
 
         <div class="admin-reservation-header">
 
@@ -345,7 +344,7 @@ include '../../admin_header.php';
                 <input
                     type="text"
                     name="search"
-                    placeholder="Search book title, member ID..."
+                    placeholder="Search username or book title..."
                     value="<?= encode($search) ?>"
                 >
 
@@ -392,8 +391,7 @@ include '../../admin_header.php';
 
                         <tr>
                             <th>No.</th>
-                            <th>Reservation ID</th>
-                            <th>Member ID</th>
+                            <th>Username</th>
                             <th>Book Details</th>
                             <th>Reservation Date</th>
                             <th>Expiry Date</th>
@@ -410,7 +408,7 @@ include '../../admin_header.php';
 
                             <tr>
 
-                                <td colspan="8" class="no-records">
+                                <td colspan="7" class="no-records">
                                     No reservation records found.
                                 </td>
 
@@ -443,17 +441,12 @@ include '../../admin_header.php';
                                     </td>
 
 
-                                    <!-- RESERVATION ID -->
+                                    <!-- USERNAME -->
 
                                     <td>
-                                        #<?= (int)$r->reservation_id ?>
-                                    </td>
-
-
-                                    <!-- MEMBER ID -->
-
-                                    <td>
-                                        <?= encode($r->user_id) ?>
+                                        <strong>
+                                            <?= encode($r->username) ?>
+                                        </strong>
                                     </td>
 
 

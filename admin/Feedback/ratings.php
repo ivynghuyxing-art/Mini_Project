@@ -47,7 +47,7 @@ if (is_post()) {
         temp('message', 'Invalid feedback ID.');
     }
 
-    redirect('/admin/Feedback/rating.php');
+    redirect('/admin/Feedback/ratings.php');
 }
 
 
@@ -78,11 +78,15 @@ $sql = "
         f.rating,
         f.comment,
         f.feedback_date,
-        b.title
+        b.title,
+        u.username
     FROM feedback f
 
     INNER JOIN book b
         ON f.book_id = b.book_id
+
+    INNER JOIN `user` u
+        ON f.user_id = u.user_id
 
     WHERE 1 = 1
 ";
@@ -90,14 +94,15 @@ $sql = "
 $params = [];
 
 
-// Search by Feedback ID, Member ID, Book Title or Comment
+// ==========================================
+// SEARCH BY USERNAME, BOOK TITLE OR COMMENT
+// ==========================================
 
 if ($search !== '') {
 
     $sql .= "
         AND (
-            CAST(f.feedback_id AS CHAR) LIKE ?
-            OR CAST(f.user_id AS CHAR) LIKE ?
+            u.username LIKE ?
             OR b.title LIKE ?
             OR f.comment LIKE ?
         )
@@ -108,11 +113,12 @@ if ($search !== '') {
     $params[] = $keyword;
     $params[] = $keyword;
     $params[] = $keyword;
-    $params[] = $keyword;
 }
 
 
-// Filter by rating
+// ==========================================
+// FILTER BY RATING
+// ==========================================
 
 if (
     in_array((string)$rating_filter, ['1', '2', '3', '4', '5'], true)
@@ -153,15 +159,12 @@ include '../../admin_header.php';
 <link rel="stylesheet" href="/css/app.css">
 
 
-
 <main class="main-content">
 
     <div class="admin-feedback-page">
 
 
-        <!-- ==================================
-             PAGE HEADER
-        =================================== -->
+        <!-- PAGE HEADER -->
 
         <div class="admin-feedback-header">
 
@@ -176,9 +179,7 @@ include '../../admin_header.php';
         </div>
 
 
-        <!-- ==================================
-             SUCCESS / ERROR MESSAGE
-        =================================== -->
+        <!-- SUCCESS / ERROR MESSAGE -->
 
         <?php if ($message): ?>
 
@@ -189,9 +190,7 @@ include '../../admin_header.php';
         <?php endif; ?>
 
 
-        <!-- ==================================
-             FEEDBACK STATISTICS
-        =================================== -->
+        <!-- FEEDBACK STATISTICS -->
 
         <div class="admin-feedback-stats">
 
@@ -257,9 +256,7 @@ include '../../admin_header.php';
         </div>
 
 
-        <!-- ==================================
-             FEEDBACK RECORDS
-        =================================== -->
+        <!-- FEEDBACK RECORDS -->
 
         <div class="admin-feedback-card">
 
@@ -284,16 +281,14 @@ include '../../admin_header.php';
             </div>
 
 
-            <!-- ==================================
-                 SEARCH AND FILTER
-            =================================== -->
+            <!-- SEARCH AND FILTER -->
 
             <form method="get" class="admin-feedback-filter">
 
                 <input
                     type="text"
                     name="search"
-                    placeholder="Search feedback ID, member ID, book title..."
+                    placeholder="Search username or book title..."
                     value="<?= encode($search) ?>"
                 >
 
@@ -322,7 +317,7 @@ include '../../admin_header.php';
 
 
                 <a
-                    href="/admin/Feedback/rating.php"
+                    href="/admin/Feedback/ratings.php"
                     class="feedback-reset-btn"
                 >
                     Reset
@@ -331,9 +326,7 @@ include '../../admin_header.php';
             </form>
 
 
-            <!-- ==================================
-                 FEEDBACK TABLE
-            =================================== -->
+            <!-- FEEDBACK TABLE -->
 
             <div class="admin-feedback-table-wrapper">
 
@@ -343,8 +336,7 @@ include '../../admin_header.php';
 
                         <tr>
                             <th>No.</th>
-                            <th>Feedback ID</th>
-                            <th>Member ID</th>
+                            <th>Username</th>
                             <th>Book</th>
                             <th>Rating</th>
                             <th>Comment</th>
@@ -361,7 +353,9 @@ include '../../admin_header.php';
 
                             <?php
                             $no = 1;
+
                             foreach ($feedbacks as $f):
+
                                 $rating = max(0, min(5, (int)$f->rating));
                             ?>
 
@@ -374,19 +368,12 @@ include '../../admin_header.php';
                                     </td>
 
 
-                                    <!-- FEEDBACK ID -->
+                                    <!-- USERNAME -->
 
                                     <td>
-                                        #<?= (int)$f->feedback_id ?>
-                                    </td>
-
-
-                                    <!-- MEMBER ID -->
-
-                                    <td>
-                                        <span class="feedback-member-id">
-                                            <?= (int)$f->user_id ?>
-                                        </span>
+                                        <strong>
+                                            <?= encode($f->username) ?>
+                                        </strong>
                                     </td>
 
 
@@ -439,6 +426,8 @@ include '../../admin_header.php';
                                             onsubmit="return confirm('Are you sure you want to delete this feedback? This action cannot be undone.');"
                                         >
 
+                                            <!-- Keep feedback ID for deletion -->
+
                                             <input
                                                 type="hidden"
                                                 name="feedback_id"
@@ -464,7 +453,7 @@ include '../../admin_header.php';
                         <?php else: ?>
 
                             <tr>
-                                <td colspan="8" class="feedback-empty">
+                                <td colspan="7" class="feedback-empty">
 
                                     <div class="feedback-empty-icon">
                                         ★
