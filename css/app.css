@@ -627,13 +627,22 @@ body {
 
 /* progress bar */
 .password_progress{
-    background: gray;
+    background: rgb(239, 238, 238);
     height: 8px;
-    border: 1px solid black;
+    border: 1px solid rgb(255, 255, 255);
     border-radius: 4px;
     overflow: hidden;
 }
+.auth-form_row{
+    margin-bottom: 15px;
+}
 
+#eyeIcon {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    vertical-align: middle;
+}
 .pass-percentage{
    height: 8px;
    width: 0%;
@@ -659,6 +668,7 @@ body {
     text-align: left;
     margin-bottom: 5px;
 }
+
 
 
 /* auth form login part*/
@@ -926,12 +936,14 @@ body {
 /*Update password*/
 .update_pass_form{
     text-align: center;
-    margin: 130px auto 0;
+    margin: 5px auto 0;
     box-sizing: border-box;
-    border: 1px solid black;
+    border: 1px solid rgb(255, 255, 255);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
     border-radius: 10px;
     padding: 20px;
-    width: 400px;
+    width: 600px;
     height: 455px;
 }
 
@@ -940,34 +952,102 @@ body {
     text-align: left;
     margin-bottom: 5px;
     font-size: 14px;
+    font-weight: bold;
     color: #333333;
 }
 .update_pass_form input{
     width: 100%;
     padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid #cccccc;
+    margin-bottom: 25px;
+    background-color: #edebeb;
+    border: 1px solid #ffffff;
     border-radius: 4px;
     box-sizing: border-box;
 }
 
+.update_pass_form ul{
+    padding-left: 20px;
+}
 .update_pass_form li{
-    font-family: 'Times New Roman', Times, serif;
+    font-family: 'Arial', Times, serif;
     color: #000000;
     font-size: 15px;
+    text-align: left;
 }
-.update_pass_form button{
-    width: 100px;
+.reset-password-member{
+    max-width: 900px;
+    margin: 110px auto 20px !important;
+    margin-left: 300px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
+
+.update_button_member{
+    margin-top:1px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    align-items: center;
+}
+
+.update_button_member button, 
+.update_button_member a{
+    padding: 8px 16px;
     height: 30px;
+    width: 80px;
+    text-align: center;
     border-radius: 5px;
-    margin-top: 5px;
-    background-color: #ffffff;
+    background-color: #373cbb;
+    color: #ffffff;
+    border: none;
     cursor: pointer;
 }
-.update_pass_form button:hover{
-   background-color: #320ab3;
-    color: #ffffff;
-    border-color: #532fb6;
+.update_button_member button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.25);
+}
+.update_button_member a{
+    text-decoration: none;
+    color: #9c9a9a;
+    background-color: #ffffff !important;
+}
+
+/*Password Conditions*/
+.password_icons {
+    margin:10px 0;
+
+    color:#666;
+    font-size: 14px;
+    list-style: none;
+}
+.password_icons li {
+    list-style: none;
+    display:flex;
+    align-items: center;
+    gap:8px;
+    margin-bottom: 5px;
+}
+
+.password_icons li::before {
+    content: "✗";
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ccc;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 8px;
+}
+
+.password_icons li.valid::before {
+    content: "✓";
+    color: green;
+    background: rgb(138, 238, 138);
+    margin-right: 5px;
 }
 
 /* =================================
