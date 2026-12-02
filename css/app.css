@@ -5777,6 +5777,9 @@ body {
     position: relative;
     width: 100%;
     height: 350px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
 /* Pie chart */
@@ -6858,10 +6861,116 @@ body {
     height: 350px;
 }
 
-/* Canvas */
-.chart-content canvas {
-    display: block;
-    max-width: 100%;
+/* Category Pie Chart Container */
+.category-pie-container {
+    height: auto !important;
+    min-height: 0 !important;
 }
 
+/* Pie Chart Content */
+.category-pie-content {
+    width: 100%;
+    height: 360px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+/* Control Pie Chart Size */
+.category-pie-wrapper {
+    width: 320px;
+    height: 320px;
+    max-width: 100%;
+    position: relative;
+}
+
+.category-pie-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+.report-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 20px;
+    gap: 20px;
+}
+.export-report-container {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 20px 0 25px;
+}
+
+/* Export PDF Button */
+.export-pdf-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    margin-top:20px;
+}
+
+.export-pdf-btn:hover {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+    color: #1f2937;
+}
+.export-pdf-btn span {
+    font-size:20px;
+}
+
+/* PDF Export Layout */
+
+#reportToExport {
+    background: #ffffff;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #263238;
+}
+
+#reportToExport .statistics-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#reportToExport .stat-card {
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    break-inside: avoid;
+}
+
+#reportToExport .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#reportToExport .chart-container {
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    break-inside: avoid;
+}
+
+#reportToExport .report-details {
+    margin-top: 25px;
+}
+
+#reportToExport .pagination {
+    display: none;
+}
 

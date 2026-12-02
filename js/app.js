@@ -579,4 +579,162 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 });
+// ==============================
+// Most Borrowed Book Categories Pie Chart
+// ==============================
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const ctx = document.getElementById('mostBorrowedCategoriesChart');
+
+    if (ctx && typeof Chart !== 'undefined') {
+
+        new Chart(ctx, {
+            type: 'pie',
+
+            data: {
+                labels: window.categoryLabels,
+
+                datasets: [{
+                    label: 'Total Borrowings',
+                    data: window.categoryValues,
+
+                    backgroundColor: [
+                        '#8B5CF6', // Purple
+                        '#10B981', // Green
+                        '#F59E0B', // Orange
+                        '#EC4899', // Pink
+                        '#3B82F6', // Blue
+                        '#EF4444', // Red
+                        '#14B8A6'  // Teal
+                    ],
+
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+
+                                const total = context.dataset.data.reduce(
+                                    (sum, value) => sum + value, 0
+                                );
+
+                                const value = context.raw;
+
+                                const percentage = total > 0
+                                    ? (value / total * 100).toFixed(1)
+                                    : 0;
+
+                                return context.label + ': ' +
+                                    value + ' borrowings (' +
+                                    percentage + '%)';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+
+// ==========================================
+// Export Report to PDF
+// ==========================================
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const exportBtn = document.getElementById('exportPdfBtn');
+
+    if (exportBtn) {
+
+        exportBtn.addEventListener('click', function () {
+
+            const report = document.getElementById('reportToExport');
+
+            if (!report) {
+                alert('Report content not found.');
+                return;
+            }
+
+            const options = {
+                margin: 8,
+
+                filename: 'Library_Report.pdf',
+
+                image: {
+                    type: 'jpeg',
+                    quality: 0.98
+                },
+
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    windowWidth: 1400
+                },
+
+                jsPDF: {
+                    unit: 'mm',
+                    format: 'a4',
+                    orientation: 'landscape'
+                },
+
+                pagebreak: {
+                    mode: ['css', 'legacy']
+                }
+            };
+
+            
+        html2pdf()
+            .set(options)
+            .from(report)
+            .outputPdf('blob')
+            .then(async function (pdfBlob) {
+
+                try {
+                    const fileHandle = await window.showSaveFilePicker({
+                        suggestedName: 'Library_Report.pdf',
+                        types: [{
+                            description: 'PDF Files',
+                            accept: {
+                                'application/pdf': ['.pdf']
+                            }
+                        }]
+                    });
+
+                    const writable = await fileHandle.createWritable();
+
+                    await writable.write(pdfBlob);
+                    await writable.close();
+
+                } catch (error) {
+
+                    if (error.name === 'AbortError') {
+                        return;
+                    }
+
+                    console.error('PDF Export Error:', error);
+                    alert('Unable to export PDF.');
+
+                }
+
+            });
+
+                });
+            }
+});
+
 
