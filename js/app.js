@@ -379,42 +379,66 @@ document.addEventListener('DOMContentLoaded', function () {
         let chartLabel = '';
         let yAxisLabel = '';
 
-        if (reportType === 'borrowing') {
+        if (window.reportType === 'borrowing') {
             chartLabel = 'Total Borrowings';
             yAxisLabel = 'Number of Borrowings';
 
-        } else if (reportType === 'book') {
+        } else if (window.reportType === 'book') {
             chartLabel = 'Book Quantity';
             yAxisLabel = 'Quantity';
 
-        } else if (reportType === 'member') {
-            chartLabel = 'Total Members';
+        } else if (window.reportType === 'member') {
+            chartLabel = 'New Members';
             yAxisLabel = 'Number of Members';
+            xAxisLabel = 'Month';
 
-        } else if (reportType === 'fine') {
+        } else if (window.reportType === 'fine') {
             chartLabel = 'Fine Amount';
             yAxisLabel = 'Amount (RM)';
 
-        } else if (reportType === 'reservation') {
+        } else if (window.reportType === 'reservation') {
             chartLabel = 'Total Reservations';
             yAxisLabel = 'Number of Reservations';
         }
 
-        new Chart(ctx, {
+        const existingChart = Chart.getChart(ctx);
 
-            type: 'bar',
+        if (existingChart) {
+            existingChart.destroy();
+        }
+
+        const chartType = window.reportType === 'member' ? 'line' : 'bar';
+
+        new Chart(ctx, {
+            
+
+            type: chartType,
 
             data: {
-                labels: chartLabels,
+                labels: window.chartLabels,
 
                 datasets: [{
-                    label: chartLabel,
-                    data: chartValues,
-                    backgroundColor: '#8b5cf6',
+                    label: window.chartLabel,
+                    data: window.chartValues,
+
+                    backgroundColor: window.reportType === 'member'
+                        ? 'rgba(139, 92, 246, 0.15)'
+                        : '#8b5cf6',
+
                     borderColor: '#7c3aed',
-                    borderWidth: 1,
-                    borderRadius: 8
-                }]
+
+                    borderWidth: window.reportType === 'member' ? 2 : 1,
+
+                    borderRadius: window.reportType === 'member' ? 0 : 8,
+
+                    tension: window.reportType === 'member' ? 0.35 : 0,
+
+                    fill: window.reportType === 'member',
+
+                    pointRadius: window.reportType === 'member' ? 4 : 0,
+
+                    pointBackgroundColor: '#7c3aed'
+}]
             },
 
             options: {
@@ -454,3 +478,84 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 });
+
+
+// ==============================
+// 10. Member Status Pie Chart
+// ==============================
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const ctx = document.getElementById('memberStatusChart');
+
+    console.log('Pie Chart Canvas:', ctx);
+    console.log('Member Labels:', window.memberStatusLabels);
+    console.log('Member Values:', window.memberStatusValues);
+
+    if (ctx && typeof Chart !== 'undefined') {
+
+        new Chart(ctx, {
+
+            type: 'pie',
+
+            data: {
+                labels: window.memberStatusLabels,
+
+                datasets: [{
+                    label: 'Members',
+
+                    data: window.memberStatusValues,
+
+                    backgroundColor: [
+                        '#8b5cf6',
+                        '#EF4444',
+                        '#f59e0b'
+                    ],
+
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+
+                                const total = context.dataset.data.reduce(
+                                    (sum, value) => sum + value, 0
+                                );
+
+                                const value = context.raw;
+
+                                const percentage = total > 0
+                                    ? (value / total * 100).toFixed(1)
+                                    : 0;
+
+                                return context.label + ': ' +
+                                    value + ' (' + percentage + '%)';
+                            }
+                        }
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+});
+
