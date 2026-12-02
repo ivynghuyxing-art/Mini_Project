@@ -44,30 +44,47 @@ if(is_post()){
 $_title = 'Add category';  
 include '../../admin_header.php';
 ?>
-<main class="main-content">
+<main class="main-content category-page">
 
+    <div class="category-page-header">
+        <h1>Add Category</h1>
 
-<form method="post" enctype="multipart/form-data">
-    <div class="display-message-cat">
-        <h1>Add category</h1>
+        <a href="home-category.php" class="category-back-btn">
+            ← Back to home
+        </a>
     </div>
 
-    <div>
-        <a href="/admin/Category/home-category.php">&lt;--- Back to home</a>
+    <div class="category-form-card">
+
+        <form method="post">
+
+            <div class="category-form-group">
+                <label for="name">Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter category name"
+                    required
+                >
+            </div>
+
+            <div class="category-form-actions">
+                <button type="submit" class="category-done">
+                    Done
+                </button>
+
+                <button type="reset" class="category-reset">
+                    Reset
+                </button>
+            </div>
+
+        </form>
+
     </div>
-    <div class="add-book-card-cat">
-        
-        <label for="name">Name</label>
-        <?php html_text('name', 'maxlength="100"') ?>
-        <?php err('name') ?>
 
-    <section>
-        <button>Done</button>
-        <button type="reset">Reset</button>
-    </section>
-
-    </div>
-
+</main>
 </form>
 </main>
 <?php

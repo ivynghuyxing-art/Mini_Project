@@ -1,67 +1,137 @@
+
 <?php
 
 include '../../_base.php';
 
 auth(['admin']);
-$stm = $_db->prepare('SELECT * FROM category');
+
+// Get all categories
+$stm = $_db->prepare("
+    SELECT *
+    FROM category
+    ORDER BY category_id ASC
+");
+
 $stm->execute();
-$category = $stm->fetchAll();
-    
+$categories = $stm->fetchAll();
 
+$_title = 'Category Management';
 
-$_title = ' Categories';
 include '../../admin_header.php';
-$message = temp('info');
-?>
-<main class="main-content">
-<form method="post" enctype="multipart/form-data">
-    <div class="admin-category-management">
-            <h1>Category management</h1>
 
-            <p>Add and view the categories </p>
+$message = temp('info');
+
+?>
+
+<main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <div class="admin-category-management">
+
+        <h1>Category Management</h1>
+
+        <p>Manage and organize your book categories.</p>
+
     </div>
+
+
+    <!-- CATEGORY CARD -->
     <div class="home-cat-card">
 
-        <?php if($message):?>
+        <!-- SUCCESS MESSAGE -->
+        <?php if ($message): ?>
+
             <div class="success-message">
                 <?= encode($message) ?>
             </div>
-        <?php endif;?>
-        <a href="/admin/Category/add-category.php" class="cat-btn-admin">+Add Category</a>
-        <div class="count-category">    
-            <?= count($category)?> records
-        </div>
-        
-        <?php if($category):?>
-            <table>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Action</th>
-                </tr>
 
-                <?php foreach($category as $c =>$cat):?>
+        <?php endif; ?>
+
+
+        <!-- ADD CATEGORY BUTTON -->
+        <a href="/admin/Category/add-category.php"
+           class="cat-btn-admin">
+
+            + Add Category
+
+        </a>
+
+
+        <!-- RECORD COUNT -->
+        <div class="count-category">
+
+            <?= count($categories) ?> records
+
+        </div>
+
+
+        <!-- CATEGORY TABLE -->
+        <?php if ($categories): ?>
+
+            <table>
+
+                <thead>
                     <tr>
-                    
-                        <td><?= $c + 1?></td>
-                        <td>
-                            <h3><?= encode($cat->name)?></h3>
-                        </td>
-                        <td>
-                            <a href="cat-update.php?category_id=<?= $cat->category_id  ?>">Update</a>
-                            <a href="cat-delete.php?category_id=<?= $cat->category_id  ?>">Delete</a>
-                        </td> 
+                        <th>No.</th>
+                        <th>Name</th>
+                        <th>Action</th>
                     </tr>
-                <?php endforeach?>
+                </thead>
+
+                <tbody>
+
+                    <?php foreach ($categories as $index => $cat): ?>
+
+                        <tr>
+
+                            <!-- NUMBER -->
+                            <td>
+                                <?= $index + 1 ?>
+                            </td>
+
+
+                            <!-- CATEGORY NAME -->
+                            <td>
+                                <h3>
+                                    <?= encode($cat->name) ?>
+                                </h3>
+                            </td>
+
+
+                            <!-- ACTION -->
+                            <td>
+
+                                <a href="cat-update.php?category_id=<?= (int)$cat->category_id ?>">
+                                    Update
+                                </a>
+
+                                <a href="cat-delete.php?category_id=<?= (int)$cat->category_id ?>">
+                                    Delete
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                </tbody>
+
             </table>
-            <?php else:?>
-                <p>No category added</p>
-        <?php endif ?>
+
+        <?php else: ?>
+
+            <p>No category added</p>
+
+        <?php endif; ?>
 
     </div>
 
-</form>
 </main>
+
+
 <?php
- include '../../_footer.php';
+
+include '../../_footer.php';
+
 ?>
