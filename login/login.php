@@ -84,30 +84,45 @@
     </div>
 </header>
 
+
+<main class="main-content">
+
+<div class="login_layout">
+    <div class="image-auth-card">
+         <img src="/images/layout.png" alt="Story Vault">
+    </div>
+
 <div class="auth-card">
+        <div class="message-login">
+            <h1 class="auth-card__title">Welcome Back</h1>
+            <p>Login account </p>
+        </div>
     <form method="post" class="auth-form">
-        <h4 class="auth-card__title">Welcome to Story Vault</h4>
+
+
         <label for="email" class="sr-only">Email</label>
-        <div class="field">
+        <div>
             <?php html_text('email', 'placeholder="Email address" maxlength="100"') ?>
             <?php err('email') ?>
         </div>
         
 
         <label for="password" class="sr-only">Password</label>
-        <div class="field">
-            <?php html_password('password', 'placeholder="Password" maxlength="100"') ?>
+        <div>
+            <div class="password-wrapper">
+            <?php html_password('password', 'placeholder="Password" maxlength="100" id="password"') ?>
+            <a href="#" class="toggleBtn" data-target="#password"> 
+                <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
+            </a>
+
+            </div>
+        </div>
+
+        <div class="error-slot">
             <?php err('password') ?>
         </div>
 
-        <div class="auth-form__row">
-            <a href="javascript:void(0)"
-               id="toggleBtn"
-               onclick="toggleViews()"
-               class="auth-link-muted">
-                Show Password
-            </a>
-
+        <div>
             <a href="forget_pass.php" class="auth-link-forget">
                 Forgot password?
             </a>
@@ -117,18 +132,13 @@
 
         <p class="auth-footer-text">
             Don't have an account?
-            <a href="register.php" class="auth-link">Register here</a>
-        </p>
-
-        <p class="auth-footer-text">
-            <a href="/_head.php" class="auth-link">
-                ← Back to Home Page
-            </a>
+            <a href="register.php" class="auth-link">Sign Up</a>
         </p>
 
     </form>
 </div>
-
+</div>
+</main>
 <?php
     include '../_footer.php';
 ?>

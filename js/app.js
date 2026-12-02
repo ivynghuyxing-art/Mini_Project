@@ -4,6 +4,9 @@
 // ========================================
 
 function toggleAllPassword() {
+    if(event) {
+        event.preventDefault();
+    }
     const $inputs = $('.password_input');
     const $btns = $('#allToggleBtn');
 
@@ -21,25 +24,26 @@ function toggleAllPassword() {
 // 2. Toggle Individual Password
 // ========================================
 
-function toggleViews() {
-    const $input = $('#password');
-    const $btn = $('#toggleBtn');
+$(document).on('click', '.toggleBtn', function(e){
+    e.preventDefault();
 
-    const isHidden = $input.attr('type') === 'password';
+    const $Input = $($(this).data('target'));  
+    const isHidden = $Input.attr('type') === 'password';
 
-    $input.attr('type', isHidden ? 'text' : 'password');
+    $Input.attr('type', isHidden ? 'text' : 'password');
 
-    $btn.text(
-        isHidden ? "Hide Password" : "Show Password"
-    );
-}
+    $(this).find('#eyeIcon').attr('src',
+        isHidden ? "/images/toggle_password.png" 
+        : "/images/toggle_password_off.png"
+    )
 
+
+});
 
 // ========================================
 // 3. Evaluate Password Strength
 // ========================================
 function evalPasswordStrength() {
-
     const strength = document.getElementById('password').value;
     const progress_bar = document.getElementById('percentage_password');
     const message = document.getElementById('message_password');
@@ -70,26 +74,43 @@ function evalPasswordStrength() {
 
     if (percentages === 100) {
         progress_bar.style.background = 'green';
-        message.textContent = percentages + '%. The password is strong.';
+        message.style.color = 'green';
+        message.textContent = 'The password is strong.';
     }
     else if (percentages >= 80) {
         progress_bar.style.background = 'lightgreen';
-        message.textContent = percentages + '%. The password is moderate.';
+        message.style.color = 'lightgreen';
+        message.textContent = 'The password is moderate.';
     }
     else if (percentages >= 60) {
         progress_bar.style.background = 'orange';
-        message.textContent = percentages + '%. The password is weak.';
+        message.style.color = 'orange';
+        message.textContent = 'The password is weak.';
     }
     else if (percentages >= 20) {
         progress_bar.style.background = 'red';
-        message.textContent = percentages + '%. The password is very weak.';
+        message.style.color = 'red';
+        message.textContent = 'The password is very weak.';
     }
     else {
-        progress_bar.style.background = 'gray';
-        message.textContent = percentages + '%.';
+        progress_bar.style.background = 'white';
+        message.style.color = 'black';
+        message.textContent = '-';
     }
-}
 
+    const condition = {
+        length: strength.length >= 8 && strength.length <= 20,
+        uppercase: /[A-Z]/.test(strength),
+        lowercase: /[a-z]/.test(strength),
+        number: /[0-9]/.test(strength),
+        special: /[!@#$%^&*()_+]/.test(strength)
+    }
+
+    document.querySelectorAll('#Condition_password li').forEach(function(li){
+    li.classList.toggle('valid', condition[li.dataset.rule]);
+});
+
+}
 
 // ========================================
 // 4. Profile Photo Live Preview

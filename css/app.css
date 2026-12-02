@@ -14,22 +14,17 @@ body {
     color: #333333;
 }
 
-.field{
-    position: relative;
+.error_slot{    
+    min-height: 25px;
 }
 
-.field .err{
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 15px;
-    color: red;
-    pointer-events: none;                                       
-}
 .err{
+    display: block;
+    margin: 0px;
     font-size: 15px;
+    line-height: 20px;
     color: red;
+    text-align: left;
 }
 
 /*Display temp message*/
@@ -629,20 +624,12 @@ body {
 .password_progress{
     background: rgb(239, 238, 238);
     height: 8px;
+    margin-top: 10px;
     border: 1px solid rgb(255, 255, 255);
     border-radius: 4px;
     overflow: hidden;
 }
-.auth-form_row{
-    margin-bottom: 15px;
-}
 
-#eyeIcon {
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    vertical-align: middle;
-}
 .pass-percentage{
    height: 8px;
    width: 0%;
@@ -650,10 +637,13 @@ body {
     
 }
 /*Password progress message */
-.pass_contain{
+.pass_contain,
+#message_password{
     color: #000000;
     font-family: 'Arial', Times, serif;
-    font-size: 10px;
+    font-size: 15px;
+
+    text-align: left;
 }
 .pass-contain ul{
     list-style-type: outside ;
@@ -674,27 +664,48 @@ body {
 /* auth form login part*/
 .auth-form{
     text-align: center;
-    margin: 180px auto 0;
+    align-items: end;
+    margin: 0px auto 0;
+    margin-left: 50px;
     box-sizing: border-box;
-    border: 1px solid black;
+    background-color: #fff;
+    border: 1px solid rgb(255, 255, 255);
+    box-shadow: 0 12px 30px rgba(31, 41, 80, 0.12) ;
+    flex:1;
+    justify-content: center;
     border-radius: 10px;
     padding: 20px;
-    width: 400px;
-    height: 330px;
+    width: 570px;
+    
+    height: 420px;
 }
 
+.message-login{
+    max-width: 900px;
+    margin: 50px auto 40px !important;
+    margin-left: 60px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
+
+.auth-card__title{
+    margin-bottom: 1px;
+}
 .auth-form label{
     display: block;
     text-align: left;
     margin-bottom: 5px;
+    margin-top: 5px;
     font-size: 14px;
+    font-weight: bold;
     color: #333333;
 }
 .auth-form input[type="text"],
 .auth-form input[type="password"]{
     width: 100%;
     padding: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     border: 1px solid #cccccc;
     border-radius: 4px;
     box-sizing: border-box;
@@ -713,41 +724,82 @@ body {
 }
 .auth-link-forget{
     font-size:15px;
+    margin-top: 15px;
     box-sizing: border-box;
     text-decoration: none;
-    margin-left: 120px;
+    margin-left: 400px;
     font-family: 'Arial', Times, serif;
 }
 
 .auth-btn-primary{
-    margin-top: 15px;
+    margin-top: 60px;
     margin-bottom: 10px;
     padding: 8px 16px;
-    height: 30px;
-    width: 80px;
+    height: 40px;
+    width: 400px;
     text-align: center;
-    border-radius: 5px;
-    background-color: #ffffff;
+    border-radius: 29px;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    background-color:#5b45c0;
     cursor: pointer;
 }
 .auth-btn-primary:hover{
-    background-color: #320ab3;
+    background-color:#4a37a6;
     color: #ffffff;
-    border-color: #532fb6;
 }
 .auth-footer-text{
     font-family: 'Times New Roman', Times, serif;
 }
-/*Register*/
+
+.login_layout{
+    display: flex;
+    padding: 0px !important;
+    margin: 0 !important;
+    gap: 0px;
+
+    border-radius: 10px;
+}
+
+.image-auth-card{
+    flex: 0 0 10%;
+    margin-left: 240px;
+    display: flex;
+    border: none;
+    margin: 0 !important;
+    width: auto;
+    border-radius: 10px;
+    border: #ffffff solid 1px;
+    background-color: #ffffff;
+}
+.image-auth-card img{
+    position: relative;
+    margin-left: 20px ;
+    width: 400px;
+    padding: 20px;
+    height: 650px;
+    border-radius: 15px;
+    border: #ffffff solid 1px;
+    top: 0;
+    
+}
+
+/*---------------------------
+            Register         
+-----------------------------*/
 .auth-form-register{
     text-align: center;
-    margin: 100px auto 0;
+    margin: 10px auto 0;
+    margin-left:5px;
     box-sizing: border-box;
-    border: 1px solid black;
+    border: 1px solid rgb(255, 255, 255);
+    background-color: #fff;
+    box-shadow: 0 12px 30px rgba(31, 41, 80, 0.12) ;
     border-radius: 10px;
     padding: 20px;
-    width: 400px;
-    height: 579px;
+    width: 670px;
+    height: auto;
 }
 .auth-form-register label{
     display: block;
@@ -760,8 +812,9 @@ body {
     width: 100%;
     padding: 10px;
     margin-bottom: 15px;
-    border: 1px solid #cccccc;
-    border-radius: 4px;
+    background-color: #ebe9e9;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
     box-sizing: border-box;
 }
 .auth-form-register li{
@@ -769,27 +822,91 @@ body {
     color: #000000;
     font-size: 15px;
 }
+.register-layout{
+    display: flex;
+    padding: 0px ;
+    margin: 0 0 0 ;
+    gap: 0px;
+}
+.register-form-layer{
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    margin-right:250px ;
+    box-sizing: border-box;
+}
+.image-registe{
+    flex: 0 0 10%;
+    margin-left: 200px;
+    display: flex;
+    border: none;
+    margin: 0 !important;
+    width: auto;
+    border-radius: 10px;
+    border: #ffffff solid 1px;
+    background-color: #ffffff;
+}
+.image-registe img{
+    position: relative;
+    margin-left: 20px ;
+    width: 440px;
+    padding: 20px;
+    height: 790px;
+    border-radius: 15px;
+    border: #ffffff solid 1px;
+    top: 0;
+    
+}
+.message_register{
+    max-width: 900px;
+    margin: 0px 0px 10px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
+/*---------------------------
+        Reset password      
+----------------------------- */
 .auth-card-pass{
     text-align: center;
-    margin: 130px auto 0;
+    margin: 10px auto 0;
+    margin-left: 250px;
     box-sizing: border-box;
-    border: 1px solid black;
+    border: 1px solid rgb(234, 231, 231);
+    background-color: #fff;
+    box-shadow: 0 12px 30px rgba(31, 41, 80, 0.12);
     border-radius: 10px;
     padding: 20px;
-    width: 400px;
-    height: 300px;
+    width: 450px;
+    height: 350px;
+}
+.message_reset_password_m{
+    max-width: 900px;
+    margin: 10px auto 40px !important;
+    margin-left: 200px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #29368f;
+}
+.message_reset_password_m p{
+    margin-top:5px ;
+    color: #3b3176;
+    font-size: 14px;
 }
 .auth-card-pass input{
     width: 100%;
     padding: 10px;
-    border: 1px solid #cccccc;
+    margin-top: 15px;
+    border: 1px solid #f3f1f1;
+    background-color: #ececec;
     border-radius: 4px;
     box-sizing: border-box;
 }
 .auth-card-pass label{
     display: block;
     text-align: left;
-    margin-bottom: 5px;
+    font-weight: bold;
+    margin-top: 35px;
     font-size: 14px;
     color: #333333;
 }
@@ -797,6 +914,8 @@ body {
     font-size: medium;
     margin-bottom: 10px;
 }
+
+
 /* =========================================
    GENERAL PAGE
 ========================================= */
@@ -909,9 +1028,10 @@ body {
 /*Token password*/
 .tokenForm{
     text-align: center;
-    margin: 130px auto 0;
+    margin: 10px auto 0;
     box-sizing: border-box;
-    border: 1px solid black;
+    border: 1px solid rgb(255, 255, 255);
+    background-color: #fff ;
     border-radius: 10px;
     padding: 20px;
     width: 400px;
@@ -921,7 +1041,8 @@ body {
     width: 100%;
     padding: 10px;
     margin-bottom: 20px;
-    border: 1px solid #cccccc;
+    border: 1px solid #e5e4e4;
+    background-color: #fafafa;
     border-radius: 4px;
     box-sizing: border-box;
 }
@@ -932,16 +1053,25 @@ body {
     height: 30px;
     width: 80px;
     text-align: center;
+    color: #fff;
     border-radius: 5px;
-    background-color: #ffffff;
+    border: none;
+    background-color:#4927e4;
     cursor: pointer;
 }
 .tokenForm button:hover{
-    background-color: #320ab3;
+    background-color:#3d26b1;;
     color: #ffffff;
-    border-color: #532fb6;
 }
 
+.message_reset_password {
+    max-width: 900px;
+    margin: 10px auto 40px !important;
+    margin-left: 10px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
 /*Update password*/
 .update_pass_form{
     text-align: center;
@@ -953,7 +1083,7 @@ body {
     border-radius: 10px;
     padding: 20px;
     width: 600px;
-    height: 455px;
+    height: auto;
 }
 
 .update_pass_form label{
@@ -967,7 +1097,8 @@ body {
 .update_pass_form input{
     width: 100%;
     padding: 10px;
-    margin-bottom: 25px;
+    padding-right: 40px;
+    margin-bottom: 15px;
     background-color: #edebeb;
     border: 1px solid #ffffff;
     border-radius: 4px;
@@ -1011,16 +1142,50 @@ body {
     color: #ffffff;
     border: none;
     cursor: pointer;
+    margin-top: 30px;
 }
 .update_button_member button:hover{
     transform: translateY(-2px);
     box-shadow: 0 6px 15px rgba(79, 70, 229, 0.25);
 }
+
 .update_button_member a{
     text-decoration: none;
     color: #9c9a9a;
     background-color: #ffffff !important;
 }
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input[type="password"],
+.password-wrapper input[type="text"] {
+    width: 100%;
+    display: block;
+    padding-right: 40px;
+    margin-bottom: 0px;
+}
+
+/*Eye Icon password*/
+.toggleBtn{
+    position:absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+}
+
+.toggleBtn img {
+    width: 20px;
+    height: 20px;
+
+    display: block;
+    cursor: pointer;
+}
+
 
 /*Password Conditions*/
 .password_icons {

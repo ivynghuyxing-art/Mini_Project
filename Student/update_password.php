@@ -87,27 +87,34 @@ include '../_head.php';
     </div>
 <form method="post" class="update_pass_form">
     <label for="password">Current Password</label>
-    <div class="field">
+    <div class="password-wrapper">
         <?php html_password('current', 'class="password_input" id="current"') ?>
+        <a href="#" class="toggleBtn" data-target="#current"> 
+            <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
+        </a>
+    </div>
+
+    <div class="error-slot">
         <?php err('current') ?>
     </div>
 
     <label for="password">Password</label>
-    <div class="field">
+    <div class="password-wrapper">
         <?php html_password('password', 'class="password_input" id="password"') ?>
-    <?php err('password') ?>
+        <a href="#" class="toggleBtn" data-target="#password"> 
+            <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
+        </a>
+
+    </div>
+    <div class="error-slot">
+        <?php err('password') ?>
     </div>
 
     <div class="password_progress">
         <div id="percentage_password" class="pass-percentage"></div>
     </div>
     <p id="message_password"></p>
-        
-    <div class="auth-form_row">
-            <a href="#" id="toggleBtn" onclick="toggleAllPassword(event)"> 
-                <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
-            </a>
-    </div>
+    
 
     <p class="pass_contain">Password must contain:</p>
         <ul class="password_icons" id="Condition_password">
@@ -119,8 +126,13 @@ include '../_head.php';
         </ul> 
 
     <label for="confirm">Confirm</label>
-    <div class="field">
-        <?php html_password('confirm', 'class="password_input"') ?>
+    <div class="password-wrapper">
+        <?php html_password('confirm', 'class="password_input" id="confirm"') ?>
+        <a href="#" class="toggleBtn" data-target="#confirm"> 
+            <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
+        </a>
+    </div>
+    <div class="error-slot">
         <?php err('confirm') ?>
     </div>
     <div class="update_button_member">
@@ -210,22 +222,22 @@ function evalPasswordStrength() {
 document.getElementById('password').addEventListener('input', evalPasswordStrength);
 evalPasswordStrength();
 
-function toggleAllPassword() {
-    if(event) {
-        event.preventDefault();
-    }
-    const $inputs = $('.password_input');
-    const $btns = $('#allToggleBtn');
 
-    const isHiddens = $inputs.prop('type') === 'password';
+$(document).on('click', '.toggleBtn', function(e){
+    e.preventDefault();
 
-    $inputs.prop('type', isHiddens ? 'text' : 'password');
+    const $Input = $($(this).data('target'));  
+    const isHidden = $Input.attr('type') === 'password';
 
-    $('#eyeIcon').attr('src',
-        isHiddens ? "/images/toggle_password.png" 
+    $Input.attr('type', isHidden ? 'text' : 'password');
+
+    $(this).find('#eyeIcon').attr('src',
+        isHidden ? "/images/toggle_password.png" 
         : "/images/toggle_password_off.png"
     )
-}
+
+
+});
 </script>
 
 <?php

@@ -90,18 +90,32 @@
             <img src="/images/logo.png" alt="Logo">
         </div>
 </header>
-
+<main class="main-content">
+    <div class="message_reset_password">
+        <h1>Reset password</h1>
+        <p>Resetting a new password</p>
+    </div>
 <form method="post" class="tokenForm">
-    <h2>Reset new password</h2>
+    
     <label for="password">Password</label>
-    <div class="field">
-        <?php html_password('password', 'class="password_input" id="password"') ?>
+    <div class="password-wrapper">
+        <?php html_password('password', ' placeholder="Enter new password "class="password_input" id="password"') ?>
+        <a href="#" class="toggleBtn" data-target="#password"> 
+                <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
+        </a>
+    </div>
+    <div class="error_slot">
         <?php err('password') ?>
     </div>
 
     <label for="confirm">Confirm</label>
-    <div class="field">
-        <?php html_password('confirm', 'class="password_input"') ?>
+    <div class="password-wrapper">
+        <?php html_password('confirm', ' placeholder="Confirm password " class="password_input" id="confirm"') ?>
+        <a href="#" class="toggleBtn" data-target="#confirm"> 
+                <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
+        </a>
+    </div>
+    <div class="error_slot">
         <?php err('confirm') ?>
     </div>
     
@@ -111,22 +125,14 @@
     </div>
     <p id="message_password"></p>
         
-    <div class="auth-form__row">
-            <a href="javascript:void(0)"
-            id="allToggleBtn"
-            onclick="toggleAllPassword()"
-            class="auth-link-muted">
-                Show All Passwords
-            </a>
-    </div>
 
     <p class="pass_contain">Password must contain:</p>
-        <ul>
-            <li>Must contain at least 8 or 20 characters</li>
-            <li>Must contain at least one uppercase letter</li>
-            <li>Must contain at least one lowercase letter</li>
-            <li>Must contain at least one number</li>
-            <li>Must contain at least one special character (!@#$%^&*()_+)</li>
+        <ul class="password_icons" id="Condition_password">
+            <li data-rule="length">Must contain at least 8 or 20 characters</li>
+            <li data-rule="uppercase">Must contain at least one uppercase letter</li>
+            <li data-rule="lowercase">Must contain at least one lowercase letter</li>
+            <li data-rule="number">Must contain at least one number</li>
+            <li data-rule="special">Must contain at least one special character (!@#$%^&*()_+)</li>
         </ul> 
 
     <section>
@@ -134,7 +140,7 @@
         <button type="reset">Reset</button>
     </section>
 </form>
-
+</main>
 <script>
     document.getElementById('password').addEventListener('input', evalPasswordStrength);
     evalPasswordStrength();

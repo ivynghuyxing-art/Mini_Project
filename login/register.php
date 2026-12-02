@@ -297,55 +297,77 @@ if (!$_err) {
         </div>
 </header>
 
-<div class="auth-card">
+
+<main class="main-content">
+<div class="register-layout">
+
+    <div class="image-registe">
+       <img src="/images/layout.png" alt="Story Vault">
+    </div>
+
+    <div class="register-form-layer">
+        <div class="message_register">
+            <h1 class="auth-card__title">Create an account</h1>
+            <p>Create your account and start exploring our library</p>
+        </div>
+
+    <div class="auth-card">
         <form method="post" class="auth-form-register">
-            <h4 class="auth-card__title">Create an account</h4>
+            
+    
             <label for="username" class="sr-only">Name</label>
             <div class="field">
                 <?php html_text('username', 'placeholder="Enter your full name" maxlength="100"', $name) ?>
+                
+            </div>
+            <div class="error_slot">
                 <?php err('username') ?>
             </div>
 
             <label for="email" class="sr-only">Email</label>
             <div class="field">
                 <?php html_text('email', 'placeholder="Enter your email address" maxlength="254"', $email) ?>
+                
+            </div>
+            <div class="error_slot">
                 <?php err('email') ?>
             </div>
 
             <label for="password" class="sr-only">Password</label>
-            <div class="field">
+            <div class="password-wrapper">
                 <?php html_password('password','class="password_input" id="password" placeholder="Enter your password"', $password) ?>
+                <a href="#" class="toggleBtn" data-target="#password"> 
+                <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
+            </a>
+            </div>
+            <div class="error_slot">
                 <?php err('password') ?>
             </div>
-    
-            <label for="confirm" class="sr-only">Confirm password</label>
-            <div class="field">
-                <?php html_password('confirm', 'class="password_input" id="confirm" placeholder="Confirm password"', $confirm) ?>
-                <?php err('confirm') ?>
-            </div>
-
-            <div class="auth-form__row">
-                <a href="javascript:void(0)"
-                id="allToggleBtn"
-                onclick="toggleAllPassword()"
-                class="auth-link-muted">
-                    Show All Password
-                </a>
-            </div>
-
         <div class="password_progress">
             <div id="percentage_password" class="pass-percentage"></div>
         </div>
         <p id="message_password"></p>
         
         <p class="pass_contain">Password must contain:</p>
-        <ul>
-            <li>Must contain at least 8 or 20 characters</li>
-            <li>Must contain at least one uppercase letter</li>
-            <li>Must contain at least one lowercase letter</li>
-            <li>Must contain at least one number</li>
-            <li>Must contain at least one special character (!@#$%^&*()_+)</li>
+        <ul class="password_icons" id="Condition_password">
+            <li data-rule="length">Must contain at least 8 or 20 characters</li>
+            <li data-rule="uppercase">Must contain at least one uppercase letter</li>
+            <li data-rule="lowercase">Must contain at least one lowercase letter</li>
+            <li data-rule="number">Must contain at least one number</li>
+            <li data-rule="special">Must contain at least one special character (!@#$%^&*()_+)</li>
         </ul> 
+
+        <label for="confirm" class="sr-only">Confirm password</label>
+            <div class="password-wrapper">
+                <?php html_password('confirm', 'class="password_input" id="confirm" placeholder="Confirm password"', $confirm) ?>
+                <a href="#" class="toggleBtn" data-target="#confirm"> 
+                    <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
+                </a>
+            </div>
+            <div class="error_slot">
+                <?php err('confirm') ?>
+        </div>
+
 
             <button class="auth-btn-primary">Register</button>
 
@@ -354,8 +376,10 @@ if (!$_err) {
                 <a href="login.php" class="auth-link">Login here</a>
             </p>
         </form>
+    </div>
+    </div>
 </div>
-
+</main>
 <script>
     document.getElementById('password').addEventListener('input', evalPasswordStrength);
     evalPasswordStrength();
