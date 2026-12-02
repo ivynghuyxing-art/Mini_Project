@@ -136,43 +136,48 @@ $title = 'Verify Email | Library Hub';
     <script src="/js/app.js"></script>
 
 </head>
-
+<header class="header">
+    <div class="logo">
+        <img src="/images/logo.png" alt="Logo">
+    </div>
+</header>
 <body>
+    <main class="main-content">
+        <div id="info"><?= encode(temp('info') ?? '') ?></div>
 
-    <div id="info"><?= encode(temp('info') ?? '') ?></div>
+        <div class="auth-wrapper">
 
-    <div class="auth-wrapper">
+            <div class="auth-card">
 
-        <div class="auth-card">
+                <h1 class="auth-title">Verify Your Email</h1>
 
-            <h1 class="auth-title">Verify Your Email</h1>
-
-            <p class="auth-subtitle">
-                Enter the 6-digit code sent to <?= encode($email) ?>
-            </p>
-
-            <form method="post" class="auth-form">
-
-                <label for="code">Verification Code</label>
-
-                <?php html_text('code', 'maxlength="6" pattern="[0-9]{6}" inputmode="numeric"') ?>
-
-                <?php err('code') ?>
-
-                <button type="submit" class="register-btn">
-                    Verify
-                </button>
-
-                <p class="switch">
-                    Didn't receive the code?
-                    <a href="resend_verification.php">Resend</a>
+                <p class="auth-subtitle">
+                    Enter the 6-digit code sent to <?= encode($email) ?>
                 </p>
 
-            </form>
+                <form method="post" class="auth-form-e">
+
+                    <label for="code">Verification Code</label>
+
+                    <?php html_text('code', 'maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="Enter the code"') ?>
+
+                    <?php err('code') ?>
+
+                    <button type="submit" class="register-btn">
+                        Verify
+                    </button>
+
+                    <p class="switch">
+                        Didn't receive the code?
+                        <a href="resend_verification.php">Resend</a>
+                    </p>
+
+                </form>
+
+            </div>
 
         </div>
-
-    </div>
+        </main>
 
 </body>
 

@@ -12,9 +12,15 @@ $stm = $_db->prepare("
 ");
 $stm->execute();
 
-$stm= $_db->prepare('SELECT * FROM borrowing');
+$user_id = req('user_id');
+
+$stm= $_db->prepare('SELECT bor.*, username, title FROM borrowing bor
+                    LEFT JOIN book b ON b.book_id = bor.book_id
+                    LEFT JOIN user u ON u.user_id = bor.user_id
+                    ORDER BY bor.borrowing_id DESC');
 $stm->execute();
 $borrows = $stm->fetchAll();
+
 
 auth(['admin']);
 include '../../admin_header.php';
@@ -30,11 +36,12 @@ include '../../admin_header.php';
     </div>
     <div class="borrow-card">
         <?php if($borrows):?>
-            <?php foreach($borrows as $row): ?>
+            <?php foreach($borrows as $r=>$row): ?>
                 <table class="borrow-t">
                     <tr>
-                        <th>User ID</th>
-                        <th>Book ID</th>
+                        <th>No.</th>
+                        <th>Name</th>
+                        <th>Book name</th>
                         <th>Borrow Date</th>
                         <th>Due Date</th>
                         <th>Return Date</th>
@@ -44,8 +51,9 @@ include '../../admin_header.php';
                     </tr>
 
                     <tr>
-                        <td><?= encode($row->user_id) ?></td>
-                        <td><?= encode($row->book_id) ?></td>
+                        <td><?= $r + 1?></td>
+                        <td><?= encode($row->username ?? 'Unknown') ?></td>
+                        <td><?= encode($row->title) ?></td>
                         <td><?= encode($row->borrow_date) ?></td>
                         <td><?= encode($row->due_date) ?></td>
                         <?php if($row->status == 'RETURN'):?>

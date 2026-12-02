@@ -662,11 +662,11 @@ body {
 
 
 /* auth form login part*/
-.auth-form{
+.auth-form-e{
     text-align: center;
     align-items: end;
-    margin: 0px auto 0;
-    margin-left: 50px;
+    margin: 10px auto 0;
+    margin-left: 200px;
     box-sizing: border-box;
     background-color: #fff;
     border: 1px solid rgb(255, 255, 255);
@@ -679,7 +679,58 @@ body {
     
     height: 420px;
 }
-
+.auth-form{
+    text-align: center;
+    align-items: end;
+    margin: 10px auto 0;
+    margin-left:50px;
+    box-sizing: border-box;
+    background-color: #fff;
+    border: 1px solid rgb(255, 255, 255);
+    box-shadow: 0 12px 30px rgba(31, 41, 80, 0.12) ;
+    flex:1;
+    justify-content: center;
+    border-radius: 10px;
+    padding: 20px;
+    width: 570px;
+    
+    height: 420px;
+}
+.auth-card{
+    max-width: 900px;
+    margin: 10px auto 40px !important;
+    margin-left: 5px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
+.auth-form-e label{
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333333;
+}
+.auth-form-e button{
+    margin-top: 60px;
+    margin-bottom: 10px;
+    padding: 8px 16px;
+    height: 40px;
+    width: 400px;
+    text-align: center;
+    border-radius: 29px;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    background-color:#5b45c0;
+    cursor: pointer;
+}
+.auth-form-e button:hover{
+    background-color:#4a37a6;
+    color: #ffffff;
+}
 .message-login{
     max-width: 900px;
     margin: 50px auto 40px !important;
@@ -1029,6 +1080,7 @@ body {
 .tokenForm{
     text-align: center;
     margin: 10px auto 0;
+    margin-left: 410px;
     box-sizing: border-box;
     border: 1px solid rgb(255, 255, 255);
     background-color: #fff ;
@@ -1036,6 +1088,15 @@ body {
     padding: 20px;
     width: 400px;
     height: 460px;
+}
+.tokenForm label{
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333333;
 }
 .tokenForm input[type="password"], [type ="text"]{
     width: 100%;
@@ -1067,7 +1128,7 @@ body {
 .message_reset_password {
     max-width: 900px;
     margin: 10px auto 40px !important;
-    margin-left: 10px !important;
+    margin-left: 300px !important;
     padding: 1px !important; 
     text-align: left;
     color: #252b40;
@@ -1720,11 +1781,11 @@ body {
 ========================*/
 .borrow-card{
     box-sizing: border-box;
-    box-shadow: 2px 2px 3px rgb(205, 203, 203);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     border-radius: 10px;
     padding: 20px;
     width: 100%;
-    
+    background-color: #fff;
     max-width: 800px;     
     margin-left:100px;
     margin-top:10px ;
@@ -2716,13 +2777,14 @@ body {
             Borrow update           
 =======================================*/
 .card-borrow-management{
-    border: 2px solid #000000;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.25);
     border-radius: 5px;
-    margin: 20px auto 0;
+    margin: 10px auto 0;
     box-sizing: border-box;
     padding: 20px;
     width: 420px;
-    height: 530px;
+    height: auto;
     background-color: #fff;
 }
 
@@ -3739,7 +3801,7 @@ body {
 ===================================*/
 .delete-card{
     max-width: 480px;
-    margin: 160px 0px 0px 300px;
+    margin: 50px 0px 0px 300px;
     padding: 24px 28px;
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -3753,21 +3815,47 @@ body {
     font-weight: bold;
     text-align: left;
 }
-
-.delete-card button{
+.Message_delete_book{
+    color: #38199d;
+}
+.delete-card a {
+    text-decoration: none ;
+    padding: 5px ;
+    height: 5px;
+    font-weight: bold;
+    background-color: red;
+}
+.delete-card button, .delete-card a{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     width: 20%;
+    min-width: 80px;
     height: 30px;
-    margin-left: 20px ;
-    cursor: pointer;
+    margin-left: 20px;
+    padding: 0 12px;
     background: #fff;
     color: #000;
+    border: 1px solid #d9d9d9;
     border-radius: 3px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
 }
 .delete-card button:hover{
    background-color: #320ab3;
     color: #ffffff;
     border-color: #532fb6;
     cursor: pointer;
+}
+
+.delete-card a:hover{
+    background-color: red;
+    color: white;
+    font-weight: bold;
 }
 
 
@@ -5198,7 +5286,7 @@ body {
     padding: 20px;
     width: 100%;
     max-width: 700px;
-    height: 400px;
+    height: auto;
 }
 .u-card label{
     display: block;

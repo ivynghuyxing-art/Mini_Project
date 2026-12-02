@@ -45,6 +45,9 @@ $id = $stm->fetchColumn();
 include '../../admin_header.php';
 ?>
 <main class="main-content">
+    <div class="Message_delete_book">
+        <h1>Deleting Book details</h1>
+    </div>
 <form method="post">
     <div class="delete-card">
         <label>Delete</label>
