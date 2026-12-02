@@ -302,19 +302,19 @@ if (!$_err) {
             <h4 class="auth-card__title">Create an account</h4>
             <label for="username" class="sr-only">Name</label>
             <div class="field">
-                <?php html_text('username', 'placeholder="Full name..." maxlength="100"', $name) ?>
+                <?php html_text('username', 'placeholder="Enter your full name" maxlength="100"', $name) ?>
                 <?php err('username') ?>
             </div>
 
             <label for="email" class="sr-only">Email</label>
             <div class="field">
-                <?php html_text('email', 'placeholder="Email address..." maxlength="254"', $email) ?>
+                <?php html_text('email', 'placeholder="Enter your email address" maxlength="254"', $email) ?>
                 <?php err('email') ?>
             </div>
 
             <label for="password" class="sr-only">Password</label>
             <div class="field">
-                <?php html_password('password','class="password_input" id="password" placeholder="Password"', $password) ?>
+                <?php html_password('password','class="password_input" id="password" placeholder="Enter your password"', $password) ?>
                 <?php err('password') ?>
             </div>
     
