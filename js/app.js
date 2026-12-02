@@ -38,7 +38,6 @@ function toggleViews() {
 // ========================================
 // 3. Evaluate Password Strength
 // ========================================
-
 function evalPasswordStrength() {
 
     const strength = document.getElementById('password').value;

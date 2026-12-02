@@ -79,52 +79,153 @@ if (is_post()) {
     }
 include '../_head.php';
 ?>
+<main class="maint-content">
+    <div class="reset-password-member">
+        <h2>Reset Password</h2>
 
+        <p>Update your password to keep your account secure</p>
+    </div>
 <form method="post" class="update_pass_form">
     <label for="password">Current Password</label>
-    <?php html_password('current', 'class="password_input" id="current"') ?>
-    <?php err('current') ?>
+    <div class="field">
+        <?php html_password('current', 'class="password_input" id="current"') ?>
+        <?php err('current') ?>
+    </div>
 
     <label for="password">Password</label>
-    <?php html_password('password', 'class="password_input" id="password"') ?>
+    <div class="field">
+        <?php html_password('password', 'class="password_input" id="password"') ?>
     <?php err('password') ?>
-
-    <label for="confirm">Confirm</label>
-    <?php html_password('confirm', 'class="password_input"') ?>
-    <?php err('confirm') ?>
+    </div>
 
     <div class="password_progress">
         <div id="percentage_password" class="pass-percentage"></div>
     </div>
     <p id="message_password"></p>
         
-    <div class="auth-form__row">
-            <a href="javascript:void(0)"
-            id="allToggleBtn"
-            onclick="toggleAllPassword()"
-            class="auth-link-muted">
-                Show All Passwords
+    <div class="auth-form_row">
+            <a href="#" id="toggleBtn" onclick="toggleAllPassword(event)"> 
+                <img src="/images/toggle_password_off.png" id="eyeIcon" alt="Show Password">
             </a>
     </div>
 
     <p class="pass_contain">Password must contain:</p>
-        <ul>
-            <li>Must contain at least 8 or 20 characters</li>
-            <li>Must contain at least one uppercase letter</li>
-            <li>Must contain at least one lowercase letter</li>
-            <li>Must contain at least one number</li>
-            <li>Must contain at least one special character (!@#$%^&*()_+)</li>
+        <ul class="password_icons" id="Condition_password">
+            <li data-rule="length">Must contain at least 8 or 20 characters</li>
+            <li data-rule="uppercase">Must contain at least one uppercase letter</li>
+            <li data-rule="lowercase">Must contain at least one lowercase letter</li>
+            <li data-rule="number">Must contain at least one number</li>
+            <li data-rule="special">Must contain at least one special character (!@#$%^&*()_+)</li>
         </ul> 
 
-    <section>
-        <button type="submit">Submit</button>
-        <button type="reset">Reset</button>
-    </section>
-</form>
+    <label for="confirm">Confirm</label>
+    <div class="field">
+        <?php html_password('confirm', 'class="password_input"') ?>
+        <?php err('confirm') ?>
+    </div>
+    <div class="update_button_member">
+        <section>
+            <a href="/Student/profile.php">Cancel</a></button>
+            <button type="submit">Submit</button>
+            
+        </section>
+    </div>
+</form> 
+
+</main>
 
 <script>
-    document.getElementById('password').addEventListener('input', evalPasswordStrength);
-    evalPasswordStrength();
+// ========================================
+// Evaluate Password Strength
+// ========================================
+function evalPasswordStrength() {
+    const strength = document.getElementById('password').value;
+    const progress_bar = document.getElementById('percentage_password');
+    const message = document.getElementById('message_password');
+
+    let percentages = 0;
+
+    if (strength.length >= 8 && strength.length <= 20) {
+        percentages += 20;
+    }
+
+    if (/[!@#$%^&*()_+]/.test(strength)) {
+        percentages += 20;
+    }
+
+    if (/[A-Z]/.test(strength)) {
+        percentages += 20;
+    }
+
+    if (/[a-z]/.test(strength)) {
+        percentages += 20;
+    }
+
+    if (/[0-9]/.test(strength)) {
+        percentages += 20;
+    }
+
+    progress_bar.style.width = percentages + '%';
+
+    if (percentages === 100) {
+        progress_bar.style.background = 'green';
+        message.style.color = 'green';
+        message.textContent = 'The password is strong.';
+    }
+    else if (percentages >= 80) {
+        progress_bar.style.background = 'lightgreen';
+        message.style.color = 'lightgreen';
+        message.textContent = 'The password is moderate.';
+    }
+    else if (percentages >= 60) {
+        progress_bar.style.background = 'orange';
+        message.style.color = 'orange';
+        message.textContent = 'The password is weak.';
+    }
+    else if (percentages >= 20) {
+        progress_bar.style.background = 'red';
+        message.style.color = 'red';
+        message.textContent = 'The password is very weak.';
+    }
+    else {
+        progress_bar.style.background = 'white';
+        message.style.color = 'black';
+        message.textContent = '-';
+    }
+
+    const condition = {
+        length: strength.length >= 8 && strength.length <= 20,
+        uppercase: /[A-Z]/.test(strength),
+        lowercase: /[a-z]/.test(strength),
+        number: /[0-9]/.test(strength),
+        special: /[!@#$%^&*()_+]/.test(strength)
+    }
+
+    document.querySelectorAll('#Condition_password li').forEach(function(li){
+    li.classList.toggle('valid', condition[li.dataset.rule]);
+});
+
+}
+
+document.getElementById('password').addEventListener('input', evalPasswordStrength);
+evalPasswordStrength();
+
+function toggleAllPassword() {
+    if(event) {
+        event.preventDefault();
+    }
+    const $inputs = $('.password_input');
+    const $btns = $('#allToggleBtn');
+
+    const isHiddens = $inputs.prop('type') === 'password';
+
+    $inputs.prop('type', isHiddens ? 'text' : 'password');
+
+    $('#eyeIcon').attr('src',
+        isHiddens ? "/images/toggle_password.png" 
+        : "/images/toggle_password_off.png"
+    )
+}
 </script>
 
 <?php
