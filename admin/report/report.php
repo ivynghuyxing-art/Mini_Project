@@ -105,18 +105,19 @@ if($report_type === 'borrowing'){
     ];
 
     //borrowing details 
-    $stm = $_db->prepare("SELECT bk.book_id,bk.title,(SELECT COUNT(*) FROM borrowing bor WHERE bor.book_id = bk.book_id AND bor.status ='RETURN' AND bor.borrow_date >=? AND bor.borrow_date <= CURDATE()) AS returned,(SELECT COUNT(*) FROM borrowing bor WHERE bor.book_id = bk.book_id AND bor.borrow_date >=? AND bor.borrow_date <= CURDATE()) AS total_borrowing,(SELECT COUNT(*) FROM borrowing bor WHERE bor.book_id = bk.book_id AND bor.status ='APPROVAL' AND bor.due_date >= CURDATE() AND bor.borrow_date >=? AND bor.borrow_date <= CURDATE()) AS currently_borrowed FROM book bk ORDER BY bk.book_id ASC");
-    $stm ->execute([$start_date,$start_date,$start_date]);
+    $stm = $_db->prepare("SELECT bk.book_id,bk.title,(SELECT COUNT(*) FROM borrowing bor WHERE bor.book_id = bk.book_id AND bor.status ='RETURN' AND bor.borrow_date >=? AND bor.borrow_date <= CURDATE()) AS returned,(SELECT COUNT(*) FROM borrowing bor WHERE bor.book_id = bk.book_id AND bor.borrow_date >=? AND bor.borrow_date <= CURDATE()) AS total_borrowing,(SELECT COUNT(*) FROM borrowing bor WHERE bor.book_id = bk.book_id AND bor.status ='APPROVAL' AND bor.due_date >= CURDATE() AND bor.borrow_date >=? AND bor.borrow_date <= CURDATE()) AS currently_borrowed ,SUM(CASE WHEN bor.status ='OVERDUE' OR(bor.status='APPROVAL' AND bor.due_date<CURDATE()) AND bor.borrow_date>=? AND bor.borrow_date<=CURDATE()THEN 1 ELSE 0 END)AS overdue FROM borrowing bor JOIN book bk ON bor.book_id = bk.book_id GROUP BY bk.book_id, bk.title ORDER BY total_borrowing DESC");
+    $stm ->execute([$start_date,$start_date,$start_date,$start_date]);
     $borrowings=$stm->fetchAll();
 
-    $details_headers=['Book ID','Book Title','Returned','Total Borrowing','Currently Borrowed'];
+    $details_headers=['Book ID','Book Title','Returned','Total Borrowing','Currently Borrowed','Overdue'];
     foreach($borrowings as $index => $borrowing){
         $details_rows[]=[
             $index +1,
             $borrowing->title,
             $borrowing->returned,
             $borrowing->total_borrowing,
-            $borrowing->currently_borrowed
+            $borrowing->currently_borrowed,
+            $borrowing -> overdue
         ];
     }
 
@@ -140,6 +141,21 @@ if($report_type === 'borrowing'){
         $chart_labels[]= $data->period_label;
         $chart_values[]=(int)$data->total;
     }
+
+    //most borrowed book category
+    $stm = $_db ->prepare("SELECT c.name, COUNT(*) AS total_borrowings FROM borrowing bor JOIN book bk ON bor.book_id = bk.book_id JOIN category c ON bk.category_id = c.category_id WHERE bor.borrow_date >=? AND bor.borrow_date <= CURDATE() GROUP BY c.category_id, c.name ORDER BY total_borrowings DESC");
+    $stm -> execute([$start_date]);
+    $most_borrowed_categories = $stm->fetchAll();
+
+    //prepare pie chart 
+    $category_labels = []; //x asis
+    $category_values = []; //y asis
+
+    foreach($most_borrowed_categories as $category){
+        $category_labels[] = $category->name;
+        $category_values[] = (int)$category->total_borrowings;
+    }
+
 }elseif($report_type === 'book'){
 
 //total number of book records
@@ -379,103 +395,130 @@ include '../../admin_header.php';
         </form>
     </div>
 
-    <div id ="reportResult">
-            <div class ="statistics-container">
-                <?php foreach($statistics as $stat):?>
-                    <div class ="stat-card">
-                        <div class ="stat-icon">
-                            <?= $stat[2] ?>
-                        </div>
-
-                        <div class ="stat-info">
-                            <h3><?= encode($stat[0]) ?></h3>
-                            <p><?= encode($stat[1]) ?></p>
-                        </div>
-                    </div>
-                <?php endforeach;?>
-
-            </div>
-            <div class = "chart-grid">
-                <div class = "chart-container">
-                    <div class = "chart-header">
-                        <div>
-                            <h2><?= encode($chart_titles[$report_type]) ?></h2>
-                            <p><?= encode($chart_descriptions[$report_type]) ?></p>
-                        </div>
-
-                    <?php if($report_type === 'member'): ?>
-                        <form method="POST" class="chart-filter">
-                            <input type="hidden" name="report_type" value="member">
-
-                            <select name="member_period" onchange="this.form.submit()">
-
-                                <option value="12" <?= $member_period === '12' ? 'selected' : '' ?>>
-                                    Last 12 Months
-                                </option>
-
-                                <option value="24" <?= $member_period === '24' ? 'selected' : '' ?>>
-                                    Last 2 Years
-                                </option>
-
-                                <option value="36" <?= $member_period === '36' ? 'selected' : '' ?>>
-                                    Last 3 Years
-                                </option>
-
-                                <option value="all" <?= $member_period === 'all' ? 'selected' : '' ?>>
-                                    All Time
-                                </option>
-
-                            </select>
-
-                        </form>
-
-                    <?php endif; ?>
-
-                    <?php if($report_type === 'borrowing' || $report_type ==='fine' || $report_type ==='reservation'):?>
-                        <form method="post" class = "chart-filter" id="chartFilter">
-                            <input type ="hidden" name ="date_range" id="dateRangeHidden" value ="<?= encode($date_range) ?>">
-                            <input type="hidden" name="report_type" value="<?= encode($report_type) ?>">
-                            <select name="chart_period" id="chartPeriod" onchange="updateChartFilter()">
-                                <option value="daily"<?= $chart_period === 'daily' ?'selected':'' ?>>
-                                    Daily
-                                </option>
-
-                                <option value="weekly"<?= $chart_period === 'weekly'?'selected':'' ?>>
-                                    Weekly
-                                </option>
-
-                                <option value="monthly"<?= $chart_period === 'monthly'?'selected':'' ?>>
-                                    Monthly
-                                </option>
-
-                                <option value="yearly"<?= $chart_period === 'yearly'?'selected':'' ?>>
-                                    Yearly
-                                </option>
-                            </select>
-                        </form>
-                    <?php endif;?>
-                    </div>
-                        <div class = "chart-content">
-                            <canvas id = "borrowingChart"></canvas>
-                        </div>
+        <div id ="reportResult">
+            <div class = "reportp-result-header">
+                <div class = "export-report-container">
+                    <button type ="button" class = "export-pdf-btn" id="exportPdfBtn">
+                        <span>📄</span>
+                        Export Report
+                    </button>
                 </div>
+            </div>
 
-                <?php if($report_type === 'member'): ?>
+            <div id = reportToExport>
+                <div class ="statistics-container">
+                    <?php foreach($statistics as $stat):?>
+                        <div class ="stat-card">
+                            <div class ="stat-icon">
+                                <?= $stat[2] ?>
+                            </div>
+
+                            <div class ="stat-info">
+                                <h3><?= encode($stat[0]) ?></h3>
+                                <p><?= encode($stat[1]) ?></p>
+                            </div>
+                        </div>
+                    <?php endforeach;?>
+
+                </div>
+                <div class = "chart-grid">
                     <div class = "chart-container">
                         <div class = "chart-header">
-                            <h2>Member Status Distribution</h2>
-                            <p>Distribution of active, inactive and verified members</p>
-                        </div>
+                            <div>
+                                <h2><?= encode($chart_titles[$report_type]) ?></h2>
+                                <p><?= encode($chart_descriptions[$report_type]) ?></p>
+                            </div>
 
-                        <div class = "chart-content">
-                            <canvas id = "memberStatusChart"></canvas>
+                        <?php if($report_type === 'member'): ?>
+                            <form method="POST" class="chart-filter">
+                                <input type="hidden" name="report_type" value="member">
+
+                                <select name="member_period" onchange="this.form.submit()">
+
+                                    <option value="12" <?= $member_period === '12' ? 'selected' : '' ?>>
+                                        Last 12 Months
+                                    </option>
+
+                                    <option value="24" <?= $member_period === '24' ? 'selected' : '' ?>>
+                                        Last 2 Years
+                                    </option>
+
+                                    <option value="36" <?= $member_period === '36' ? 'selected' : '' ?>>
+                                        Last 3 Years
+                                    </option>
+
+                                    <option value="all" <?= $member_period === 'all' ? 'selected' : '' ?>>
+                                        All Time
+                                    </option>
+
+                                </select>
+
+                            </form>
+
+                        <?php endif; ?>
+
+                        <?php if($report_type === 'borrowing' || $report_type ==='fine' || $report_type ==='reservation'):?>
+                            <form method="post" class = "chart-filter" id="chartFilter">
+                                <input type ="hidden" name ="date_range" id="dateRangeHidden" value ="<?= encode($date_range) ?>">
+                                <input type="hidden" name="report_type" value="<?= encode($report_type) ?>">
+                                <select name="chart_period" id="chartPeriod" onchange="updateChartFilter()">
+                                    <option value="daily"<?= $chart_period === 'daily' ?'selected':'' ?>>
+                                        Daily
+                                    </option>
+
+                                    <option value="weekly"<?= $chart_period === 'weekly'?'selected':'' ?>>
+                                        Weekly
+                                    </option>
+
+                                    <option value="monthly"<?= $chart_period === 'monthly'?'selected':'' ?>>
+                                        Monthly
+                                    </option>
+
+                                    <option value="yearly"<?= $chart_period === 'yearly'?'selected':'' ?>>
+                                        Yearly
+                                    </option>
+                                </select>
+                            </form>
+                        <?php endif;?>
                         </div>
+                            <div class = "chart-content">
+                                <canvas id = "borrowingChart"></canvas>
+                            </div>
                     </div>
-                <?php endif; ?>
+
+                    <?php if($report_type === 'member'): ?>
+                        <div class = "chart-container">
+                            <div class = "chart-header">
+                                <h2>Member Status Distribution</h2>
+                                <p>Distribution of active, inactive and verified members</p>
+                            </div>
+
+                            <div class = "chart-content">
+                                <canvas id = "memberStatusChart"></canvas>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if($report_type === 'borrowing'): ?>
+                        <div class = "chart-container">
+                            <div class = "chart-header">
+                                <div>
+                                    <h2>Most Borrowed Book Categories</h2>
+                                    <p>Distribution of most borrowed book categories</p>
+                                </div>
+                            </div>
+
+                            <div class = "category-pie-content">
+                                <div class ="category-pie-wrapper">
+                                    <canvas id = "mostBorrowedCategoriesChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                </div>
             </div>
 
         </div>
-            
 
             <div class = "report-details">
                 <h2><?= encode($chart_titles[$report_type]) ?> Details</h2>
@@ -541,6 +584,7 @@ include '../../admin_header.php';
 
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <!-- Pass PHP data to JavaScript -->
 <script>
@@ -549,6 +593,8 @@ include '../../admin_header.php';
     window.reportType = <?= json_encode($report_type) ?>;
     window.memberStatusLabels = <?= json_encode($member_status_labels ?? []) ?>;
     window.memberStatusValues = <?= json_encode($member_status_values ?? []) ?>;
+    window.categoryLabels = <?= json_encode($category_labels ?? []) ?>;
+    window.categoryValues = <?= json_encode($category_values ?? []) ?>;
 
     function updateChartFilter() {
     const dateRange = document.getElementById('dateRange').value;
