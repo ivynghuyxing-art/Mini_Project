@@ -7389,9 +7389,24 @@ body {
     font-weight: 600;
 }
 
-.back-btn {
-    color: #6250c8;
-    border: 1px solid #6250c8;
+.payment-card .back-btn {
+    display: block;
+    width: 100%;
+    color: white !important;
+    background: linear-gradient(135deg, #3d56ad, #7445c4);
+    margin-top: 20px;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.payment-card .back-btn:hover {
+    background-color:linear-gradient(135deg,#2d4291, #5933a5);
+    color:white;
+    transform:translate(-2px);
+    box-shadow: 0 6px 15px rgba(61, 86, 173, 0.3);
 }
 
 .borrow-btn {
@@ -7694,4 +7709,239 @@ body {
     max-width: 100%;
 }
 
+
+/* ========================================
+   Fine Payment Page
+======================================== */
+
+.payment-container {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.payment-header {
+    margin-bottom: 25px;
+}
+
+.payment-header h1 {
+    color:#263d80;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.payment-header p {
+    color: #777;
+}
+
+.payment-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.payment-card > h2 {
+    margin-bottom: 25px;
+}
+
+.payment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.detail-row span {
+    color: #777;
+}
+
+.detail-row strong {
+    text-align: right;
+}
+
+.payment-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    margin-top: 25px;
+    padding:20px;
+    border:1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.payment-total h2 {
+    color:#263d80;
+    margin: 0;
+    font-weight: 600;
+}
+
+.payment-total span{
+    font-size: 18px;
+    font-weight: 600;
+    color: #263d80;
+}
+
+.payment-method {
+    margin-top: 20px;
+}
+
+.method-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #d1d5db;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top:10px;
+}
+
+.method-icon {
+    font-size: 25px;
+}
+
+.method-option p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.payment-form {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.confirm-payment-btn {
+    background: linear-gradient(135deg, #3d56ad, #7445c4);
+    color: #ffffff;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.confirm-payment-btn:hover {
+    opacity: 0.9;
+
+}
+
+.cancel-payment-btn,
+.back-btn {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.payment-success {
+    text-align: center;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 40px 25px;
+}
+
+.success-icon {
+    font-size: 45px;
+    color: #16a34a;
+}
+
+.payment-success h2 {
+    margin: 15px 0;
+}
+
+.payment-success p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.payment-success .back-btn {
+    margin-top: 25px;
+}
+
+.payment-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.already-paid {
+    margin-top: 15px;
+    padding: 10px;
+    background: transparent;
+    color: #166534;
+    text-align: center;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.paid-icon{
+    width:75px;
+    height:75px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d1fae5;
+    color: #16a34a;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.already-paid h3{
+    color: #166534;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.paid-description {
+    color: #166534;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.paid-date{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap:15px;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    text-align: left;
+    border-radius: 8px;
+}
+
+.paid-date span{
+    color: #166534;
+    font-size: 14px;
+}
+
+.paid-date strong{
+    color: #166534;
+    font-size: 14px;
+}
+.already-paid .back-btn {
+    margin-top: 15px;
+}
 

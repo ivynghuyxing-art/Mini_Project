@@ -15,7 +15,6 @@ if(is_get()){
 }
 
 $error_message ='';
-$success_message ='';
 
 if($fine_id <= 0){
     $error_message = 'Invalid fine ID.';
@@ -23,7 +22,7 @@ if($fine_id <= 0){
 
 if(is_post() && $fine_id >0){
     try{
-        _db->beginTransaction();
+        $_db->beginTransaction();
 
         $stm = $_db -> prepare("SELECT fine.fine_id, fine.amount,fine.payment_status FROM fine JOIN borrowing ON fine.borrowing_id = borrowing.borrowing_id WHERE fine.fine_id =? AND borrowing.user_id=? FOR UPDATE");
         $stm -> execute([$fine_id, $user_id]);
@@ -46,9 +45,9 @@ if(is_post() && $fine_id >0){
         }
         $_db->commit();
 
-        redirect("payment.php?fine_id=$fine_id&paid=1");
+        redirect("receipt.php?fine_id=$fine_id");
     }
-    catch(Trowable $e){
+    catch(Throwable $e){
         if($_db->inTransaction()){
             $_db->rollBack();
         }
@@ -58,26 +57,186 @@ if(is_post() && $fine_id >0){
 
 //retrieve fine details for html display
 $fine = null;
-if($fine_id >0){
-    $stm = $_db->prepare("SELECT fine.fine_id,fine.amount,fine.reason,fine.payment_status,fine.created_at,fine.paid_at,borrowing.due_date,borrowing.return_date,book.title FROM fine JOIN borrowing ON fine.borrowing_id = borrowing.borrowing_id JOIN book ON borrowing.book_id=book.book_id WHERE fine.fine_id =? AND borrowing.user_id =?");
+if($fine_id >0 && !$error_message){
+    $stm = $_db->prepare("SELECT fine.fine_id,fine.amount,fine.reason,fine.payment_status,fine.created_at,fine.paid_at,borrowing.due_date,borrowing.return_date,book.title,user.username FROM fine JOIN borrowing ON fine.borrowing_id = borrowing.borrowing_id JOIN book ON borrowing.book_id=book.book_id JOIN user ON borrowing.user_id = user.user_id WHERE fine.fine_id =? AND borrowing.user_id =?");
     $stm -> execute([$fine_id, $user_id]);
     $fine = $stm -> fetch();
 
     if(!$fine){
         $error_message = 'Fine record not found';
+    }else if($fine->payment_status ==='Paid'){
+        redirect("receipt.php?fine_id=$fine_id");
     }
 }
 
-//payment success message
-if($fine && $fine -> payment_status =='Paid' && isset($_GET['paid'])){
-    $success_message = 'Payment successful';
-}
 include '../../_head.php';
 ?>
 
-<main class="main-content" id="main-content">
+<main class="main-content"  id="main-content">
 
-    <div class="fine-header">
-        <h1>Pay Now</h1>
-        <p>Pay your fine now</p>
+        <div class="payment-header">
+
+            <h1>Fine Payment</h1>
+
+            <p>Review your fine details before making payment.</p>
+
+        </div>
+
+
+        <!-- Error Message -->
+
+        <?php if ($error_message): ?>
+
+            <div class="payment-error">
+                <?= encode($error_message); ?>
+            </div>
+
+        <?php endif; ?>
+
+        <?php if ($fine && $fine->payment_status === 'Unpaid'): ?>
+            <div class ="payment-card">
+
+                <h2>Payment Summary</h2>
+
+                <div class="payment-details">
+
+                    <div class="detail-row">
+
+                        <span>Member Name</span>
+
+                        <strong>
+                            <?= encode($fine->username); ?>
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Fine ID</span>
+
+                        <strong>
+                            #<?= $fine->fine_id; ?>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Book Title</span>
+
+                        <strong>
+                            <?= encode($fine->title); ?>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Due Date</span>
+
+                        <strong>
+                            <?= encode($fine->due_date); ?>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Return Date</span>
+
+                        <strong>
+                            <?= encode($fine->return_date ?? '-'); ?>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Reason</span>
+
+                        <strong>
+                            <?= encode($fine->reason); ?>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>Payment Status</span>
+
+                        <strong>
+                            <?= encode($fine->payment_status); ?>
+                        </strong>
+
+                    </div>
+
+                </div>
+                <!-- Total Amount -->
+                <div class="payment-total">
+
+                    <span>Total Amount</span>
+                    <h2>
+                        RM <?= number_format($fine->amount, 2); ?>
+                    </h2>
+
+                </div>
+
+                <!-- Unpaid Fine -->
+                <div class="payment-method">
+
+                    <h3>Payment Method</h3>
+
+                    <div class="method-option">
+
+                        <span class="method-icon">💳</span>
+
+                        <div>
+
+                            <strong>Demo Payment</strong>
+
+                            <p>
+                                Simulated payment for project demonstration.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Confirm Payment -->
+
+                <form method="post" class="payment-form">
+
+                    <input
+                        type="hidden"
+                        name="fine_id"
+                        value="<?= $fine->fine_id; ?>"
+                    >
+
+                    <button type="submit" class="confirm-payment-btn">
+                        Confirm Payment
+                    </button>
+
+                    <a href="fines.php" class="cancel-payment-btn">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+
+        <?php endif; ?>
+
     </div>
+
+</main>
+
+</body>
+</html>
+

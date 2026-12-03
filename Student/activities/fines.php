@@ -172,7 +172,9 @@ include '../../_head.php';
                                     <?php if($fine->payment_status == 'Unpaid'):?>
                                         <a href="payment.php?fine_id=<?= $fine->fine_id; ?>" class ="btn btn-primary">Pay Now</a>
                                     <?php else:?>
-                                        <span>Completed</span>
+                                        <a href ="receipt.php?fine_id=<?= $fine->fine_id; ?>"class = "btn btn-primary">
+                                            Receipt
+                                        </a>
                                     <?php endif;?>
                                 </td>
 
