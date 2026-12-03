@@ -536,13 +536,11 @@ include '../../admin_header.php';
 
                                     <!-- STATUS -->
 
-                                    <td>
-
-                                        <span class="admin-status <?= encode($status_class) ?>">
-                                            <?= encode($current_status) ?>
-                                        </span>
-
-                                    </td>
+                            <td>
+                                <span class="reservation-status status-<?= strtolower($r->status) ?>">
+                                     <?= encode($r->status) ?>
+                                </span>
+                            </td>
 
 
                                     <!-- ACTION -->
