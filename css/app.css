@@ -4991,33 +4991,33 @@ body {
    RESERVATION STATUS
 ========================================== */
 
-/* Reservation Status Badge */
+/* Reservation Status */
 .reservation-status {
     display: inline-block;
-    min-width: 105px;
-    padding: 6px 14px;
+    min-width: 100px;
+    padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
     text-align: center;
-    letter-spacing: 0.3px;
+    text-transform: lowercase;
 }
 
 /* Pending */
 .status-pending {
     background: #fff3d6;
-    color: #b7791f;
+    color: #c28a24;
 }
 
 /* Approved */
 .status-approved {
-    background: #e6f0ff;
-    color: #3674c5;
+    background: #e5efff;
+    color: #3974c5;
 }
 
 /* Ready */
 .status-ready {
-    background: #e5f8ed;
+    background: #e2f7eb;
     color: #219653;
 }
 
@@ -5035,8 +5035,8 @@ body {
 
 /* Cancelled */
 .status-cancelled {
-    background: #eeeeee;
-    color: #888888;
+    background: #ffe5e5;
+    color: #dc2626;
 }
 
 /* ==========================================
