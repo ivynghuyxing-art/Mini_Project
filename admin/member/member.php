@@ -38,7 +38,7 @@ $u = $stm->fetchAll();
                         <td><?= encode($member->username) ?></td>
                         <td><?= encode($member->email) ?></td>
                         <td>
-                            <a href="/admin/member/details.php?user_id=<?=$member->user_id?>">Details</a>
+                            <a href="/admin/member/details.php?user_id=<?=$member->user_id?>" class="btn-details-m">Details</a>
                         </td>   
                         
                         

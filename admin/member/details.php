@@ -28,7 +28,7 @@ include '../../admin_header.php';
 ?>
 <main class="main-content">
     <div class="Back_button">
-        <a href="/admin/member/member.php">Back member page</a>
+        <a href="/admin/member/member.php" class="btn-back-member">Back member page</a>
     </div>
 <form method="post">
     <div class="u-card">

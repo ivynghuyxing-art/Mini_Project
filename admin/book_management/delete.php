@@ -51,18 +51,35 @@ include '../../admin_header.php';
 <form method="post">
     <div class="delete-card">
         <label>Delete</label>
-         <p>
-            ID:<?= encode($id)?> <br>
-            Title: <?= encode($book->title)?> <br>
-            Author: <?= encode($book->author)?> <br>
-            Description: <?= encode($book->description) ?> <br>
-            Category: <?= encode($book->category_id)?> <br>
-            Quantity: <?= $book->quantity ?> <br>
-            Available: <?= $book->available_quantity ?>
+        <div class="warning-card">
+           <h4> Are you sure delete this book record? </h4>
+        </div>
+         <div class="info-row">
+            <span class="label-delete"> ID </span>
+            <span class="value-delete"><?= encode($id)?> </span>
 
+            <span class="label-delete"> Title </span>
+            <span class="value-delete"><?= encode($book->title)?></span> 
+
+            <span class="label-delete"> Author </span>
+            <span class="value-delete"><?= encode($book->author)?></span> 
+
+            <span class="label-delete"> Description </span> 
+            <span class="value-delete"><?= encode($book->description) ?></span> 
+            
+            <span class="label-delete"> Category </span>
+            <span class="value-delete"><?= encode($book->category_id)?></span> 
+
+            <span class="label-delete"> Quantity </span>
+            <span class="value-delete"><?= $book->quantity ?></span> 
+
+            <span class="label-delete"> Available quantity </span>
+            <span class="value-delete"><?= $book->available_quantity ?></span>
+
+        </div>
         <section>
-            <a href="/admin/book_management/read_book.php">Cancel</a>
-            <button>Confirm</button>
+            <a href="/admin/book_management/read_book.php" class="cancel-btn-delete">Cancel</a>
+            <button class="confirm-delete-book">Confirm</button>
         </section>
 
     </div>

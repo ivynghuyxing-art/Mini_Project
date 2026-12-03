@@ -113,8 +113,8 @@ include '../../admin_header.php';
         <h2>Book management</h2>
     </div>
 
-    <div>
-        <a href="/admin/book_management/read_book.php">Back to home</a>
+    <div class="button-back">
+        <a href="/admin/book_management/read_book.php" class="Button-add-book">Back to home</a>
     </div>
 <form method="post" enctype="multipart/form-data">
     <div class="add-book-card">
@@ -122,29 +122,36 @@ include '../../admin_header.php';
         <label for="image">Photo</label>
 
         <label class="upload" tabindex="0">        
-        <img id="profile_Preview" src="../../images/Book_pic/<?= $_photo ?>" alt="Book photo">
-        <div class="field">
+        <img id="profile_Preview"  class="book_photo" src="../../images/Book_pic/<?= $_photo ?>" alt="Book photo">
+        <div>
             <?php html_file('image', 'image/*', 'hidden') ?>
-            </label>
+            
+        </div>
+        </label>
+        <div class="error_slot">
             <?php err('image') ?>
         </div>
 
         <label for="title">Title</label>
-        <div class="field">
-            <?php html_text('title', 'maxlength="100"') ?>
+        <div>
+            <?php html_text('title', 'maxlength="100" placeholder="Enter a title"') ?>
+        </div>
+        <div class="error_slot">
             <?php err('title') ?>
         </div>
         
 
         <label for="author">Author</label>
-        <div class="field">
-            <?php html_text('author', 'maxlength="100"') ?>
+        <div>
+            <?php html_text('author', 'maxlength="100" placeholder="Enter a author"') ?>
+        </div>
+        <div class="error_slot">
             <?php err('author') ?>
         </div>
 
         <label for="description">Description</label>
         <div class="field">
-            <?php html_textarea('description', ' "maxlength="999" rows="5" ') ?>
+            <?php html_textarea('description', ' "maxlength="999" rows="5"  placeholder="Description" ') ?>
             <?php err('description') ?>
         </div>
 
@@ -155,24 +162,32 @@ include '../../admin_header.php';
                 <option value="<?= $cat->category_id ?>"><?= $cat->name ?></option>
             <?php endforeach ?>
         </select>
-        <?php err('category_id') ?>
+        <div class="error_slot">
+            <?php err('category_id') ?>
+        </div>
+       
         
 
         <label for="quantity">Quantity</label>
-        <div class="field">
-            <?php html_text('quantity', 'maxlength="999"') ?>
-            <?php err('quantity') ?>
+        <div>
+            <?php html_text('quantity', 'maxlength="999" placeholder="Quantity for book"') ?>
+            
+        </div>
+        <div class="error_slot">
+             <?php err('quantity') ?>
         </div>
 
         <label for="available_quantity">Available Quantity</label>
-        <div class="field">
-            <?php html_text('available_quantity', 'maxlength="999"') ?>
-            <?php err('available_quantity') ?>
+        <div>
+            <?php html_text('available_quantity', 'maxlength="999" placeholder="Available quantity"') ?>
         </div>  
+        <div class="error_slot">
+             <?php err('available_quantity') ?>
+        </div>
 
         <section>
-        <button>Done</button>
-        <button type="reset">Reset</button>
+        <button class="btn-done">Done</button>
+        <button type="reset" class="btn-reset">Reset</button>
     </section>
 
     </div>

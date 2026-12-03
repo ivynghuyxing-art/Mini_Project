@@ -149,36 +149,48 @@ include '../../admin_header.php';
 </div>
 
 <div>
-    <a href="/admin/book_management/read_book.php">Back to home</a>
+    <a href="/admin/book_management/read_book.php" class="back-update-book">Back to home</a>
 </div>
 <form method="post" enctype="multipart/form-data">
     <div class="add-book-card">
         
         <label for="image">Photo</label>
         <label class="upload" tabindex="0">
-        <img id="profile_Preview" src="/images/Book_pic/<?= $photo ?>" alt="<?= $_title ?>">
+        <img id="profile_Preview" class="update-photo" src="/images/Book_pic/<?= $photo ?>" alt="<?= $_title ?>">
         <?php html_file('image', 'image/*', 'hidden') ?>
         </label>
-        <?php err('image') ?>
+
+        <div class="error_slot">
+            <?php err('image') ?>
+        </div>
+       
 
         <label for="title">Title</label>
-        <div class="field">
+        <div>
             <?php html_text('title', 'maxlength="100"') ?>
-            <?php err('title') ?>
+
+        </div>
+        <div class="error_slot">
+            <?php err('title')?>
         </div>
         
 
         <label for="author">Author</label>
         <div class="field">
             <?php html_text('author', 'maxlength="100"') ?>
-            <?php err('author') ?>
+        </div>
+        <div class="error_slot">
+            <?php err('author')?>
         </div>
 
         <label for="description">Description</label>
         <div class="field">
             <?php html_textarea('description', 'maxlength="999" rows="5"') ?>
+        </div>
+        <div class="error_slot">
             <?php err('description') ?>
         </div>
+
 
         <label for="category_id">Category</label>
         <select name="category_id" id="category_id">
@@ -190,24 +202,30 @@ include '../../admin_header.php';
                 </option>
             <?php endforeach ?>
         </select>
-        <?php err('category_id')?>
-
+        <div class="error_slot">
+            <?php err('category_id')?>
+        </div>
+        
         <label for="quantity">Quantity</label>
         <div class="field">
             <?php html_text('quantity', 'maxlength="999"') ?>
-            <?php err('quantity') ?>
+        </div>
+        <div class="error_slot">
+           <?php err('quantity') ?>
         </div>
 
 
         <label for="available_quantity">Available Quantity</label>
         <div class="field">
-            <?php html_text('available_quantity', 'maxlength="999"') ?>
+            <?php html_text('available_quantity', 'maxlength="999" ') ?>
+        </div>
+        <div class="error_slot">
             <?php err('available_quantity') ?>
         </div>
 
         <section>
-        <button>Done</button>
-        <button type="reset">Reset</button>
+        <button class="btn-done">Done</button>
+        <button type="reset" class="btn-reset">Reset</button>
     </section>
 
     </div>
