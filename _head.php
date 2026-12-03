@@ -40,10 +40,10 @@ include_once __DIR__ . '/_base.php';
             <a href="/student/book/browse.php" class="sidebar-link <?= $current_page == 'browse.php'?'active':'' ?>"> Browse Books</a>
 
             <p class="sidebar-title">My Activities</p>
-            <a href="/student/activities/reservation.php" class="sidebar-link <?= $current_page == 'reservation.php'?'active':'' ?>"> My Reservations</a>
-            <a href="/student/activities/fines.php" class="sidebar-link <?= $current_page == 'fines.php'?'active':'' ?>"> My Fines</a>
-            <a href="/student/activities/history.php" class="sidebar-link <?= $current_page == 'history.php'?'active':'' ?>"> My Borrowing History</a>
-            <a href="/student/activities/rating.php" class="sidebar-link <?= $current_page == 'rating.php'?'active':'' ?>"> My Ratings</a>
+            <a href="/student/activities/reservation.php" class="sidebar-link"> My Reservations</a>
+            <a href="/student/activities/fines.php" class="sidebar-link"> My Fines</a>
+            <a href="/student/activities/history.php" class="sidebar-link"> My Borrowing History</a>
+            <a href="/student/activities/rating.php" class="sidebar-link"> My Ratings</a>
 
             <p class="sidebar-title">Engagement</p>
             <a href="/student/engagement/wishlist.php" class="sidebar-link <?=$current_page == 'wishlist.php'?'active':'' ?>"> My WishList</a>

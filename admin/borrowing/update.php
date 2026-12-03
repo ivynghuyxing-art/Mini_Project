@@ -145,8 +145,7 @@ if (is_post()) {
                 FROM reservation
                 WHERE book_id = ?
                 AND UPPER(status) = 'APPROVED'
-                ORDER BY reservation_date ASC,
-                         reservation_id ASC
+                ORDER BY reservation_date ASC,reservation_id ASC
                 LIMIT 1
                 FOR UPDATE
             ");
