@@ -327,6 +327,17 @@ $stm->execute([$user_id]);
 
 $reservations = $stm->fetchAll();
 
+$readyReservations = [];
+
+foreach ($reservations as $reservation) {
+    if (
+        strtoupper(trim($reservation->status)) === 'READY' &&
+        !empty($reservation->expiry_date) &&
+        date('Y-m-d') <= date('Y-m-d', strtotime($reservation->expiry_date))
+    ) {
+        $readyReservations[] = $reservation;
+    }
+}
 
 // ==========================================
 // GET MESSAGE
@@ -340,6 +351,8 @@ include '../../_head.php';
 
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/reservation.css">
+
+
 
 <main class="main-content">
 
@@ -553,7 +566,10 @@ include '../../_head.php';
 
                             ?>
 
-                                <tr data-status="<?= encode($status_class) ?>">
+                                <tr
+                                    id="reservation-<?= (int)$r->reservation_id ?>"
+                                    data-status="<?= encode($status_class) ?>"
+                                >
 
                                     <!-- NUMBER -->
 
@@ -661,9 +677,9 @@ include '../../_head.php';
 
                                     <td>
 
-                                        <span class="status-badge <?= encode($status_class) ?>">
-                                            <?= encode($status) ?>
-                                        </span>
+                                      <span class="reservation-status status-<?= $status_class ?>">
+                                         <?= encode($status) ?>
+                                      </span>
 
                                     </td>
 
@@ -739,10 +755,7 @@ include '../../_head.php';
                                                         value="collect"
                                                     >
 
-                                                    <button
-                                                        type="submit"
-                                                        class="collect-btn"
-                                                    >
+                                                    <button type="submit" class="collect-book-btn">
                                                         Collect Book
                                                     </button>
 
@@ -812,71 +825,164 @@ include '../../_head.php';
     </div>
 
 </main>
+<?php if (!empty($readyReservations)): ?>
 
+<div class="ready-modal-overlay" id="readyModal">
 
-<!-- ==========================================
-     STATUS FILTER JAVASCRIPT
-========================================== -->
+    <div class="ready-modal">
+
+        <div class="ready-modal-icon">📚</div>
+
+        <h2>Book Ready for Collection!</h2>
+
+        <p class="ready-modal-description">
+            Good news! Your reserved book is now ready for collection.
+        </p>
+
+        <div class="ready-book-list">
+
+            <?php foreach ($readyReservations as $ready): ?>
+
+                <?php
+                    $days_left = (int)floor(
+                        (strtotime($ready->expiry_date) - strtotime('today')) / 86400
+                    );
+                ?>
+
+                <div class="ready-book-item">
+
+                    <strong>
+                        <?= encode($ready->title) ?>
+                    </strong>
+
+                    <p>
+                        Expiry Date:
+                        <?= date('d M Y', strtotime($ready->expiry_date)) ?>
+                    </p>
+
+                    <small>
+                        <?php if ($days_left === 0): ?>
+                            Expires today!
+                        <?php else: ?>
+                            <?= $days_left ?>
+                            day<?= $days_left > 1 ? 's' : '' ?> left
+                        <?php endif; ?>
+                    </small>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        </div>
+
+        <p class="ready-modal-reminder">
+            Please collect your book before the expiry date.
+        </p>
+
+        <div class="ready-modal-actions">
+
+            <button type="button"
+                    class="ready-close-btn"
+                    onclick="closeReadyModal()">
+                Close
+            </button>
+
+            <button type="button"
+                    class="ready-view-btn"
+                    onclick="viewReadyReservation()">
+                View Reservation
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<?php endif; ?>
+
 
 <script>
+document.addEventListener('DOMContentLoaded', function () {
 
-(function () {
+    // ==================================
+    // RESERVATION STATUS FILTER
+    // ==================================
 
     const tabs = document.querySelectorAll('.filter-tab');
-
-    const rows = document.querySelectorAll(
-        '.reservation-table tbody tr'
-    );
-
+    const rows = document.querySelectorAll('.reservation-table tbody tr');
     const count = document.getElementById('recordCount');
-
     const empty = document.getElementById('filterEmpty');
 
-    if (!tabs.length) return;
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
 
-
-    tabs.forEach(tab => {
-
-        tab.addEventListener('click', () => {
-
-            const filter = tab.dataset.filter;
-
+            const filter = this.dataset.filter;
             let visible = 0;
 
-            // Active tab
-            tabs.forEach(t => {
-                t.classList.toggle('active', t === tab);
+            tabs.forEach(function (item) {
+                item.classList.toggle('active', item === tab);
             });
 
-            // Filter rows
-            rows.forEach(row => {
-
-                const show =
-                    filter === 'all' ||
-                    row.dataset.status === filter;
+            rows.forEach(function (row) {
+                const show = filter === 'all' || row.dataset.status === filter;
 
                 row.style.display = show ? '' : 'none';
 
                 if (show) {
                     visible++;
                 }
-
             });
 
-            // Update record count
-            count.textContent =
-                visible + (visible === 1 ? ' Record' : ' Records');
+            if (count) {
+                count.textContent = visible + (visible === 1 ? ' Record' : ' Records');
+            }
 
-            // Show empty message
-            empty.hidden = visible !== 0;
-
+            if (empty) {
+                empty.hidden = visible !== 0;
+            }
         });
-
     });
 
-})();
+    // ==================================
+    // READY FOR COLLECTION NOTIFICATION
+    // ==================================
 
+    const modal = document.getElementById('readyModal');
+
+    if (modal) {
+        // Show the notification after the page has loaded.
+        requestAnimationFrame(function () {
+            modal.classList.add('show');
+        });
+    }
+});
+
+function closeReadyModal() {
+    const modal = document.getElementById('readyModal');
+
+    if (modal) {
+        modal.classList.remove('show');
+    }
+}
+
+function viewReadyReservation() {
+    const readyTab = document.querySelector('.filter-tab[data-filter="ready"]');
+    const readyRow = document.querySelector('.reservation-table tbody tr[data-status="ready"]');
+
+    closeReadyModal();
+
+    if (readyTab) {
+        readyTab.click();
+    }
+
+    if (readyRow) {
+        readyRow.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+    }
+}
 </script>
-
 
 <?php include '../../_footer.php'; ?>

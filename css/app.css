@@ -328,6 +328,8 @@ body {
     color: #334155;
     outline: none;
     transition: 0.3s;
+    transform: translateY(10px);
+
 }
 
 .search-input:focus {
@@ -4989,40 +4991,53 @@ body {
    RESERVATION STATUS
 ========================================== */
 
-.status-badge {
+/* Reservation Status Badge */
+.reservation-status {
     display: inline-block;
-    padding: 5px 10px;
+    min-width: 105px;
+    padding: 6px 14px;
     border-radius: 20px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    white-space: nowrap;
+    text-align: center;
+    letter-spacing: 0.3px;
 }
 
-.status-badge.pending {
-    background: #fff3d9;
-    color: #c58a19;
+/* Pending */
+.status-pending {
+    background: #fff3d6;
+    color: #b7791f;
 }
 
-.status-badge.approved {
-    background: #e3f7ec;
-    color: #24975d;
+/* Approved */
+.status-approved {
+    background: #e6f0ff;
+    color: #3674c5;
 }
 
-.status-badge.rejected {
-    background: #ffe7e7;
-    color: #d94d4d;
+/* Ready */
+.status-ready {
+    background: #e5f8ed;
+    color: #219653;
 }
 
-.status-badge.cancelled {
+/* Completed */
+.status-completed {
+    background: #e9edff;
+    color: #5268c5;
+}
+
+/* Rejected */
+.status-rejected {
+    background: #ffe8e8;
+    color: #d64545;
+}
+
+/* Cancelled */
+.status-cancelled {
     background: #eeeeee;
-    color: #777777;
+    color: #888888;
 }
-
-.status-badge.completed {
-    background: #e8edff;
-    color: #4664cf;
-}
-
 
 /* ==========================================
    CANCEL BUTTON
@@ -5049,6 +5064,189 @@ body {
     color: #aaaaaa;
 }
 
+/* =========================================
+  COLLECT BOOK BUTTON
+========================================= */
+
+
+/* Shared button shape */
+.collect-book-btn,
+.reserve-again-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 120px;
+    height: 35px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    border-radius: 22px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Collect Book */
+.collect-book-btn {
+    background: linear-gradient(135deg, #6554d9, #8051c9);
+    color: #fff;
+    border: none;
+}
+
+.collect-book-btn:hover {
+    background: linear-gradient(135deg, #5141c0, #6840b5);
+    transform: translateY(-2px);
+}
+
+/* Reserve Again */
+.reserve-again-btn {
+    background: #fff;
+    color: #6554c9;
+    border: 1px solid #6554c9;
+}
+
+.reserve-again-btn:hover {
+    background: #6554c9;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   READY FOR COLLECTION NOTIFICATION
+========================================= */
+
+.ready-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(20, 25, 50, 0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.ready-modal-overlay.show {
+    display: flex;
+}
+
+.ready-modal {
+    width: 100%;
+    max-width: 460px;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    text-align: center;
+    animation: readyModalIn 0.3s ease;
+}
+
+@keyframes readyModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.ready-modal-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.ready-modal h2 {
+    color: #344b7b;
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.ready-modal-description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.ready-book-list {
+    text-align: left;
+}
+
+.ready-book-item {
+    background: #f6f5fc;
+    border: 1px solid #e8e5f5;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.ready-book-item strong {
+    color: #344b7b;
+    font-size: 15px;
+}
+
+.ready-book-item p {
+    color: #666;
+    font-size: 13px;
+    margin: 8px 0 4px;
+}
+
+.ready-book-item small {
+    color: #d18b27;
+    font-weight: 600;
+}
+
+.ready-modal-reminder {
+    color: #d18b27;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 18px 0;
+}
+
+.ready-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ready-close-btn,
+.ready-view-btn {
+    min-width: 130px;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ready-close-btn {
+    background: #ffffff;
+    border: 1px solid #6554c9;
+    color: #6554c9;
+}
+
+.ready-view-btn {
+    background: linear-gradient(135deg, #6554d9, #8051c9);
+    border: none;
+    color: #ffffff;
+}
+
+.ready-close-btn:hover {
+    background: #f2efff;
+}
+
+.ready-view-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.2);
+}
 
 /* ==========================================
    EMPTY STATE
