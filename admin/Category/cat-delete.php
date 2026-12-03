@@ -1,65 +1,95 @@
-<?php 
+
+<?php
 include '../../_base.php';
 
 $_cat_id = req('category_id');
 auth(['admin']);
-$stm = $_db->prepare('SELECT * FROM category WHERE category_id=?');
+
+// Get category information
+$stm = $_db->prepare('SELECT * FROM category WHERE category_id = ?');
 $stm->execute([$_cat_id]);
 $cat = $stm->fetch();
 
-
-if(!$cat){
+// Check category ID
+if (!$cat) {
     temp('info', 'ID not found');
     redirect('/admin/Category/home-category.php');
 }
 
-if(is_post()){
-    $stm = $_db->prepare('SELECT COUNT(*) FROM book WHERE category_id=?');
+// Delete category
+if (is_post()) {
+
+    // Check whether this category is still assigned to books
+    $stm = $_db->prepare('SELECT COUNT(*) FROM book WHERE category_id = ?');
     $stm->execute([$_cat_id]);
 
-    if($stm->fetchColumn() > 0){
-        temp('info','Category still assigned with the book');
+    if ($stm->fetchColumn() > 0) {
+        temp('info', 'Category still assigned with the book');
         redirect('/admin/Category/home-category.php');
     }
-    try{
-        $stm = $_db->prepare('DELETE FROM category WHERE category_id=?');
+
+    try {
+        $stm = $_db->prepare('DELETE FROM category WHERE category_id = ?');
         $stm->execute([$_cat_id]);
 
-    temp('info','Category deleted successfully!');
-    }catch(Exception $e){
-     temp('info','Category cannot be delete!');
+        temp('info', 'Category deleted successfully!');
+
+    } catch (Exception $e) {
+        temp('info', 'Category cannot be deleted!');
     }
 
     redirect('/admin/Category/home-category.php');
 }
 
-$stm = $_db->prepare('SELECT COUNT(*) FROM category WHERE category_id <=?');
-$stm->execute([$_cat_id]);
-$id = $stm->fetchColumn();
-
-$_title = ' Delete Category';
+$_title = 'Delete Category';
 include '../../admin_header.php';
 ?>
-<main class="main-content">
-<form method="post" enctype="multipart/form-data">
-    <div class="cat-delete-card">
-        <p>
-            ID: <strong><?= $id?></strong> <br>
-            
-            Name: <?= encode($cat->name) ?><br>
 
-            Are you sure deleting this category? 
-        </p>
+<main class="main-content category-delete-page">
 
-        <section>
-            <a href="/admin/Category/home-category.php">Cancel</a>
-            <button>Confirm</button>
-        </section>
+    <div class="category-delete-header">
+        <h1>Delete Category</h1>
+        <p>Review the category information before deleting.</p>
     </div>
 
+    <div class="category-delete-card">
 
-</form>
+        <div class="category-delete-warning">
+            <span class="category-delete-warning-icon">!</span>
+            <span>Please confirm your action</span>
+        </div>
+
+        <div class="category-delete-info">
+
+            <div class="category-delete-row">
+                <span>Category Name</span>
+                <strong><?= encode($cat->name) ?></strong>
+            </div>
+
+        </div>
+
+        <p class="category-delete-question">
+            Are you sure you want to delete this category?
+        </p>
+
+        <div class="category-delete-actions">
+
+            <a href="home-category.php" class="category-delete-cancel">
+                Cancel
+            </a>
+
+            <form method="post">
+                <button type="submit" class="category-delete-confirm">
+                    Confirm Delete
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
 </main>
-<?php  
+
+<?php
 include '../../_footer.php';
 ?>

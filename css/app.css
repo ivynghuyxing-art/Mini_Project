@@ -1590,283 +1590,917 @@ body {
     margin-top:7px;
 }
 
-/*=========================
-       Delete category    
-===========================*/
-.cat-delete-card{
-    text-align: center;
-    margin:50px auto 0;
-    box-sizing: border-box;
-    border: 1px solid rgb(255, 255, 255);
-    border-radius: 10px;
-    padding: 20px;
-    width: 400px;
-    height: 300px;
-    background-color:#fff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    
+
+/* =========================================
+   CATEGORY DELETE PAGE - NEW STYLE
+   ========================================= */
+
+.category-delete-page {
+    padding: 35px;
+    min-height: calc(100vh - 90px);
+    background: #f5f4fa;
 }
 
-.cat-delete-card p {
-    display: block;
-    text-align: start;
-    margin-bottom: 5px;
-    margin-top:5px;
-    font-size: 18px;
-    color: #333333;
-    row-gap: 10px;
-    padding: 10px;  
+/* Page Header */
+.category-delete-header {
+    margin-bottom: 30px;
 }
-.cat-delete-card button{
-    margin-top: 50px;
-    color: #000000; 
-    width: 25%;
-    height: 40px;
-    margin-left: 50px;
-    border-radius: 5px;
-    color: #000000;
-    background-color: #ffffff;
+
+.category-delete-header h1 {
+    margin: 0 0 8px;
+    color: #263d80;
+    font-size: 27px;
+    font-weight: 700;
 }
-.cat-delete-card a{
-    margin-left: 10px;
-    text-decoration: none;
-    color: #ff1010;
+
+.category-delete-header p {
+    margin: 0;
+    color: #85899b;
+    font-size: 14px;
 }
-.cat-delete-card button:hover{
-    background:#3730A3;
-    color: #ffffff;
-    transform:translateY(-2px);
+
+/* Delete Card */
+.category-delete-page .category-delete-card {
+    width: 520px;
+    max-width: 100%;
+    margin: 35px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e8e8f0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(40, 50, 90, 0.08);
 }
-/*=========================
-       Home category    
-===========================*/
-.home-cat-card{
-    text-align: center;
-    margin: 10px auto 0px;
-    margin-right:400px ;
-    box-sizing: border-box;
-    border-radius: 10px;
-    padding: 20px;
-    width: 600px;
-    height: 300px;
-    background-color:rgb(210, 210, 210);
-    border: #000 solid 1px;
+
+/* Warning */
+.category-delete-warning {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 25px;
+    background: #fff7e8;
+    border: 1px solid #f4dfb5;
+    border-radius: 9px;
+    color: #9a6414;
+    font-size: 14px;
+    font-weight: 600;
 }
-.admin-category-management{
-    max-width: 900px;
-    margin: 10px auto 40px !important;
-    margin-left: 10px !important;
-    padding: 1px !important; 
-    text-align: left;
-    color: #252b40;
-}
-.home-cat-card table{
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #ffffff;
-    border-radius: 5px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    border: #000 solid 3px;
-    
-}
-.home-cat-card th{
-    padding: 10px;
-}
-.home-cat-card a {
-    text-decoration: none;
-}
-.cat-btn-admin {
-    display: inline-flex;      
+
+.category-delete-warning-icon {
+    display: flex;
     align-items: center;
     justify-content: center;
-    height: 39px;
-    padding: 0 24px;               
-    background-color: #4a56b5;     
-    color: #fff;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    background: #f5b942;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+/* Category Information */
+.category-delete-info {
+    padding: 12px 24px;
+    background: #f8f8fc;
+    border: 1px solid #e8eaf2;
+    border-radius: 10px;
+}
+
+.category-delete-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: none;
+}
+
+.category-delete-row:last-child {
+    border-bottom: none;
+}
+
+.category-delete-info .category-delete-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 30px;
+    padding: 15px 0;
+    border-bottom: none;
+}
+
+.category-delete-info .category-delete-row span {
+    width: 130px;
+    flex-shrink: 0;
+}
+
+.category-delete-info .category-delete-row strong {
+    text-align: left;
+}
+
+/* Confirmation Question */
+.category-delete-question {
+    margin: 25px 0;
+    color: #34436b;
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Action Buttons */
+.category-delete-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.category-delete-actions form {
+    margin: 0;
+}
+
+/* Cancel Button */
+.category-delete-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    padding: 11px 20px;
+    background: #f0eef8;
+    color: #5143a8;
+    border: 1px solid #dedbed;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.category-delete-cancel:hover {
+    background: #e4e0f3;
+    color: #40328f;
+}
+
+/* Confirm Delete Button */
+.category-delete-confirm {
+    min-width: 150px;
+    padding: 12px 20px;
+    background: #d64b5c;
+    color: #ffffff;
+    border: none;
     border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
-    text-decoration: none;         
     cursor: pointer;
-    transition: 0.3s;
-    margin-left: 330px;
-}
-.count-category{
-    font-weight: bold;
-    color:#000;
-    margin-right:450px;
-}
-/*=========================
-       Update category    
-===========================*/
-
-.cat-update-card{
-    text-align: center;
-    margin: 130px auto 0;
-    box-sizing: border-box;
-    border: 1px solid black;
-    border-radius: 10px;
-    padding: 20px;
-    width: 400px;
-    height: 300px;
-}
-.cat-update-card a {
-    margin-right: 200px;
+    transition: 0.2s ease;
 }
 
-/*======================
-    Borrow Management     
-========================*/
-.borrow-card{
+.category-delete-confirm:hover {
+    background: #b83245;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(214, 75, 92, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .category-delete-page {
+        padding: 20px;
+    }
+
+    .category-delete-page .category-delete-card {
+        padding: 22px;
+    }
+
+    .category-delete-actions {
+        flex-direction: column;
+    }
+
+    .category-delete-cancel,
+    .category-delete-confirm {
+        width: 100%;
+    }
+}
+
+
+:root {
+    --cat-primary: #5b45c0;
+    --cat-primary-dark: #4a37a6;
+    --cat-primary-soft: #efedff;
+    --cat-danger: #d64b5c;
+    --cat-danger-soft: #fff0f1;
+    --cat-title: #263d80;
+    --cat-text: #34436b;
+    --cat-muted: #85899b;
+    --cat-border: #e8eaf2;
+    --cat-radius: 14px;
+}
+
+
+
+/* =========================
+   CATEGORY MANAGEMENT 
+============================ */
+
+.category-page {
+    min-height: calc(100vh - 90px);
+    padding: 35px;
+    background: #f5f4fa;
+    color: #26324b;
     box-sizing: border-box;
-    box-shadow: 2px 2px 3px rgb(205, 203, 203);
-    border-radius: 10px;
-    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.category-page-header {
+    margin-bottom: 28px;
+}
+
+.category-page-header h1 {
+    margin: 0 0 10px;
+    color: #263d80;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.category-page-header p {
+    margin: 0;
+    color: #85899b;
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   1. CATEGORY HOME PAGE
+================================================== */
+
+.admin-category-management {
+    padding: 25px 35px 0;
+    color: #263b70;
+}
+
+.admin-category-management h1 {
+    margin: 0 0 7px;
+    color: #263b70;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.admin-category-management p {
+    margin: 0;
+    color: #888;
+    font-size: 14px;
+}
+
+.home-cat-card {
+    width: 680px;
+    max-width: calc(100% - 40px);
+    margin: 35px auto;
+    padding: 22px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e8e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(40, 50, 90, 0.08);
+}
+
+.home-cat-card .success-message {
+    padding: 11px 15px;
+    margin-bottom: 15px;
+    background: #e8f8ef;
+    color: #218653;
+    border: 1px solid #c7ecd6;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.cat-btn-admin {
+    display: inline-block;
+    float: right;
+    padding: 10px 19px;
+    background: linear-gradient(135deg, #6554d9, #8051c9);
+    color: #ffffff !important;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.cat-btn-admin:hover {
+    background: #4939b5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.2);
+}
+
+.count-category {
+    clear: both;
+    padding-top: 20px;
+    margin-bottom: 10px;
+    color: #34436b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.home-cat-card table {
     width: 100%;
-    
-    max-width: 800px;     
-    margin-left:100px;
-    margin-top:10px ;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 1px solid #e8eaf2;
+    border-radius: 9px;
+    overflow: hidden;
 }
-.admin-borrow-managment{
-    max-width: 900px;
-    margin: 20px auto 40px !important;
-    margin-left: 20px !important;
-    padding: 1px !important; 
-    text-align: left;
-    color: #252b40;
+
+.home-cat-card th {
+    padding: 13px 15px;
+    background: #f3f4fa;
+    color: #34436b;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 1px solid #e5e7ef;
 }
-.borrow-card .books {
-    display: contents;
-    gap: 20px;
-    align-items: flex-start;
+
+.home-cat-card td {
+    padding: 13px 15px;
+    color: #555;
+    font-size: 14px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f5;
 }
-.borrow-card label{
+
+.home-cat-card td h3 {
+    margin: 0;
+    color: #263b70;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.home-cat-card tbody tr:hover {
+    background: #f8f7ff;
+}
+
+.home-cat-card tr:last-child td {
+    border-bottom: none;
+}
+
+.home-cat-card td a {
+    display: inline-block;
+    margin: 0 4px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.home-cat-card td a:first-child {
+    color: #5143b8;
+    background: #efedff;
+}
+
+.home-cat-card td a:first-child:hover {
+    color: #ffffff;
+    background: #6554d9;
+}
+
+.home-cat-card td a:last-child {
+    color: #d64b5c;
+    background: #fff0f1;
+}
+
+.home-cat-card td a:last-child:hover {
+    color: #ffffff;
+    background: #dc4c5c;
+}
+
+.home-cat-card > p {
+    padding: 30px 10px;
+    color: #999;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* ==================================================
+   2. ADD CATEGORY / UPDATE CATEGORY
+================================================== */
+
+/* Back to Home */
+
+.category-back,
+.category-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 17px;
+    margin-bottom: 25px;
+    background: #efedfa;
+    color: #5143a8 !important;
+    border: 1px solid #dedbed;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+.category-back:hover,
+.category-back-btn:hover {
+    background: #6554d9;
+    color: #ffffff !important;
+    border-color: #6554d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+}
+
+/* Form Card */
+
+.category-form-card {
+    width: 520px;
+    max-width: 100%;
+    margin: 25px auto;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e8e8f0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(40, 50, 90, 0.08);
+}
+
+/* Form Group */
+
+.category-form-group {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.category-form-group label {
     display: block;
-    margin-bottom: 4px;
-    font-weight: bold;
+    margin-bottom: 9px;
+    color: #34436b;
+    font-size: 14px;
+    font-weight: 600;
 }
-.borrow-card button{
-    height: 38px;
-    padding: 0 28px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #6366f1, #4f46e5);
-    color: white;
+
+.category-form-group input[type="text"] {
+    display: block;
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #333333;
+    border: 1px solid #d8dbe8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.category-form-group input[type="text"]:focus {
+    border-color: #6554d9;
+    box-shadow: 0 0 0 3px rgba(101, 84, 217, 0.12);
+}
+
+/* Form Buttons */
+
+.category-form-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.category-form-actions button {
+    min-width: 118px;
+    padding: 11px 20px;
+    border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s ease;
 }
-.borrow-card a{
-    color: white;
-    text-decoration: none;
+
+/* Done */
+
+.category-done {
+    background: linear-gradient(135deg, #6554d9, #8051c9);
+    color: #ffffff;
+    border: none;
 }
-.borrow-card button:hover {
+
+.category-done:hover {
+    background: #4939b5;
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.25);
-}
-.borrow-card select{
-    border-radius: 3px;
-    height: 30px;
-    width: 130px;
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.2);
 }
 
-.borrow-card select:focus{
-    border-color: #6366f1;
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.10);
-}
-.borrow-card option{
-    border-radius: 3px;
+/* Reset */
+
+.category-reset {
+    background: #f0eff7;
+    color: #5143a8;
+    border: 1px solid #dedbed;
 }
 
-.borrow-card img {
-    border:2px solid #000000;
-    border-radius: 4px;
-    object-fit: cover;
-    margin-right:50% ;
+.category-reset:hover {
+    background: #e4e1f5;
+    transform: translateY(-2px);
 }
-.borrow-card .book_detail{
-   flex:1;
-   box-sizing: border-box;
-   border: 2px solid #000000;
-   border-radius: 6px;
-   padding: 12px;
-   margin-bottom: 10px;
-   text-align: left;
+
+
+/* ==================================================
+   3. DELETE CATEGORY PAGE
+================================================== */
+
+.category-delete-card {
+    width: 560px;
+    max-width: 100%;
+    margin: 35px auto;
+    padding: 35px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e8e8f0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(40, 50, 90, 0.08);
 }
-.borrow-card .book-detail p {
-    margin-bottom: 6px;
+
+/* Warning */
+
+.category-delete-warning {
     display: flex;
-}
-.borrow-card h3{
-    color: gray;
-    font-size: small;
-}
-.borrow-card table {
-    padding: auto;  
-    border-collapse: collapse;
-    width: 770px;
-    margin: auto;
-}
-.borrow-card th, td{
-    padding: 5px;
-    text-align: center;
-    background-color: #fff;
-    border-radius: 2px;
-}
-
-.Date-card label{
-    display: block;
-    text-align: left;
-    margin-bottom: 5px;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 25px;
+    background: #fff7e8;
+    border: 1px solid #f4dfb5;
+    border-radius: 9px;
+    color: #9a6414;
     font-size: 14px;
-    color: #333333;
+    font-weight: 600;
 }
-.Date-card input[type="date"]{
-    width: 25%;
-    height: 30%;
-    border-radius: 4px;
-    display: block;
-    margin-bottom: 20px;
+
+/* Category Information */
+
+.category-delete-info {
+    padding: 20px;
+    background: #f8f8fc;
+    border: 1px solid #e8eaf2;
+    border-radius: 10px;
 }
-.Date-card button{
-    width: 20%;
-    height: 30px;
-    border-radius: 4px;
-    margin-top: 10px;
+
+.category-delete-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e6e7ef;
+}
+
+.category-delete-row:last-child {
+    border-bottom: none;
+}
+
+.category-delete-row span {
+    color: #85899b;
+    font-size: 14px;
+}
+
+.category-delete-row strong {
+    color: #263d80;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Confirmation Question */
+
+.category-delete-question {
+    margin: 25px 0;
+    color: #34436b;
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Delete Buttons */
+
+.category-delete-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.category-delete-actions form {
+    margin: 0;
+}
+
+/* Cancel */
+
+.category-cancel-btn,
+.category-delete-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    padding: 11px 20px;
+    background: #f0eef8;
+    color: #5143a8 !important;
+    border: 1px solid #dedbed;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.category-cancel-btn:hover,
+.category-delete-cancel:hover {
+    background: #e4e0f3;
+    color: #40328f !important;
+}
+
+/* Confirm Delete */
+
+.category-confirm-btn,
+.category-delete-confirm {
+    min-width: 150px;
+    padding: 12px 20px;
+    background: #d64b5c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    
-}
-.Date-card a{
-    color: #000000;
-}
-.Date-card a:hover{
-    color:#ffffff;
-}
-.Date-card button:hover{
-    color:#ffffff;
-    background-color: #283c91;
-    border-color: #320ab3;
-
+    transition: 0.2s ease;
 }
 
-/*============================
-        borrow history 
-==============================*/
+.category-confirm-btn:hover,
+.category-delete-confirm:hover {
+    background: #b83245;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(214, 75, 92, 0.2);
+}
 
-.status-pending{
-    color:orange;
+
+/* ==================================================
+   4. CATEGORY RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 768px) {
+
+    .category-page {
+        padding: 20px;
+    }
+
+    .admin-category-management {
+        padding: 20px;
+    }
+
+    .home-cat-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 25px auto;
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .home-cat-card th,
+    .home-cat-card td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .category-form-card,
+    .category-delete-card {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .category-delete-actions {
+        flex-wrap: wrap;
+    }
 }
-.status-approval{
-    color:green;
+
+@media (max-width: 480px) {
+
+    .category-form-actions {
+        flex-direction: column;
+    }
+
+    .category-form-actions button {
+        width: 100%;
+    }
+
+    .category-delete-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .category-cancel-btn,
+    .category-confirm-btn,
+    .category-delete-cancel,
+    .category-delete-confirm {
+        width: 100%;
+    }
 }
-.status-reject{
-    color:red;
+
+
+/* =========================================
+   ADMIN BORROWING MANAGEMENT
+========================================= */
+
+/* Page Heading */
+.admin-borrow-managment {
+    max-width: 1100px;
+    margin: 35px auto 30px !important;
+    padding: 0 20px !important;
+    text-align: left;
+    color: #263b70;
 }
-.status-return{
-    color:gray;
+
+.admin-borrow-managment h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #263b70;
+}
+
+.admin-borrow-managment p {
+    margin: 0;
+    color: #85899b;
+    font-size: 14px;
+}
+
+/* Table Card */
+.borrow-card {
+    width: calc(100% - 60px);
+    max-width: 1150px;
+    margin: 30px auto 45px;
+    padding: 22px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid #e8e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(40, 50, 90, 0.08);
+
+    overflow-x: auto;
+}
+
+/* Borrowing Table */
+.borrow-card table.borrow-t {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+}
+
+/* Table Header */
+.borrow-card table.borrow-t thead th {
+    padding: 16px 10px;
+    background: #f3f4fa;
+    color: #34436b;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    white-space: normal;
+
+    border-bottom: 1px solid #e5e7ef;
+}
+
+/* Table Data */
+.borrow-card table.borrow-t tbody td {
+    padding: 15px 10px;
+    color: #555;
+    font-size: 13px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.5;
+
+    border-bottom: 1px solid #f0f0f5;
+}
+
+/* Hover Effect */
+.borrow-card table.borrow-t tbody tr {
+    transition: background 0.2s ease;
+}
+
+.borrow-card table.borrow-t tbody tr:hover {
+    background: #f8f7ff;
+}
+
+/* Last Row */
+.borrow-card table.borrow-t tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   BORROWING STATUS BADGES
+========================================= */
+
+.borrow-card .borrow-status {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 90px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Approval */
+.borrow-card .borrow-status.status-approval {
+    color: #218653;
+    background: #e8f8ef;
+}
+
+/* Return */
+.borrow-card .borrow-status.status-return {
+    color: #64748b;
+    background: #eef1f7;
+}
+
+/* Overdue */
+.borrow-card .borrow-status.status-overdue {
+    color: #d64b5c;
+    background: #fff0f1;
+}
+
+/* Reject */
+.borrow-card .borrow-status.status-reject {
+    color: #b83245;
+    background: #ffe8eb;
+}
+
+
+/* =========================================
+   BORROWING UPDATE BUTTON
+========================================= */
+
+.borrow-card table.borrow-t tbody td .borrow-update-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 110px;
+    padding: 11px 18px;
+
+    background: linear-gradient(135deg, #6366f1, #7048d7);
+    color: #ffffff !important;
+
+    border: none;
+    border-radius: 9px;
+    text-decoration: none !important;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.borrow-card table.borrow-t tbody td .borrow-update-btn:hover {
+    background: linear-gradient(135deg, #4f46e5, #5b35bd);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .admin-borrow-managment {
+        margin: 25px auto 20px !important;
+        padding: 0 15px !important;
+    }
+
+    .admin-borrow-managment h1 {
+        font-size: 23px;
+    }
+
+    .borrow-card {
+        width: calc(100% - 30px);
+        padding: 12px;
+        margin: 20px auto 30px;
+    }
+
+    .borrow-card table.borrow-t {
+        min-width: 850px;
+    }
 }
 
 /* ==========================================
@@ -5394,58 +6028,76 @@ body {
 }
 
 
+
 /* SEARCH AND FILTER */
 
-.reservation-filter {
+.admin-reservation-page .reservation-filter {
     display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+    width: 100%;
+    margin-bottom: 25px;
 }
 
-.reservation-filter input,
-.reservation-filter select {
-    padding: 10px 12px;
+.admin-reservation-page .reservation-filter input,
+.admin-reservation-page .reservation-filter select {
+    height: 48px;
+    padding: 0 16px;
     border: 1px solid #ddd;
-    border-radius: 7px;
-    font-size: 12px;
+    border-radius: 9px;
+    font-size: 14px;
     outline: none;
+    box-sizing: border-box;
 }
 
-.reservation-filter input {
+.admin-reservation-page .reservation-filter input {
     flex: 1;
-    min-width: 180px;
+    min-width: 0;
 }
 
-.reservation-filter select {
-    min-width: 135px;
+.admin-reservation-page .reservation-filter select {
+    width: 168px;
+    flex-shrink: 0;
     background: white;
 }
 
-.reservation-filter input:focus,
-.reservation-filter select:focus {
+.admin-reservation-page .reservation-filter input:focus,
+.admin-reservation-page .reservation-filter select:focus {
     border-color: #6846c6;
 }
 
-.filter-btn,
-.reset-btn {
-    padding: 9px 16px;
-    border: none;
-    border-radius: 7px;
-    font-size: 12px;
+/* Search and Reset Buttons */
+
+.admin-reservation-page .reservation-filter .filter-btn,
+.admin-reservation-page .reservation-filter .reset-btn {
+    height: 48px;
+    min-width: 90px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
     text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
 }
 
-.filter-btn {
+.admin-reservation-page .reservation-filter .filter-btn {
     background: #4c55bd;
     color: white;
+    border: 1px solid #4c55bd;
 }
 
-.reset-btn {
-    background: #f0f0f5;
+.admin-reservation-page .reservation-filter .reset-btn {
+    background: white;
     color: #555;
+    border: 1px solid #ddd;
 }
+
 
 
 /* TABLE */
@@ -5482,6 +6134,11 @@ body {
 
 .admin-reservation-table tbody tr:hover {
     background: #fafaff;
+}
+
+.admin-reservation-page .reservation-filter input {
+    position: relative;
+    top: 12px;
 }
 
 
@@ -5689,9 +6346,6 @@ body {
     position: relative;
     width: 100%;
     height: 350px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
 }
 
 /* Pie chart */
@@ -5873,15 +6527,15 @@ body {
 
 .admin-feedback-filter {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     gap: 12px;
     margin-bottom: 22px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .admin-feedback-filter input,
 .admin-feedback-filter select {
-    height: 42px;
+    height: 50px;
     padding: 0 13px;
     border: 1px solid #dddde8;
     border-radius: 7px;
@@ -5890,6 +6544,7 @@ body {
     font-size: 13px;
     outline: none;
     box-sizing: border-box;
+    margin: 0;
 }
 
 .admin-feedback-filter input {
@@ -5898,7 +6553,8 @@ body {
 }
 
 .admin-feedback-filter select {
-    min-width: 145px;
+    width: 145px;
+    flex-shrink: 0;
 }
 
 .admin-feedback-filter input:focus,
@@ -5909,7 +6565,8 @@ body {
 
 .feedback-search-btn,
 .feedback-reset-btn {
-    height: 42px;
+    height: 50px;
+    min-width: 100px;
     padding: 0 19px;
     border: none;
     border-radius: 7px;
@@ -5921,6 +6578,8 @@ body {
     cursor: pointer;
     text-decoration: none;
     box-sizing: border-box;
+    flex-shrink: 0;
+    margin: 0;
 }
 
 .feedback-search-btn {
@@ -5941,7 +6600,6 @@ body {
     background: #e4e4ed;
 }
 
-
 /* ==========================================
    TABLE
 ========================================== */
@@ -5954,6 +6612,7 @@ body {
 .admin-feedback-table {
     width: 100%;
     min-width: 950px;
+    table-layout: fixed;
     border-collapse: collapse;
 }
 
@@ -5962,8 +6621,8 @@ body {
 }
 
 .admin-feedback-table th {
-    padding: 15px 13px;
-    text-align: left;
+    padding: 15px 10px;
+    text-align: center;
     color: #555;
     font-size: 13px;
     font-weight: 600;
@@ -5972,11 +6631,48 @@ body {
 }
 
 .admin-feedback-table td {
-    padding: 16px 13px;
+    padding: 16px 10px;
+    text-align: center;
     border-bottom: 1px solid #eeeeF3;
     font-size: 13px;
     color: #444;
     vertical-align: middle;
+}
+
+/* Column widths */
+.admin-feedback-table th:nth-child(1),
+.admin-feedback-table td:nth-child(1) {
+    width: 6%;
+}
+
+.admin-feedback-table th:nth-child(2),
+.admin-feedback-table td:nth-child(2) {
+    width: 14%;
+}
+
+.admin-feedback-table th:nth-child(3),
+.admin-feedback-table td:nth-child(3) {
+    width: 17%;
+}
+
+.admin-feedback-table th:nth-child(4),
+.admin-feedback-table td:nth-child(4) {
+    width: 12%;
+}
+
+.admin-feedback-table th:nth-child(5),
+.admin-feedback-table td:nth-child(5) {
+    width: 24%;
+}
+
+.admin-feedback-table th:nth-child(6),
+.admin-feedback-table td:nth-child(6) {
+    width: 15%;
+}
+
+.admin-feedback-table th:nth-child(7),
+.admin-feedback-table td:nth-child(7) {
+    width: 12%;
 }
 
 .admin-feedback-table tbody tr:hover {
@@ -5995,12 +6691,14 @@ body {
 .feedback-book-title {
     font-weight: 600;
     color: #303047 !important;
-    min-width: 130px;
+    overflow-wrap: anywhere;
 }
 
 .feedback-rating {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
 }
 
@@ -6019,11 +6717,10 @@ body {
 .feedback-comment {
     max-width: 200px;
     min-width: 120px;
+    margin: 0 auto;
     overflow-wrap: anywhere;
     line-height: 1.5;
 }
-
-
 /* ==========================================
    DELETE BUTTON
 ========================================== */
@@ -6788,118 +7485,12 @@ body {
     height: 350px;
 }
 
-/* Category Pie Chart Container */
-.category-pie-container {
-    height: auto !important;
-    min-height: 0 !important;
-}
-
-/* Pie Chart Content */
-.category-pie-content {
-    width: 100%;
-    height: 360px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
-}
-
-/* Control Pie Chart Size */
-.category-pie-wrapper {
-    width: 320px;
-    height: 320px;
+/* Canvas */
+.chart-content canvas {
+    display: block;
     max-width: 100%;
-    position: relative;
 }
 
-.category-pie-wrapper canvas {
-    width: 100% !important;
-    height: 100% !important;
-}
-.report-results-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 30px 0 20px;
-    gap: 20px;
-}
-.export-report-container {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    margin: 20px 0 25px;
-}
-
-/* Export PDF Button */
-.export-pdf-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: #f3f4f6;
-    color: #374151;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    padding: 9px 16px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    margin-top:20px;
-}
-
-.export-pdf-btn:hover {
-    background: #e5e7eb;
-    border-color: #9ca3af;
-    color: #1f2937;
-}
-.export-pdf-btn span {
-    font-size:20px;
-}
-
-/* PDF Export Layout */
-
-#reportToExport {
-    background: #ffffff;
-    width: 100%;
-    padding: 20px;
-    box-sizing: border-box;
-    color: #263238;
-}
-
-#reportToExport .statistics-container {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-#reportToExport .stat-card {
-    box-shadow: none;
-    border: 1px solid #e5e7eb;
-    break-inside: avoid;
-}
-
-#reportToExport .chart-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-#reportToExport .chart-container {
-    box-shadow: none;
-    border: 1px solid #e5e7eb;
-    break-inside: avoid;
-}
-
-#reportToExport .report-details {
-    margin-top: 25px;
-}
-
-#reportToExport .pagination {
-    display: none;
-}
 
 /* ========================================
    Fine Payment Page
