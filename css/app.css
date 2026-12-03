@@ -2365,6 +2365,7 @@ body {
     background: #ffffff;
 }
 
+
 /* Table Header */
 .borrow-card table.borrow-t thead th {
     padding: 16px 10px;
@@ -7945,3 +7946,206 @@ body {
     margin-top: 15px;
 }
 
+/*Verify Email */
+.auth-form-e{
+    text-align: center;
+    align-items: end;
+    margin: 0px auto 0;
+    margin-left: 190px;
+    box-sizing: border-box;
+    background-color: #fff;
+    border: 1px solid rgb(255, 255, 255);
+    box-shadow: 0 12px 30px rgba(31, 41, 80, 0.12) ;
+    flex:1;
+    justify-content: center;
+    border-radius: 10px;
+    padding: 20px;
+    width: 570px;
+    
+    height: 420px;
+}
+.auth-form-e label{
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333333;
+}
+
+.auth-form-e input{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.verify-btn{
+    margin-top: 30px;
+    margin-bottom: 40px;
+    padding: 8px 16px;
+    height: 40px;
+    width: 200px;
+    text-align: center;
+    border-radius: 29px;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    background-color:#5b45c0;
+    cursor: pointer;
+}
+
+/*Reset Code verify email */
+.auth-resent-code{
+    text-align: center;
+    align-items: end;
+    margin: 100px auto 0;
+    margin-left: 540px;
+    box-sizing: border-box;
+    background-color: #fff;
+    border: 1px solid rgb(255, 255, 255);
+    box-shadow: 0 12px 30px rgba(31, 41, 80, 0.12) ;
+    flex:1;
+    justify-content: center;
+    border-radius: 10px;
+    padding: 20px;
+    width:500px;
+    
+    height: 200px;
+}
+.auth-card-message{
+    max-width: 900px;
+    margin: 115px auto 40px !important;
+    margin-left: 250px !important;
+    padding: 1px !important; 
+    text-align: left;
+    color: #252b40;
+}
+
+.reset-code-btn{
+    margin-top: 60px;
+    margin-bottom: 10px;
+    padding: 8px 16px;
+    height: 40px;
+    width: 400px;
+    text-align: center;
+    border-radius: 29px;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    background-color:#5b45c0;
+    cursor: pointer;
+}
+.reset-code-btn:hover{
+    background-color:#4a37a6;
+    color: #ffffff;
+}
+
+.link-back-veirfy{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 17px;
+    margin-bottom: 25px;
+    background: #efedfa;
+    color: #5143a8 !important;
+    border: 1px solid #dedbed;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+.link-back-veirfy:hover{
+    background: #6554d9;
+    color: #ffffff !important;
+    border-color: #6554d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+}
+
+/*Borrow book Member*/
+.borrow-card-member{
+     text-align: left;
+    margin: 10px auto 0;
+    margin-left:200px;
+    box-sizing: border-box;
+    border: 1px solid rgb(255, 255, 255);
+    background-color: #fff;
+    box-shadow: 0 12px 30px rgba(31, 41, 80, 0.12) ;
+    border-radius: 10px;
+    padding: 20px;
+    width: 670px;
+    height: auto;
+}
+.borrow-card-member label{
+    font-weight: bold;
+}
+.book_detail{
+    border: #000 solid 1px;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+.books{
+    display: flex;
+    width: fit-content;
+    margin: 0 auto;
+    border-radius: 7px;
+    border: gray solid 1px;
+}
+
+.btn-confirm{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 15px 20px;
+    
+    background: #5143a8;
+    color: #fff;
+    border: 1px solid #dedbed;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    width: 150px;
+    margin-top: 20px;
+    margin-left: 50px;
+}
+
+.btn-confirm:hover{
+    color: #fff;
+    background: #392f7e;
+    border-color: #6554d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+}
+.cancel-borrow{
+    min-width: 150px;
+    padding: 15px 10px;
+    background: #d64b5c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    width: 100px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.cancel-borrow:hover{
+   background: #b83245;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(214, 75, 92, 0.2);
+}
+
+.books img{
+    align-items: center;
+}
