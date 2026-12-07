@@ -93,9 +93,12 @@ body {
     display: flex;
     align-items: center;
     gap: 15px;
+    margin-right: calc(5%-8px);
 }
 
 .header-btn {
+    align-items: center;
+    box-sizing:border-box;
     text-decoration: none;
     color: white;
     font-size: 14px;
@@ -104,6 +107,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 6px;
     transition: 0.3s;
+    display:flex;
 }
 
 .header-btn:hover {
@@ -2322,24 +2326,20 @@ body {
 
 /* Page Heading */
 .admin-borrow-managment {
-    max-width: 1100px;
-    margin: 35px auto 30px !important;
-    padding: 0 20px !important;
+    margin-bottom: 30px;
     text-align: left;
-    color: #263b70;
 }
 
 .admin-borrow-managment h1 {
-    margin: 0 0 8px;
-    font-size: 28px;
+    color: #263d80;
+    font-size: 27px;
     font-weight: 700;
-    color: #263b70;
+    margin: 0 0 7px;
 }
 
 .admin-borrow-managment p {
-    margin: 0;
-    color: #85899b;
-    font-size: 14px;
+    font-size: 15px;
+    color: #777;
 }
 
 /* Table Card */
@@ -2574,7 +2574,7 @@ body {
 }
 
 .filter-group label {
-    color: #526080;
+    color: ba;
     font-size: 12px;
     font-weight: 650;
 }
@@ -5978,11 +5978,10 @@ body {
    Report Management
 ========================= */
 .report-container {
-    width: calc(100% - 340px);
-    max-width: 1250px;
+    width: calc(100% - 260px);
+    margin-left: 220px;
     margin-top: 75px;
-    margin-left: calc(320px + (100% - 290px - 1250px) / 2);
-    padding: 25px;
+    padding: 35px 5%;
     box-sizing: border-box;
 }
 
@@ -6011,6 +6010,7 @@ body {
     border-radius: 15px;
     box-shadow: 0 4px 15px rgba(60, 30, 100, 0.08);
     border: 1px solid #eee7fa;
+    width: 100%;
 }
 
 .filters h2 {
@@ -6311,8 +6311,10 @@ body {
 
 /* PAGE HEADER */
 
+
 .admin-reservation-header {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
+    text-align: left;
 }
 
 .admin-reservation-header h1 {
@@ -6323,9 +6325,8 @@ body {
 }
 
 .admin-reservation-header p {
-    color: #888;
-    font-size: 13px;
-    margin: 0;
+    font-size: 15px;
+    color: #777;
 }
 
 
@@ -8143,6 +8144,103 @@ body {
 .already-paid .back-btn {
     margin-top: 15px;
 }
+
+.borrow-container{
+    width: calc(100% - 340px);
+    max-width: 1250px;
+    margin-top: 75px;
+    margin-left: calc(320px + (100% - 290px - 1250px) / 2);
+    padding: 25px;
+    box-sizing: border-box;
+}
+.reservation-container{
+    width: calc(100% - 340px);
+    max-width: 1250px;
+    margin-top: 75px;
+    margin-left: calc(320px + (100% - 290px - 1250px) / 2);
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* =================================
+   Report Results Header
+================================= */
+
+.report-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 20px;
+    gap: 20px;
+}
+
+.report-results-title {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.report-results-title h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #29245c;
+    margin: 0;
+    padding-left: 15px;
+    border-left: 5px solid #7046c8;
+}
+
+.report-results-title p {
+    color: #777;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Export PDF Button */
+
+.export-report-container {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 10px 0 5px;
+}
+
+.export-pdf-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background:#f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    margin-top:20px;
+}
+
+.export-pdf-btn:hover {
+    background: #e5e7eb;
+    color: #1f2937;
+    transform: translateY(-2px);
+}
+
+.export-pdf-btn span {
+    font-size: 20px;
+}
+.statistics-container,
+.filters,
+.report-details,
+.chart-grid {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
 
 /*Verify Email */
 .auth-form-e{

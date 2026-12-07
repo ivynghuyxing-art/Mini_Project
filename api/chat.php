@@ -151,8 +151,16 @@ try {
     $stm->execute([$conversation_id]);
     $history = array_reverse($stm->fetchAll(PDO::FETCH_ASSOC));
 
+    //get book records from database
+    $stm =$_db->prepare("SELECT b.book_id,b.title,b.author,c.name FROM book b LEFT JOIN category c ON b.category_id = c.category_id ORDER BY b.title ASC");
+    $stm -> execute();
+    $books = $stm->fetchAll(PDO::FETCH_ASSOC);
+
+
+
    // Prepare member's database information for AI
 $member_data = [
+    'Available Books in Story Vault' => $books,
     'Borrowing Records' => $borrowings,
     'Reservation Records' => $reservations,
     'Fine Records' => $fines,
@@ -191,6 +199,13 @@ $messages = [
             5. Explain unpaid fines using the payment_status field.
             6. Answer in the same language used by the member.
             7. Be friendly and clear.
+
+            Book Recommendation Rules:
+            8. Recommend books only from the Available Books in StoryVault list.
+            9. Use the exact book title and author provided by the database.
+            10. Do not recommend books that are not in the database.
+            11. Do not change, shorten or invent book titles.
+            12. If no books match the requested category, inform the member that no matching books are available.
         "
     ]
 ];
@@ -216,7 +231,7 @@ $messages = [
     $payload = [
         'model' => GROQ_MODEL,
         'messages' => $messages,
-        'temperature' => 0.7,
+        'temperature' => 0.3,
         'max_tokens' => 500
     ];
 

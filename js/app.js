@@ -439,7 +439,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 labels: window.chartLabels,
 
                 datasets: [{
-                    label: window.chartLabel,
+                    label:chartLabel,
                     data: window.chartValues,
 
                     backgroundColor: window.reportType === 'member'
@@ -661,6 +661,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (exportBtn) {
 
         exportBtn.addEventListener('click', function () {
+
 
             const report = document.getElementById('reportToExport');
 

@@ -353,7 +353,6 @@ $chart_descriptions=[
 include '../../admin_header.php';
 ?>
 
-<link rel="stylesheet" href = '../../css/app.css'>
 <div class= "report-container">
     <div class = "report-header">
         <div>
@@ -400,7 +399,7 @@ include '../../admin_header.php';
                 <div class = "export-report-container">
                     <button type ="button" class = "export-pdf-btn" id="exportPdfBtn">
                         <span>📄</span>
-                        Export Report
+                        Export to PDF
                     </button>
                 </div>
             </div>

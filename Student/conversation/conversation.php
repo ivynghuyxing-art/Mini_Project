@@ -106,7 +106,7 @@ include __DIR__ . '/../../_head.php';
                 id="messageInput"
                 placeholder="Ask Story Vault AI..."
                 autocomplete="off"
-                required
+                required oninvalid="this.setCustomValidity('Please enter your message.')" oninput="this.setCustomValidity('')"
             >
 
             <button type="submit" id="sendBtn">
