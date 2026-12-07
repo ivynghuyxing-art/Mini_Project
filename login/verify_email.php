@@ -163,7 +163,7 @@ $title = 'Verify Email | Library Hub';
 
                     <?php err('code') ?>
 
-                    <button type="submit" class="register-btn">
+                    <button type="submit" class="verify-btn">
                         Verify
                     </button>
 

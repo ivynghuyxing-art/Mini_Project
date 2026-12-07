@@ -258,24 +258,31 @@ if (is_post()) {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="/js/app.js"></script>
 </head>
-
+<header class="header">
+    <div class="logo">
+        <img src="/images/logo.png" alt="Logo">
+    </div>
+</header>
+<main class="main-contain">
 <body>
     <div id="info"><?= temp('info') ?></div>
 
-    <div class="auth-wrapper">
-        <div class="auth-card">
-            <h1 class="auth-title">Resend Verification Code</h1>
-            <p class="auth-subtitle">Click the button to resend the verification code to <?= $email ?></p>
-
-            <form method="post" class="auth-form">
-                <button type="submit" class="register-btn">Resend Code</button>
-
-                <p class="switch">
-                    <a href="verify_email.php">Back to Verification</a>
-                </p>
-            </form>
+    <div class="auth-wrapper-m">
+        <div class="auth-card-message">
+            <h1>Resend Verification Code</h1>
+            <p>Click the button to resend the verification code to <?= $email ?></p>
         </div>
+
+        <form method="post" class="auth-resent-code">
+            <button type="submit" class="reset-code-btn">Resend Code</button>
+
+            <p class="switch">
+                <a href="verify_email.php" class="link-back-veirfy">Back to Verification</a>
+            </p>
+        </form>
+        
     </div>
 </body>
+</main>
 </html>
 <?php include '../_footer.php'; ?>

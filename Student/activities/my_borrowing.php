@@ -83,13 +83,13 @@ include '../../_head.php';
 <main class="main-content">
 
 <form method="post" enctype="multipart/form-data">
-    <div class="borrow-card">
+    <div class="borrow-card-member">
         <label>Book details</label>
 
         <div class="books">
             <img src="/images/Book_pic/<?= encode($_b->image) ?>"
                  alt="<?= encode($_b->title) ?>">
-
+        </div>
             <div class="book_detail">
                 <p>
                     <strong>Title:</strong> <?= encode($_b->title) ?> <br>
@@ -98,7 +98,7 @@ include '../../_head.php';
                     <strong>Category:</strong> <?= encode($_b->category_name) ?>
                 </p>
             </div>
-        </div>
+        
 
         <div class="Date-card">
             <label>Borrow date</label>
@@ -121,11 +121,11 @@ include '../../_head.php';
             </span>
 
             <section>
-                <button type="button" onclick="location.href='/student/book/browse.php'">
+                <button  class="cancel-borrow" type="button" onclick="location.href='/student/book/browse.php'">
                     Cancel
                 </button>
 
-                <button type="submit">
+                <button class="btn-confirm" type="submit">
                     Submit
                 </button>
             </section>
