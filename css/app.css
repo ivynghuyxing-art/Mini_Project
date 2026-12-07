@@ -8347,3 +8347,61 @@ body {
 .books img{
     align-items: center;
 }
+
+/*==============================
+            Dashboard           
+================================*/
+.form-user-name{
+    color: #1e293b;
+}
+
+.top_book{
+    border: #ffff solid 1px;
+    border-collapse: collapse;
+    border-radius: 5px;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+    display: block; 
+    padding: 20px;
+}
+.top_book img{
+    border:#000 solid 1px;
+    padding: 5px;
+    border-radius:5px;
+    object-fit: cover;
+}
+.top_book label{
+    display:block;
+    text-align: left;
+    color: lightgray;
+    font-weight: bold;
+}
+.box-borrow{
+    margin-top: 20px;
+    border: #ffff solid 1px;
+    border-collapse: collapse;
+    border-radius: 5px;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+    display: block; 
+    padding: 20px;
+}
+
+.view-history-btn{
+    padding: 10px;
+    border-radius: 5px;
+    background: #283c91;
+    font-weight: bold;
+}
+.btn-view{
+    text-decoration: none ;
+    color: #ffff;
+}
+
+.view-history-btn:hover{
+    color: #fff;
+    background: #392f7e;
+    border-color: #6554d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+}

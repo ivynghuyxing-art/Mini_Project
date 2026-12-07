@@ -9,12 +9,18 @@ $stm = $_db->prepare('SELECT * FROM user WHERE user_id=?');
 $stm->execute([$id]);
 $u = $stm->fetch();
 
-$stm = $_db->prepare('SELECT bor.*, b.*
+$stm = $_db->prepare('SELECT bor.*, b.*, c.name
                     FROM borrowing bor
-                    LEFT JOIN book b ON b.book_id = bor.book_id
-                    WHERE user_id=?');
-$stm->execute([$id]);
+                    JOIN book b ON b.book_id = bor.book_id
+                    JOIN category c ON b.category_id = c.category_id
+                    ');
+$stm->execute();
 $borrow = $stm->fetchAll();
+
+$stm = $_db->prepare('SELECT b.*, c.name FROM book b
+                    JOIN category c ON c.category_id = b.category_id');
+$stm->execute();
+$book = $stm->fetchAll();
 
 $_title = 'Home';
 
@@ -27,13 +33,25 @@ include '../_head.php';
     <h1 class="form-user-name"> Welcome to Library Vault <?= encode($u->username) ?></h1>
 
     <h3>Top recomember book</h3>
-    <?php foreach($borrow as $bor): ?>
+    <?php foreach($book as $b): ?>
     <div class="top_book">
-        <img src="/images/Book_pic/<?php $bor->image?>" alt="<?php $bor->title ?>">
-
+        <img src="/images/Book_pic/<?= encode($b->image) ?>" alt="<?=encode($b->title)?>">
 
         <Label>Title</Label>
-        <?= encode($bor->title) ?>
+        <?= encode($b->title)?>
+
+        <Label>Description</Label>
+        <?= encode($b->description) ?>
+
+        <Label>Author</Label>
+        <?= encode($b->author) ?>
+
+        <label>Gerne</label>
+        <?= encode($b->name)?>
+
+        <button>
+            <a href="/Student/book/browse.php">Ready to borrow</a>
+        </button>
     </div>
     <?php endforeach; ?>
 
@@ -55,6 +73,10 @@ include '../_head.php';
             </tr>
             <?php endforeach;?>
         </table>
+
+        <button class="view-history-btn">
+            <a href="/Student/activities/history.php" class="btn-view">View book History</a>
+        </button>
     </div>
 </form>
 
