@@ -2,7 +2,7 @@
 <?php 
 include '../../_base.php'; 
 
-$_title = 'Borrow Book';
+$_title = 'Borrow Management';
 
 // Automatically update overdue borrowing records
 $stm = $_db->prepare("
@@ -29,8 +29,7 @@ auth(['admin']);
 include '../../admin_header.php';
 ?>
 
-<main class="main-content">
-
+<div class = "borrow-container">
     <div class="admin-borrow-managment">
         <h1>Borrow management</h1>
         <p>All the borrow record from member</p>
@@ -123,7 +122,7 @@ include '../../admin_header.php';
         <?php endif ?>
 
     </div>
-
+</div>
 </main>
 
 <?php 
