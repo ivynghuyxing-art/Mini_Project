@@ -17,10 +17,16 @@ $stm = $_db->prepare('SELECT bor.*, b.*, c.name
 $stm->execute();
 $borrow = $stm->fetchAll();
 
-$stm = $_db->prepare('SELECT b.*, c.name FROM book b
-                    JOIN category c ON c.category_id = b.category_id');
+$stm = $_db->prepare('SELECT b.*, c.name , f.rating FROM book b
+                    JOIN category c ON c.category_id = b.category_id
+                    JOIN feedback f ON f.book_id = b.book_id
+                    GROUP BY b.book_id
+                    ORDER BY rating DESC
+                    LIMIT 2');
 $stm->execute();
 $book = $stm->fetchAll();
+
+
 
 $_title = 'Home';
 
@@ -33,27 +39,35 @@ include '../_head.php';
     <h1 class="form-user-name"> Welcome to Library Vault <?= encode($u->username) ?></h1>
 
     <h3>Top recomember book</h3>
-    <?php foreach($book as $b): ?>
-    <div class="top_book">
-        <img src="/images/Book_pic/<?= encode($b->image) ?>" alt="<?=encode($b->title)?>">
+    <?php if($book):?>
+        <?php foreach($book as $b): ?>
+            <div class="top_book">
 
-        <Label>Title</Label>
-        <?= encode($b->title)?>
+                <div class="box-image-dash">
+                    <img src="/images/Book_pic/<?= encode($b->image) ?>" alt="<?=encode($b->title)?>">
+                </div>
+                
+                <div class="book-info-dash">
+                    <Label>Title</Label>
+                    <?= encode($b->title)?>
 
-        <Label>Description</Label>
-        <?= encode($b->description) ?>
+                    <Label>Author</Label>
+                    <?= encode($b->author) ?>
+                </div>
+            
 
-        <Label>Author</Label>
-        <?= encode($b->author) ?>
+                <button class="btn-borrow-dash">
+                    <a href="/Student/book/browse.php" class="check-btn">Ready to borrow</a>
+                </button>
+            </div>
+        <?php endforeach; ?>
+    <?php else: ?>
 
-        <label>Gerne</label>
-        <?= encode($b->name)?>
-
-        <button>
-            <a href="/Student/book/browse.php">Ready to borrow</a>
-        </button>
-    </div>
-    <?php endforeach; ?>
+        <div class="no-recommend-book-dash">
+            <p>No recommend book feedback yet</p>
+        </div>
+    <?php endif?>
+    <h3>My borrow book</h3>
 
     <div class="box-borrow">
         <table>
@@ -78,6 +92,9 @@ include '../_head.php';
             <a href="/Student/activities/history.php" class="btn-view">View book History</a>
         </button>
     </div>
+
+
+    
 </form>
 
 </main>
