@@ -1043,7 +1043,7 @@ body {
     width: 400px;
     height: 460px;
 }
-.tokenForm input[type="password"], [type ="text"]{
+.tokenForm input[type="password"],.tokenForm input[type ="text"]{
     width: 100%;
     padding: 10px;
     margin-bottom: 20px;
@@ -3563,7 +3563,8 @@ body {
 ========================================= */
 
 .fine-header {
-    margin-bottom: 25px;
+    margin-bottom: 30px;
+    text-align: left;
 }
 
 .fine-header h1 {
@@ -6119,6 +6120,7 @@ body {
     font-size: 15px;
     color: #777;
 }
+
 .statistics-container {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -6126,6 +6128,7 @@ body {
     width: 100%;
     margin: 30px 0;
 }
+
 .stat-card {
     display: flex;
     align-items: center;
@@ -6136,6 +6139,11 @@ body {
     border: 1px solid #e2e8f0;
     border-radius: 15px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(41, 63, 128, 0.08);
 }
 
 .stat-icon {
@@ -8548,4 +8556,377 @@ body {
     border-color: #6554d9;
     transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+}
+
+/* ==============================
+   Fine Management - General
+============================== */
+
+.fine-container {
+    width: calc(100% - 270px);
+    max-width: none;
+    margin-left: 260px;
+    margin-top: -15px;
+    padding: 120px 30px 30px;
+    background: #F4F5FA;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    color: #293F80;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.fine-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.fine-header h2 {
+    color: #263d80;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.fine-header p {
+    font-size: 15px;
+    color: #777;
+    margin-top:-8px;
+}
+
+/* Add Fine Button */
+
+.fine-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #6542B8, #7952D5);
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(101, 66, 184, 0.18);
+    transition: 0.3s ease;
+}
+
+.fine-add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(101, 66, 184, 0.25);
+}
+
+/* ==============================
+   Statistics Cards
+============================== */
+
+.fine-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.fine-stats-card {
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    border: 1px solid #ECEEF5;
+    transition: 0.3s ease;
+}
+
+.fine-stats-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(41, 63, 128, 0.08);
+}
+
+.fine-stats-card h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #777F91;
+    margin: 0 0 14px;
+}
+
+.fine-stats-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #293F80;
+    margin: 0;
+}
+
+/* ==============================
+   Search / Filter / Sort Toolbar
+============================== */
+
+.fine-toolbar {
+    background: #FFFFFF;
+    padding: 18px 22px;
+    border-radius: 14px;
+    border: 1px solid #ECEEF5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    margin-bottom: 20px;
+}
+
+.fine-search {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    width:100%;
+}
+
+.fine-search input {
+    flex: 1;
+    width: 0;
+    min-width: 150px;
+    height: 48px;
+    padding: 0 14px;
+    margin: 0;
+    border: 1px solid #DDE1EB;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #293F80;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.fine-search select {
+    width: 150px;
+    height: 48px;
+    padding: 0 12px;
+    margin: 0;
+    border: 1px solid #DDE1EB;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #293F80;
+    font-size: 13px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.fine-search input:focus,
+.fine-search select:focus {
+    border-color: #7952D5;
+    box-shadow: 0 0 0 3px rgba(121, 82, 213, 0.10);
+}
+
+.fine-search input::placeholder {
+    color: #A0A6B5;
+}
+
+/* Apply Button */
+
+.fine-search button {
+    height: 44px;
+    padding: 0 24px;
+    background: #293F80;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.fine-search button:hover {
+    background: #1E3068;
+}
+
+/* Reset Button */
+
+.reset-btn {
+    height: 44px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border: 1px solid #DDE1EB;
+    border-radius: 8px;
+    color: #777F91;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+}
+
+.reset-btn:hover {
+    background: #F4F5FA;
+    color: #293F80;
+    border-color: #293F80;
+}
+
+/* ==============================
+   Fine Table
+============================== */
+
+.fine-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px solid #ECEEF5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.fine-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.fine-table thead {
+    background: #F4F5FA;
+}
+
+.fine-table th {
+    padding: 17px 16px;
+    color: #293F80;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid #E8EAF1;
+}
+
+.fine-table td {
+    padding: 17px 16px;
+    color: #555E73;
+    font-size: 13px;
+    border-bottom: 1px solid #EEF0F5;
+    vertical-align: middle;
+}
+
+.fine-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.fine-table tbody tr:hover {
+    background: #F9F8FD;
+}
+
+.fine-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Empty Record */
+
+.fine-table .fine-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #9299A9;
+    font-size: 14px;
+}
+
+/* ==============================
+   Payment Status
+============================== */
+
+.status-paid,
+.status-unpaid {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-paid {
+    color: #16834A;
+    background: #E5F7ED;
+}
+
+.status-unpaid {
+    color: #D64045;
+    background: #FDEBEC;
+}
+
+/* ==============================
+   Action Links
+============================== */
+
+.fines-action {
+    white-space: nowrap;
+}
+
+.fines-action a {
+    display: inline-block;
+    margin-right: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.fines-action a:nth-child(1) {
+    color: #3867C8;
+}
+
+.fines-action a:nth-child(2) {
+    color: #7952D5;
+}
+
+.fines-action a:nth-child(3) {
+    color: #D64045;
+}
+
+.fines-action a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   Pagination
+============================== */
+
+.fine-pagination {
+    margin-top: 22px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #FFFFFF;
+    padding: 18px 22px;
+    border-radius: 12px;
+    border: 1px solid #ECEEF5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.pagination-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-info {
+    color: #777F91;
+    font-size: 12px;
+}
+
+.page-btn {
+    padding: 9px 17px;
+    background: #FFFFFF;
+    border: 1px solid #DDE1EB;
+    border-radius: 7px;
+    color: #293F80;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.page-btn:hover {
+    background: #293F80;
+    border-color: #293F80;
+    color: #FFFFFF;
 }
