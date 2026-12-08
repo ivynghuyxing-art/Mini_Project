@@ -8449,10 +8449,16 @@ body {
 /*==============================
             Dashboard           
 ================================*/
-.form-user-name{
+.form-user-name,
+.message-top-recommend, h3{
+    margin-top: 10px;
     color: #1e293b;
 }
-
+.dashboard-member{
+    border: #000 solid 1px;
+    border-radius: 9px;
+    padding: 8px;
+}
 .top_book,
 .no-recommend-book-dash{
     border: #ffff solid 1px;
@@ -8469,13 +8475,14 @@ body {
     margin-bottom: 10px;
     width: fit-content;
     box-sizing: border-box;
+    width: 250px;
 
 }
 .no-recommend-book-dash p {
     font-size: 15px;
 }
 .top_book img{
-    border:#000 solid 1px;
+    border:#fff solid 1px;
     padding: 5px;
     border-radius:5px;
     object-fit: cover;
