@@ -6231,7 +6231,7 @@ body {
     padding: 20px;
     width: 100%;
     max-width: 700px;
-    height: 400px;
+    height: auto;
 }
 .u-card label{
     display: block;
@@ -6258,6 +6258,7 @@ body {
     width: 100%;
     border-collapse: collapse;
     border-spacing: 1px;
+    margin-top: 20px;
 }
 
 .u-card tr {
@@ -8455,12 +8456,18 @@ body {
 }
 
 /*==============================
-            Dashboard           
+        Member Dashboard           
 ================================*/
-.form-user-name{
+.form-user-name,
+.message-top-recommend, h3{
+    margin-top: 10px;
     color: #1e293b;
 }
-
+.dashboard-member{
+    border: #000 solid 1px;
+    border-radius: 9px;
+    padding: 8px;
+}
 .top_book,
 .no-recommend-book-dash{
     border: #ffff solid 1px;
@@ -8477,13 +8484,14 @@ body {
     margin-bottom: 10px;
     width: fit-content;
     box-sizing: border-box;
+    width: 250px;
 
 }
 .no-recommend-book-dash p {
     font-size: 15px;
 }
 .top_book img{
-    border:#000 solid 1px;
+    border:#fff solid 1px;
     padding: 5px;
     border-radius:5px;
     object-fit: cover;
@@ -8523,6 +8531,7 @@ body {
     border-radius: 5px;
     background: #283c91;
     font-weight: bold;
+    cursor: pointer;
 }
 .check-btn{
     text-decoration: none ;
@@ -8556,6 +8565,147 @@ body {
     border-color: #6554d9;
     transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+}
+
+/*==============================
+        Admin Dashboard           
+================================*/
+
+.dash-admin{
+    margin-top: 10px;
+    border: #fff solid 1px;
+    border-radius: 5px;
+    display: inline-flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 20px;
+    background-color: #fff;
+}
+.card-dash-layout{
+    border: #ffff solid 1px;
+    border-collapse: collapse;
+    border-radius: 5px;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+    display: inline-flex; 
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    width: fit-content;
+    box-sizing: border-box;
+    width: 250px;
+}
+.book-into-dash label{
+    text-align: left;
+    font-weight: bold;
+}
+.number-dash-admin{
+    border-radius: 10px;
+    background-color: #999;
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+    width: 25px;
+    text-align: center;
+    color: #fff
+
+}
+.text-message{
+    text-align: left;
+    padding-left: 30px;
+
+}
+.text-category{
+    color: #fff;
+    font-weight: bold;
+    padding-left: 5px;
+    text-align: center;
+}
+#color-category-dash{
+    background-color: #3730A3;
+    padding: 3px;
+    width: 100px;
+    border-radius: 10px;
+    border: #fff solid 1px;
+}
+.space-btn-dash{
+    margin-top: 280px;
+}
+.btn-view-details{
+    padding: 10px;
+    cursor: pointer;
+    width: 100px;
+    margin-top:49px; 
+    border: #fff solid 1px;
+    border-radius: 5px;
+    background: #283c91;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-view-details:hover{
+    color: #fff;
+    background: #392f7e;
+    border-color: #6554d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+}
+.check-book{
+    text-decoration: none;
+    color: #fff;
+}
+
+.feedback_card {
+    flex: 1;
+    min-width: none;
+    border: #fff solid 1px;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 20px;
+    margin-top: 10px;
+    width: 600px;
+}
+.feedback_card table{
+    border-collapse: collapse;
+    width: 100%;
+}
+.feedback_card th{
+    background-color: #f2f3f8;
+    color: #1e2a5a;
+}
+.feedback_card td{
+    text-align: center;
+}
+
+.borrow_card{
+    flex: 1;
+    min-width: none;
+    border: #fff solid 1px;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 20px;
+    margin-top: 10px;
+    width: 600px;
+}
+.borrow_card table{
+    border-collapse: collapse;
+    width: 100%;
+}
+.borrow_card th{
+    background-color: #f2f3f8;
+    color: #1e2a5a;
+}
+.borrow_card td{
+    padding: 20px;
+    text-align: center;
+}
+.message-borrow{
+    margin-bottom: 90px;
+}
+.boxing-dash{
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
 }
 
 /* ==============================
