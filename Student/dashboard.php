@@ -9,6 +9,10 @@ $stm = $_db->prepare('SELECT * FROM user WHERE user_id=?');
 $stm->execute([$id]);
 $u = $stm->fetch();
 
+if(!$u){
+    redirect('/login/login.php');
+}
+
 $stm = $_db->prepare('SELECT bor.*, b.*, c.name, u.user_id
                     FROM borrowing bor
                     JOIN book b ON b.book_id = bor.book_id
