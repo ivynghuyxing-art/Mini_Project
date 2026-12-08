@@ -8453,40 +8453,86 @@ body {
     color: #1e293b;
 }
 
-.top_book{
+.top_book,
+.no-recommend-book-dash{
     border: #ffff solid 1px;
     border-collapse: collapse;
     border-radius: 5px;
     background-color: #fff;
     box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
-    display: block; 
-    padding: 20px;
+    display: inline-flex; 
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    width: fit-content;
+    box-sizing: border-box;
+
+}
+.no-recommend-book-dash p {
+    font-size: 15px;
 }
 .top_book img{
     border:#000 solid 1px;
     padding: 5px;
     border-radius:5px;
     object-fit: cover;
+    position:static;
 }
 .top_book label{
-    display:block;
-    text-align: left;
-    color: lightgray;
+    display:flex;
+    text-align: bottom;
+    color: #000;
     font-weight: bold;
+}
+
+.book-info-dash {
+    position:static;
+    text-align: left;
+    width: 100%;
 }
 .box-borrow{
     margin-top: 20px;
     border: #ffff solid 1px;
     border-collapse: collapse;
+    width: 500px;
     border-radius: 5px;
     background-color: #fff;
     box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
     display: block; 
     padding: 20px;
 }
+.box-borrow table{
+    padding: 5px;
+}
+.box-borrow td,th{
+    padding: 5px;
+}
+.btn-borrow-dash{
+    padding: 10px;
+    border-radius: 5px;
+    background: #283c91;
+    font-weight: bold;
+}
+.check-btn{
+    text-decoration: none ;
+    color: #ffff;
+}
 
+.btn-borrow-dash:hover{
+    color: #fff;
+    background: #392f7e;
+    border-color: #6554d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+}
 .view-history-btn{
     padding: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-left: 300px;
     border-radius: 5px;
     background: #283c91;
     font-weight: bold;
