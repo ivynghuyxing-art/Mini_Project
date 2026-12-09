@@ -46,6 +46,8 @@ if (is_post()) {
     }
     else if (is_numeric($name)) {
         $_err['name'] = 'Name cannot be number';
+    }else if(preg_match('/[0-9]/', $name)){
+        $_err['name'] = 'Name cannot contain number character'; 
     }
     else if (preg_match('/[!@#$%^&*()\-+\s]/', $name)) {
         $_err['name'] = 'Name cannot contain special characters';
@@ -125,7 +127,7 @@ include '../../admin_header.php';
                     required
                 >
 
-                <?= err('name') ?>
+                <?php err('name') ?>
 
             </div>
 
