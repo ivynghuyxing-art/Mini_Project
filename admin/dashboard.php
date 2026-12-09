@@ -38,7 +38,7 @@ include '../admin_header.php';
 ?>
 <main class="main-content">
 <form class="admin-dashboard">
-    <h1>Welcome <?= encode($u->username) ?> </h1>
+    <h1>Welcome to Story Vault, staff <?= encode($u->username)?></h1>
 
 
     <h3>Book Details</h3>

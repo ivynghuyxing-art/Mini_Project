@@ -57,4 +57,51 @@ include_once __DIR__ . '/_base.php';
 
         </nav>
     </aside>
+<?php 
+$stm = $_db->prepare('SELECT b.*, c.name , f.rating FROM book b
+                    JOIN category c ON c.category_id = b.category_id
+                    JOIN feedback f ON f.book_id = b.book_id
+                    GROUP BY b.book_id
+                    ORDER BY rating DESC
+                    LIMIT 5');
+$stm->execute();
+$book_guest_member = $stm->fetchAll();
+
+?>
+    
+<?php if (empty($_user)): ?>
+    <main class="main-content">
+        <form>
+            <h1>Welcome to StoryVault Library</h1>
+
+            <h2 class="message-home-member">Top popular story book</h2>
+                <div class="box-card-book">
+                    
+                    <?php foreach($book_guest_member as $book_look_details):?>    
+                        <div class="top_book">
+
+                            <div class="box-image-dash">
+                                <img src="/images/Book_pic/<?= encode($book_look_details->image) ?>" alt="<?=encode($book_look_details->title)?>">
+                            </div>
+                                
+                            <div class="book-info-dash">
+                                <Label>Title</Label>
+                                <?= encode($book_look_details->title)?>
+
+                                <Label>Author</Label>
+                                <?= encode($book_look_details->author) ?>
+                            </div>
+                            
+
+                            <button class="btn-borrow-dash">
+                                <a href="/Student/book/book_details.php?book_id=<?= encode($book_look_details->book_id) ?>" class="check-btn">View details</a>
+                            </button>
+                        </div>
+                    <?php endforeach;?>
+                </div>  
+        </form>
+    </main>
+<?php endif;?>
+                
+    
     <div id="info"><?= temp('info') ?></div>

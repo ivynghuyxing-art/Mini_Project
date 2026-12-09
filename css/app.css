@@ -3477,15 +3477,44 @@ body {
 /*=====================================
             Borrow update           
 =======================================*/
+.back-borrow-page{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 17px;
+    margin-bottom: 25px;
+    background: #5143a8 ;
+    color: #fff ;
+    border: 1px solid #dedbed;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none ;
+    transition: all 0.2s ease;
+}
+.back-borrow-page:hover{
+    background: #6554d9;
+    color: #ffffff;
+    border-color: #6554d9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
+}
+.text-borrow{
+    text-decoration: none;
+    font-weight:bold;
+    color: #fff;
+}
 .card-borrow-management{
-    border: 2px solid #000000;
+    border: 2px solid #ffffff;
     border-radius: 5px;
-    margin: 20px auto 0;
+    margin:10px auto 0;
     box-sizing: border-box;
     padding: 20px;
     width: 420px;
-    height: 530px;
-    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(36, 36, 37, 0.18);
+    height: auto;
+    background-color: #ffffff;
 }
 
 .card-borrow-management label{
@@ -3502,7 +3531,8 @@ body {
     margin-bottom: 5px;
     text-align: center;
     border:#000 solid 1px;
-    width: 150px;
+    padding: 5px;
+    width: auto;
     border-radius: 2px;
     align-items: center;
 }
@@ -8468,9 +8498,10 @@ body {
     color: #1e293b;
 }
 .dashboard-member{
-    border: #000 solid 1px;
+    border: #f0eff7 solid 1px;
+    background-color: #efedf4;
     border-radius: 9px;
-    padding: 8px;
+    padding-left: 15px;
 }
 .top_book,
 .no-recommend-book-dash{
@@ -8517,7 +8548,7 @@ body {
     margin-top: 20px;
     border: #ffff solid 1px;
     border-collapse: collapse;
-    width: 500px;
+    width: 650px;
     border-radius: 5px;
     background-color: #fff;
     box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
@@ -8529,6 +8560,7 @@ body {
 }
 .box-borrow td,th{
     padding: 5px;
+    text-align: center;
 }
 .btn-borrow-dash{
     padding: 10px;
@@ -8553,7 +8585,7 @@ body {
     padding: 10px;
     cursor: pointer;
     margin-top: 20px;
-    margin-left: 300px;
+    margin-left: 460px;
     border-radius: 5px;
     background: #283c91;
     font-weight: bold;
@@ -9366,6 +9398,21 @@ body {
     font-size:12px;
 }
 
+/*=============================
+            Home                
+=============================== */
+
+.message-home-member{
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.box-card-book{
+    border: #fff solid 1px;
+    padding-left: 15px;
+    border-radius: 5px;
+    background-color: #fff;
+}
 
 /* ==============================
    FINE VIEW PAGE
