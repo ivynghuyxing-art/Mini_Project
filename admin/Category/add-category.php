@@ -16,6 +16,8 @@ if(is_post()){
     }
     else if(preg_match('/[!@#$%^&*()-+\s]/', $_name)){
         $_err['name'] = 'Name cannot contain special characters';
+    }else if(preg_match('/[0-9]/', $_name)){
+        $_err['name'] = 'Name cannot contain number character'; 
     }
     else if(strlen($_name) < 0 ){
         $_err['name'] = 'No less then 0 character';
@@ -68,6 +70,9 @@ include '../../admin_header.php';
                     placeholder="Enter category name"
                     required
                 >
+            </div>
+            <div class="error_slot">
+                <?php err('name')?>
             </div>
 
             <div class="category-form-actions">
