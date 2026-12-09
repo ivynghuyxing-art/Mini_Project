@@ -3563,7 +3563,10 @@ body {
 ========================================= */
 
 .fine-header {
+    display:flex;
     margin-bottom: 30px;
+    align-items:flex-start;
+    flex-direction:column;
     text-align: left;
 }
 
@@ -3578,6 +3581,7 @@ body {
     margin: 0;
     color: #85899b;
     font-size: 14px;
+    text-align:left;
 }
 
 /* =================================
@@ -8728,29 +8732,30 @@ body {
     font-family: 'Poppins', sans-serif;
     color: #293F80;
 }
+/* =================================
+   ADMIN - FINE MANAGEMENT HEADER
+================================= */
 
-/* ==============================
-   Page Header
-============================== */
-
-.fine-header {
+.fine-container .fine-header {
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    text-align: left;
+    width: 100%;
     margin-bottom: 24px;
 }
 
-.fine-header h2 {
-    color: #263d80;
-    font-size: 27px;
-    font-weight: 700;
+.fine-container .fine-header > div {
+    text-align: left;
+}
+
+.fine-container .fine-header h2 {
     margin: 0 0 7px;
 }
 
-.fine-header p {
-    font-size: 15px;
-    color: #777;
-    margin-top:-8px;
+.fine-container .fine-header p {
+    margin: 0;
 }
 
 /* Add Fine Button */
@@ -9361,4 +9366,142 @@ body {
     font-size:12px;
 }
 
+
+/* ==============================
+   FINE VIEW PAGE
+============================== */
+
+.main-content .fine-view-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Header */
+
+.fine-view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.fine-view-header h2 {
+    color: #304783;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.fine-view-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Back Button */
+
+.back-btn {
+    display: inline-block;
+    background: #304783;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #243967;
+}
+
+/* Main Card */
+
+.fine-view-card {
+    width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e8ebf3;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+/* Fine ID */
+
+.fine-view-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f0f3fa;
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+}
+
+.fine-view-title h3 {
+    color: #304783;
+    font-size: 20px;
+    margin: 0;
+}
+
+/* Status */
+
+.fine-status {
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.fine-status.paid {
+    background: #e3f6e9;
+    color: #25834b;
+}
+
+.fine-status.unpaid {
+    background: #fdeaea;
+    color: #d64545;
+}
+
+/* Fine Information */
+
+.fine-section-title {
+    color: #304783;
+    font-size: 18px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e8ebf3;
+}
+
+/* Details Grid */
+
+.fine-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 35px;
+}
+
+.fine-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.fine-detail-item label {
+    color: #888;
+    font-size: 13px;
+}
+
+.fine-detail-item p {
+    color: #263b70;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.fine-detail-item.full-width {
+    grid-column: 1 / -1;
+}
 

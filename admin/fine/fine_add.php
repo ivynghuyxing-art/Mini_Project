@@ -27,6 +27,7 @@ if ($keyword != '') {
     $stm = $_db->prepare("
         SELECT
             br.borrowing_id,
+            u.user_id,
             u.username,
             b.title,
             br.borrow_date,
@@ -142,12 +143,13 @@ if ($borrowing_id != '' && ctype_digit((string)$borrowing_id)) {
     $stm = $_db->prepare("
         SELECT
             br.borrowing_id,
+            u.user_id,
             u.username,
             b.title
-        FROM borrowing br
-        JOIN user u ON br.user_id = u.user_id
-        JOIN book b ON br.book_id = b.book_id
-        WHERE br.borrowing_id = ?
+            FROM borrowing br
+            JOIN user u ON br.user_id = u.user_id
+            JOIN book b ON br.book_id = b.book_id
+            WHERE br.borrowing_id = ?
     ");
 
     $stm->execute([$borrowing_id]);
@@ -249,6 +251,10 @@ include '../../admin_header.php';
                                     -
                                     <?= encode($record->title) ?>
                                 </strong>
+                                <small>
+                                    User ID:
+                                    <?= encode((string)$record->user_id) ?>
+                                </small>
 
                                 <small>
                                     Borrowing ID:
@@ -297,6 +303,11 @@ include '../../admin_header.php';
                     -
                     <?= encode($selected_record->title) ?>
                 </p>
+
+                <small>
+                    User ID:
+                    <?= encode((string)$selected_record->user_id) ?>
+                </small><br>
 
                 <small>
                     Borrowing ID:
