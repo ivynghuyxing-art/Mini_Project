@@ -5,8 +5,6 @@ auth(['admin']);
 
 $_title='Fine Management';
 
-//for statistic card
-include '../../admin_header.php';
 
 //search, filter and sorting
 $search = trim(get('search', ''));
@@ -65,6 +63,7 @@ if ($page>$total_pages){
 $offset = ($page-1) * $record_per_page;
 $fines = array_slice($fines,$offset,$record_per_page);
 
+include '../../admin_header.php';
 ?>
 <div class= "fine-container">
     <div class = "fine-header">

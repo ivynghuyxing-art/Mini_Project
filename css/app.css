@@ -8570,7 +8570,6 @@ body {
 /*==============================
         Admin Dashboard           
 ================================*/
-
 .dash-admin{
     margin-top: 10px;
     border: #fff solid 1px;
@@ -8581,6 +8580,7 @@ body {
     padding: 20px;
     background-color: #fff;
 }
+
 .card-dash-layout{
     border: #ffff solid 1px;
     border-collapse: collapse;
@@ -8598,10 +8598,12 @@ body {
     box-sizing: border-box;
     width: 250px;
 }
+
 .book-into-dash label{
     text-align: left;
     font-weight: bold;
 }
+
 .number-dash-admin{
     border-radius: 10px;
     background-color: #999;
@@ -8616,12 +8618,14 @@ body {
     padding-left: 30px;
 
 }
+
 .text-category{
     color: #fff;
     font-weight: bold;
     padding-left: 5px;
     text-align: center;
 }
+
 #color-category-dash{
     background-color: #3730A3;
     padding: 3px;
@@ -8632,6 +8636,7 @@ body {
 .space-btn-dash{
     margin-top: 280px;
 }
+
 .btn-view-details{
     padding: 10px;
     cursor: pointer;
