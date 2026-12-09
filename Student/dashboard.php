@@ -5,6 +5,8 @@ include '../_base.php';
 
 $id = $_SESSION['user']->user_id ?? '';
 $book_id = req('book_id');
+
+
 $stm = $_db->prepare('SELECT * FROM user WHERE user_id=?');
 $stm->execute([$id]);
 $u = $stm->fetch();
@@ -43,14 +45,11 @@ include '../_head.php';
 <main class="main-content">
 <form>
     <h1 class="form-user-name"> Welcome to Library Vault <?= encode($u->username) ?></h1>
-
+    
     <h3 class="message-top-recommend">Most recommend book</h3>
     <?php if($book):?>
         <div class="dashboard-member">
             <?php foreach($book as $b): ?>
-            
-
-                
                 <div class="top_book">
 
                     <div class="box-image-dash">
