@@ -17,7 +17,7 @@ $keyword = is_post()
 
 $records = [];
 $selected_record = null;
-
+$message = temp('message');
 
 // Search Borrowing Record
 if ($keyword != '') {
@@ -128,7 +128,7 @@ if (is_post()) {
                     $amount,
                     $reason
                 ]);
-
+                temp('message','Fine record added successfully!');
                 redirect('fine.php');
 
             }
@@ -164,7 +164,12 @@ include '../../admin_header.php';
 
 
 <div class="fine-form-container">
-
+    <?php if($message):?>
+        <div class= "success-message">
+            <?= encode($message) ?>
+        </div>
+    <?php endif;?>
+    
     <div class="fine-form-header">
 
         <div>
