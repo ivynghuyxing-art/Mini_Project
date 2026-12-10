@@ -8,7 +8,7 @@ $_err=[];
 if (!isset($_SESSION['verify_user_id']) ||
     !isset($_SESSION['verify_email'])) {
 
-    temp('info', 'Please register your account first.');
+    temp('message', 'Please register your account first.');
     redirect('register.php');
 }
 
@@ -91,7 +91,7 @@ if (is_post()) {
                 unset($_SESSION['verify_user_id']);
                 unset($_SESSION['verify_email']);
 
-                temp('info', 'Email verified successfully! You can now login.');
+                temp('message', 'Email verified successfully! You can now login.');
 
                 redirect('/login/login.php');
 
@@ -143,7 +143,7 @@ $title = 'Verify Email | Library Hub';
 </header>
 <body>
     <main class="main-content">
-        <div id="info"><?= encode(temp('info') ?? '') ?></div>
+        <div id="info"><?= encode(temp('message') ?? '') ?></div>
 
         <div class="auth-wrapper">
 

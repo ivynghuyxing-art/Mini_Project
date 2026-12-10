@@ -10,6 +10,7 @@ $_title='Fine Management';
 $search = trim(get('search', ''));
 $filter = trim(get('filter', 'All'));
 $sort = get('sort', 'newest');
+$message = temp('message');
 
 //validate status
 if(!in_array($filter,['All','Paid','Unpaid'],true)){
@@ -66,6 +67,12 @@ $fines = array_slice($fines,$offset,$record_per_page);
 include '../../admin_header.php';
 ?>
 <div class= "fine-container">
+    <?php if ($message):?>
+        <div class = "success-message">
+            <?= encode($message) ?>
+        </div>
+    <?php endif;?>
+
     <div class = "fine-header">
         <div>
             <h2>Fine Management</h2>

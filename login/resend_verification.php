@@ -7,7 +7,7 @@ if(
     !isset($_SESSION['verify_user_id']) ||
     !isset($_SESSION['verify_email'])
 ){
-    temp('info', 'No verification in progress.');
+    temp('message', 'No verification in progress.');
     redirect('/login/login.php');
 }
 
@@ -20,7 +20,7 @@ $stm->execute([$user_id,$email]);
 $user = $stm->fetch();
 
 if(!$user){
-    temp('info', 'User not found.');
+    temp('message', 'User not found.');
     redirect('/login/register.php');
 }
 
@@ -28,7 +28,7 @@ if ($user->email_verified == 1) {
     unset($_SESSION['verify_user_id']);
     unset($_SESSION['verify_email']);
 
-    temp('info', 'Your email has already been verified.');
+    temp('message', 'Your email has already been verified.');
     redirect('/login/login.php');
 }
 
@@ -227,7 +227,7 @@ if (is_post()) {
         $mail->send();
 
         // Redirect to verification page
-        temp('info', 'A new verification code has been sent to your email.');
+        temp('message', 'A new verification code has been sent to your email.');
 
         redirect('/verify_email.php');
 
@@ -239,7 +239,7 @@ if (is_post()) {
             $_db->rollBack();
         }
 
-        temp('info', 'Unable to resend verification code. Please try again.');
+        temp('message', 'Unable to resend verification code. Please try again.');
 
         redirect('/resend_verification.php');
     }
@@ -265,7 +265,7 @@ if (is_post()) {
 </header>
 <main class="main-contain">
 <body>
-    <div id="info"><?= temp('info') ?></div>
+    <div id="info"><?= temp('message') ?></div>
 
     <div class="auth-wrapper-m">
         <div class="auth-card-message">

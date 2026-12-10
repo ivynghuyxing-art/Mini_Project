@@ -97,7 +97,7 @@ if(is_post()){
                                 (?,?,?,?,?,?,?)');    
 
         $stm->execute([$_title,$_author,$_descrip,$_categoryid,$_quantity,$available_quantity,$_photo]);
-        temp('info', 'Book has added successfully');
+        temp('message', 'Book has added successfully');
         redirect('/admin/book_management/read_book.php');
     }
 }

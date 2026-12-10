@@ -23,7 +23,6 @@ if(!$fine){
 }
 include '../../admin_header.php';
 ?>
-<div class = "main-content">
     <div class="fine-view-container">
 
         <div class="fine-view-header">
@@ -92,4 +91,3 @@ include '../../admin_header.php';
 
         </div>
     </div>
-</div>

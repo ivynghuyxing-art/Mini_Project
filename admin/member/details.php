@@ -11,7 +11,7 @@ $stm->execute([$_id]);
 $u = $stm->fetch();
 
 if(!$u){
-    temp('info', 'Member not exits');
+    temp('message', 'Member not exits');
     redirect('/admin/member/member.php');
 }
 $stm = $_db->prepare('SELECT * FROM borrowing WHERE user_id = ? ORDER BY borrow_date DESC');

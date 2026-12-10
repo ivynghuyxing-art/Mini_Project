@@ -8,7 +8,7 @@ $_id = (int)req('borrowing_id');
 $_err = [];
 
 if ($_id <= 0) {
-    temp('info', 'Invalid borrowing ID.');
+    temp('message', 'Invalid borrowing ID.');
     redirect('/admin/borrowing/borrowing.php');
 }
 
@@ -29,7 +29,7 @@ $stm->execute([$_id]);
 $borrows = $stm->fetch();
 
 if (!$borrows) {
-    temp('info', 'Borrow record not found.');
+    temp('message', 'Borrow record not found.');
     redirect('/admin/borrowing/borrowing.php');
 }
 
@@ -216,7 +216,7 @@ if (is_post()) {
                 $_db->rollBack();
             }
 
-            temp('info', 'Confirm return failed: ' . $e->getMessage());
+            temp('message', 'Confirm return failed: ' . $e->getMessage());
 
             redirect('/admin/borrowing/update.php?borrowing_id=' . $_id);
         }
@@ -263,7 +263,7 @@ if (is_post()) {
 
                 $stm->execute([$_status, $_id]);
 
-                temp('info', 'Update record successful.');
+                temp('message', 'Update record successful.');
                 redirect('/admin/borrowing/borrowing.php');
             }
         }

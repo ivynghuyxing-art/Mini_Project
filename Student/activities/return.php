@@ -17,7 +17,7 @@ const FINE_OF_DAY = 5;
 $borrow_id = (int)req('borrowing_id');
 
 if ($borrow_id <= 0) {
-    temp('info', 'Invalid borrowing record.');
+    temp('message', 'Invalid borrowing record.');
     redirect('/student/activities/history.php');
 }
 
@@ -51,7 +51,7 @@ $stm->execute([
 $return = $stm->fetch();
 
 if (!$return) {
-    temp('info', 'Borrowing record not found.');
+    temp('message', 'Borrowing record not found.');
     redirect('/student/activities/history.php');
 }
 
@@ -62,7 +62,7 @@ if (!$return) {
 $status = strtoupper(trim($return->status));
 
 if (!in_array($status, ['APPROVAL', 'APPROVED','OVERDUE'],true)) {
-    temp('info', 'This book is not eligible for return.');
+    temp('message', 'This book is not eligible for return.');
     redirect('/student/activities/history.php');
 }
 
@@ -161,7 +161,7 @@ if (is_post()){
             $_db->rollBack();
         }
 
-        temp('info', 'Return request failed: ' . $e->getMessage());
+        temp('message', 'Return request failed: ' . $e->getMessage());
 
         redirect('/student/activities/history.php');
     }

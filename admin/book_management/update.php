@@ -129,7 +129,7 @@ if(is_post()){
         WHERE book_id =?');
         $stm->execute([$_title, $_author, $_descrip, $category_id, $_newquantity, $_new_available, $photo, $_id]);
 
-        temp('info', 'Record updated');
+        temp('message', 'Record updated');
         redirect('/admin/book_management/read_book.php');
     }
    

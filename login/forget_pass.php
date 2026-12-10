@@ -50,7 +50,7 @@
                 <p>From, Management</p>
             ";
             $m->send();
-            temp('info', 'Email sent');
+            temp('message', 'Email sent');
             redirect('/login/login.php');
         }
     }

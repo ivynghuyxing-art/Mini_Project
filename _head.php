@@ -70,7 +70,14 @@ $book_guest_member = $stm->fetchAll();
 ?>
     
 <?php if (empty($_user)): ?>
+    <?php $message = temp('message'); ?>
+
     <main class="main-content">
+        <?php if($message):?>
+            <div class = "success-message">
+                <?= encode($message) ?>
+            </div>
+        <?php endif;?>
         <form>
             <h1>Welcome to StoryVault Library</h1>
 
@@ -102,6 +109,4 @@ $book_guest_member = $stm->fetchAll();
         </form>
     </main>
 <?php endif;?>
-                
-    
-    <div id="info"><?= temp('info') ?></div>
+            

@@ -9,7 +9,7 @@
     $id = req('id');
 
     if (!is_exists($id, 'token', 'id')) {
-        temp('info', 'Invalid token. Try again');
+        temp('message', 'Invalid token. Try again');
         redirect('/');
     }
 
@@ -70,7 +70,7 @@
             $stm = $_db->prepare('DELETE FROM token WHERE id = ?');
             $stm->execute([$id]);
 
-            temp('info', 'Record updated');
+            temp('message', 'Record updated');
             redirect('/login/login.php');
         }
     }

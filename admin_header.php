@@ -41,4 +41,3 @@
 
         </nav>
     </aside>
-    <div id="info"><?= temp('info') ?></div>

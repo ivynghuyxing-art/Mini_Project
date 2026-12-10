@@ -73,7 +73,7 @@ if (is_post()) {
             ');
             $stm->execute([$password, $_user->user_id]);
 
-            temp('info', 'Record updated');
+            temp('message', 'Record updated');
             redirect('/Student/profile.php');
         }
     }

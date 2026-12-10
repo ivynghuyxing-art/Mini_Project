@@ -2,6 +2,7 @@
 <?php
     include '../_base.php';
     $_title = 'Login';
+    $message = temp('message');
 
     if (is_post()) {
         $email    = req('email');
@@ -42,12 +43,12 @@
                     $_SESSION['verify_user_id'] = $u->user_id;
                     $_SESSION['verify_email'] = $u->email;
 
-                    temp('info', 'Please verify your email before logging in.');
+                    temp('message', 'Please verify your email before logging in.');
 
                     redirect('/login/verify_email.php');
                 }
 
-                temp('info', 'Login successfully, Welcome ' . $u->username);
+                temp('message', 'Login successfully, Welcome ' . $u->username);
 
                 // Clean user role
                 $u->role = strtolower(trim($u->role));
@@ -86,6 +87,11 @@
 
 
 <main class="main-content">
+    <?php if($message):?>
+        <div class = "success-message">
+            <?= encode($message) ?>
+        </div>
+    <?php endif;?>  
 
 <div class="login_layout">
     <div class="image-auth-card">

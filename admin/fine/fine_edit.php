@@ -42,7 +42,7 @@ if(is_post()){
     else{
         if($payment_status === 'Paid'){
             if ($fine->payment_status ==='Unpaid'){
-                $paid_at = date('Y-m-d');
+                $paid_at = date('Y-m-d H:i:s');
             }
             else{
                 $paid_at = $fine -> paid_at;
@@ -51,84 +51,93 @@ if(is_post()){
         else{
             $paid_at = '0000-00-00 00:00:00';
         }
-        $stm = $_db->prepare("UPDATE fine SET amount = ?,reason = ?,payment_status = ?,paid_at=? WEHRE fine_id = ?");
+        $stm = $_db->prepare("UPDATE fine SET amount = ?,reason = ?,payment_status = ?,paid_at=? WHERE fine_id = ?");
         $stm ->execute([$amount,$reason,$payment_status,$paid_at,$fine_id]);
-        $redirect('fine.php');
+        temp('message','Fine record updated successful!');
+        redirect('fine.php');
     }
 }
 include '../../admin_header.php';
 ?>
-<div class = "main-content">
-    <div class = "fine-edit-container">
-        <div class = "fine-edit-header">
-            <div>
-                <h2>Edit Fine</h2>
-                <p>Update fine record information</p>
-            </div>
 
-            <a href = "fine.php" class = "back-btn">
-                Back
-            </a>
+<div class = "fine-edit-container">
+    <div class = "fine-edit-header">
+        <div>
+            <h2>Edit Fine</h2>
+            <p>Update fine record information</p>
         </div>
-        <div class = "fine-edit-card">
-            <h3>Fine Information</h3>
-            <div class = "fine-readonly-info">
-                <div>
-                    <label>Fine ID</label>
+
+        <a href = "fine.php" class = "back-btn">
+            ← Back
+        </a>
+    </div>
+    <div class = "fine-edit-card">
+       <h3>Fine Information</h3>
+
+            <div class = "fine-id-section">
+                <label>Fine ID</label>
+                <div class = "fine-id-box">
                     <p>#<?= encode((string)$fine->fine_id) ?></p>
                 </div>
+            </div>
 
-                <div>
-                    <label>Username</label>
+            <div class = "fine-id-section">
+                <label>Username</label>
+                <div class = "fine-id-box">
                     <p><?= encode($fine->username) ?></p>
                 </div>
-                <div>
-                    <label>Book Title</label>
+            </div>
+
+            <div class = "fine-id-section">
+                <label>Book Title</label>
+                <div class = fine-id-box>
                     <p><?= encode($fine->title) ?></p>
                 </div>
-                <div>
-                    <label>Created At</label>
+            </div>
+
+            <div class = "fine-id-section">
+                <label>Created At</label>
+                <div class = "fine-id-box">
                     <p><?= encode ($fine->created_at) ?></p>
                 </div>
             </div>
 
-            <?php if($error):?>
-                <p class = "fine-edit-error">
-                    <?= encode($error) ?>
-                </p>   
-            <?php endif;?>
+        <?php if($error):?>
+            <p class = "fine-edit-error">
+                <?= encode($error) ?>
+            </p>   
+        <?php endif;?>
 
-            <form method ="POST">
-                <div class = "fine-edit-form-group">
-                    <label>Amount (RM)</label>
-                    <input type = "number" name="amount"step = "0.01" min="0.01" value ="<?= encode((string)$amount) ?>" required>
-                </div>
+        <form method ="POST">
+            <div class = "fine-edit-form-group">
+                <label>Amount (RM)</label>
+                <input type = "number" name="amount"step = "0.01" min="0.01" value ="<?= encode((string)$amount) ?>" required>
+            </div>
 
-                <div class = "fine-edit-form-group">
-                    <label>Reason</label>
-                    <textarea name = "reason" rows = "4" required><?= encode($reason) ?></textarea>
-                </div>
+            <div class = "fine-edit-form-group">
+                <label>Reason</label>
+                <textarea name = "reason" rows = "4" required><?= encode($reason) ?></textarea>
+            </div>
                 
-                <div class = "fine-edit-form-group">
-                    <label>Payment Status</label>
-                    <select name = "payment_status" required>
-                        <option value ="Unpaid"<?= $payment_status === 'Unpaid' ? 'selected' : '' ?>>
-                            Unpaid
-                        </option>
-                        <option value ='Paid'<?= $payment_status === 'Paid' ? 'selected':'' ?>>
-                            Paid
-                        </option>
-                    </select>
-                </div>
-                <div class = "fine-edit-actions">
-                    <a href ="fine.php" class = "cancel-btn">
-                        Cancel
-                    </a>
-                    <button type = "submit" class = "save-btn">
-                        Save Changes
-                    </button>
-                </div>
-            </form>
-        </div>
+            <div class = "fine-edit-form-group">
+                <label>Payment Status</label>
+                <select name = "payment_status" required>
+                    <option value ="Unpaid"<?= $payment_status === 'Unpaid' ? 'selected' : '' ?>>
+                        Unpaid
+                    </option>
+                    <option value ='Paid'<?= $payment_status === 'Paid' ? 'selected':'' ?>>
+                        Paid
+                    </option>
+                </select>
+            </div>
+            <div class = "fine-edit-actions">
+                <a href ="fine.php" class = "cancel-btn">
+                    Cancel
+                </a>
+                <button type = "submit" class = "save-btn">
+                    Save Changes
+                </button>
+            </div>
+        </form>
     </div>
 </div>

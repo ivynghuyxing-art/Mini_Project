@@ -30,7 +30,7 @@ $stm = $_db->prepare("SELECT COUNT(*) FROM borrowing WHERE user_id = ?
 $stm->execute([$_user, $book_id]);
 
 if($stm->fetchColumn() > 0){
-    temp('info', 'The book have borrow before');
+    temp('message', 'The book have borrow before');
     redirect('/Student/book/browse.php');   
 }
 
@@ -68,7 +68,7 @@ if(is_post()){
             , due_date, status) VALUES (?, ?, ?, ?, ?)');
 
             $stm->execute([$_user,$_current, $book_id, $_due_date, 'pending']);
-            temp('info', 'Borrow successful, now waiting for approval from admin!');
+            temp('message', 'Borrow successful, now waiting for approval from admin!');
             redirect('/Student/activities/history.php');
         }catch(ErrorException $e){
          echo $e->getMessage();

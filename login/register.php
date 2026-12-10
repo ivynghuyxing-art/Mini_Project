@@ -258,7 +258,7 @@ if (!$_err) {
 
         $mail->send();
 
-        temp('info', 'Registration successful! Please check your email.');
+        temp('message', 'Registration successful! Please check your email.');
 
         redirect('/login/verify_email.php');
 

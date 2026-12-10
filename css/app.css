@@ -9417,13 +9417,16 @@ body {
 /* ==============================
    FINE VIEW PAGE
 ============================== */
-
-.main-content .fine-view-container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 20px;
+.fine-view-container {
+    width: calc(100% - 270px);
+    max-width: none;
+    margin-left: 260px;
+    margin-top: -15px;
+    padding: 120px 30px 30px;
+    background: #F4F5FA;
     box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    color: #293F80;
 }
 
 /* Header */
@@ -9551,4 +9554,151 @@ body {
 .fine-detail-item.full-width {
     grid-column: 1 / -1;
 }
+.fine-edit-container{
+    width: calc(100% - 270px);
+    max-width: none;
+    margin-left: 260px;
+    margin-top: -15px;
+    padding: 120px 30px 30px;
+    background: #F4F5FA;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    color: #293F80;
+}
+.fine-edit-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
 
+.fine-edit-card{
+    width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e8ebf3;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+.fine-edit-card h3{
+    color: #304783;
+    font-size: 20px;
+    margin-top: -15px;
+    margin-bottom:15px;
+}
+.fine-id-section {
+    margin-bottom: 20px;
+}
+
+.fine-id-section label {
+    display: block;
+    color: #898398;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.fine-id-box {
+    background: #f8f7fc;
+    border: 1px solid #eeebf5;
+    border-radius: 9px;
+    padding: 16px 18px;
+    color: #332d49;
+    font-size: 16px;
+    font-weight: 600;
+}
+.fine-edit-form-group{
+    margin-bottom:22px;
+}
+.fine-edit-form-group label{
+    display:block;
+    color:#39334d;
+    font-size:14px;
+    margin-bottom:9px;
+}
+.fine-edit-form-group input,
+.fine-edit-form-group textarea,
+.fine-edit-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #ded9e9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #332d49;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.fine-edit-form-group input:focus,
+.fine-edit-form-group textarea:focus,
+.fine-edit-form-group select:focus {
+    border-color: #8067d8;
+    box-shadow: 0 0 0 3px rgba(128, 103, 216, 0.12);
+}
+.fine-edit-form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.5;
+}
+
+.fine-edit-form-group select {
+    cursor: pointer;
+}
+.fine-edit-actions{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:12px;
+    margin-top:30px;
+    padding-top:22px;
+    border-top:1px solid #eeeaf5;
+}
+.cancel-btn,.save-btn{
+    min-width:120px;
+    padding:12px 20px;
+    border-radius:8px;
+    font-size:14px;
+    text-align:center;
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.2s;
+    box-sizing:border-box;
+}
+.cancel-btn{
+    height: 44px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border: 1px solid #DDE1EB;
+    border-radius: 8px;
+    color: #777F91;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+}
+.cancel-btn:hover{
+    background: #F4F5FA;
+    color: #293F80;
+    border-color: #293F80;
+}
+.save-btn{
+    height: 44px;
+    padding: 0 24px;
+    background: #293F80;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.save-btn:hover{
+    background: #1E3068;
+    transform: translateY(-2px);
+}

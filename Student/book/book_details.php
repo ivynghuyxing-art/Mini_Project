@@ -36,7 +36,7 @@ $stm->execute([$book_id]);
 $book = $stm->fetch();
 
 if (!$book) {
-    temp('info', 'Book not found.');
+    temp('message', 'Book not found.');
     redirect('/Student/book/browse.php');
 }
 

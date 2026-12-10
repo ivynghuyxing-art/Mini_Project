@@ -12,7 +12,7 @@ $cat = $stm->fetch();
 
 // Check category ID
 if (!$cat) {
-    temp('info', 'ID not found');
+    temp('message', 'ID not found');
     redirect('/admin/Category/home-category.php');
 }
 
@@ -24,7 +24,7 @@ if (is_post()) {
     $stm->execute([$_cat_id]);
 
     if ($stm->fetchColumn() > 0) {
-        temp('info', 'Category still assigned with the book');
+        temp('message', 'Category still assigned with the book');
         redirect('/admin/Category/home-category.php');
     }
 
@@ -32,10 +32,10 @@ if (is_post()) {
         $stm = $_db->prepare('DELETE FROM category WHERE category_id = ?');
         $stm->execute([$_cat_id]);
 
-        temp('info', 'Category deleted successfully!');
+        temp('message', 'Category deleted successfully!');
 
     } catch (Exception $e) {
-        temp('info', 'Category cannot be deleted!');
+        temp('message', 'Category cannot be deleted!');
     }
 
     redirect('/admin/Category/home-category.php');

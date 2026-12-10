@@ -19,7 +19,7 @@ $_title = 'Category Management';
 
 include '../../admin_header.php';
 
-$message = temp('info');
+$message = temp('message');
 
 ?>
 

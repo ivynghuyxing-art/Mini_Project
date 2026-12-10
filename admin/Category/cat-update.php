@@ -13,7 +13,7 @@ $category_id = req('category_id');
 
 // Check Category ID
 if (!$category_id || !is_numeric($category_id)) {
-    temp('info', 'No category ID is found');
+    temp('message', 'No category ID is found');
     redirect('/admin/Category/home-category.php');
 }
 
@@ -27,7 +27,7 @@ $category = $stm->fetch();
 
 // Check whether category exists
 if (!$category) {
-    temp('info', 'Category not found');
+    temp('message', 'Category not found');
     redirect('/admin/Category/home-category.php');
 }
 
@@ -82,7 +82,7 @@ if (is_post()) {
 
         $stm->execute([$name, $category_id]);
 
-        temp('info', 'Record category updated');
+        temp('message', 'Record category updated');
 
         redirect('/admin/Category/home-category.php');
     }

@@ -5,7 +5,7 @@ include '../_base.php';
 $_title = 'My Profile';
 
 auth(['member']);
-$info = temp('info');
+$message = temp('message');
 
 if (is_get()) {
     $stm = $_db->prepare('SELECT * FROM user WHERE user_id = ?');
@@ -88,7 +88,7 @@ if (is_post()) {
         $updated = $stm->fetch();
         $_SESSION['user'] = $updated;
 
-        temp('info', 'Profile picture updated successful!');
+        temp('message', 'Profile picture updated successful!');
         redirect('/Student/profile.php');
     }
 
@@ -107,9 +107,9 @@ include '../_head.php';
 
     <form method="post" class="form_m profile-form" enctype="multipart/form-data">
 
-        <?php if ($info): ?>
+        <?php if ($message): ?>
             <p class="success-message">
-                <?= encode($info) ?>
+                <?= encode($message) ?>
             </p>
         <?php endif; ?>
 

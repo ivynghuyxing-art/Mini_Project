@@ -3,6 +3,7 @@
 include '../_base.php';
 
 $_title = 'Dasboard';
+$message = temp('message');
 
 $id = $_SESSION['user']->user_id ?? '';
 $stm = $_db->prepare('SELECT * FROM user WHERE user_id=?');
@@ -37,6 +38,11 @@ include '../admin_header.php';
 
 ?>
 <main class="main-content">
+    <?php if($message):?>
+        <div class = "success-message">
+            <?= encode($message) ?>
+        </div>
+    <?php endif;?>
 <form class="admin-dashboard">
     <h1>Welcome to Story Vault, staff <?= encode($u->username)?></h1>
 

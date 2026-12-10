@@ -10,6 +10,7 @@ $book_id = req('book_id');
 $stm = $_db->prepare('SELECT * FROM user WHERE user_id=?');
 $stm->execute([$id]);
 $u = $stm->fetch();
+$message = temp('message');
 
 if(!$u){
     redirect('/login/login.php');
@@ -43,6 +44,11 @@ include '../_head.php';
 
 ?>
 <main class="main-content">
+    <?php if($message):?>
+        <div class = "success-message">
+            <?= encode($message) ?>
+        </div>
+    <?php endif;?>
 <form>
     <h1 class="form-user-name"> Welcome to Library Vault <?= encode($u->username) ?></h1>
     

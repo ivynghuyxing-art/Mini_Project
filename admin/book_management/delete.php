@@ -11,7 +11,7 @@ $stm->execute([$book_id]);
 $book = $stm->fetch();
 
 if(!$book_id){
-    temp('info', 'Boodk not found');
+    temp('message', 'Boodk not found');
     redirect('/admin/book_management/read_book.php');
 }
 
@@ -20,7 +20,7 @@ $stm->execute([$book_id]);
 $borrow_book = $stm->fetchColumn();
 
 if($borrow_book > 0 ){
-    temp('info', "Cannot deleted, book ". ($book->title). " have member borrowed");
+    temp('message', "Cannot deleted, book ". ($book->title). " have member borrowed");
     redirect('/admin/book_management/read_book.php');
 }
 
@@ -34,7 +34,7 @@ if(is_post()){
         unlink($f);
     }
             
-    temp('info', 'Book '.($book->title).' has deleted');
+    temp('message', 'Book '.($book->title).' has deleted');
     redirect('/admin/book_management/read_book.php');
 }
 
