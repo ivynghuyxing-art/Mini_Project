@@ -46,7 +46,7 @@ include '../_head.php';
 <form>
     <h1 class="form-user-name"> Welcome to Library Vault <?= encode($u->username) ?></h1>
     
-    <h3 class="message-top-recommend">Most recommend book</h3>
+    <h3 class="message-top-recommend">Top most recommend book</h3>
     <?php if($book):?>
         <div class="dashboard-member">
             <?php foreach($book as $b): ?>
@@ -81,29 +81,35 @@ include '../_head.php';
     
     <h3>My borrow book</h3>
     <div class="box-borrow">
-        <table>
-            <tr>
-                <th>No.</th>
-                <th>Title</th>
-                <th>Borrow date</th>
-                <th>Due Date</th>
-                <th>Status</th>
-            </tr>
-                <?php foreach($borrow as $r => $b):?>
-            <tr>
-               
-                <td><?= $r + 1?></td>
-                <td><?= encode($b->title) ?></td>
-                <td><?= encode($b->borrow_date) ?></td>
-                <td><?= encode($b->due_date) ?></td>
-                <td><?= encode($b->status) ?></td>
-            </tr>
-            <?php endforeach;?>
-        </table>
+        <?php if($borrow):?>
+            <table>
+                <tr>
+                    <th>No.</th>
+                    <th>Title</th>
+                    <th>Borrow date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+                    <?php foreach($borrow as $r => $b):?>
+                <tr>
+                
+                    <td><?= $r + 1?></td>
+                    <td><?= encode($b->title) ?></td>
+                    <td><?= encode($b->borrow_date) ?></td>
+                    <td><?= encode($b->due_date) ?></td>
+                    <td><?= encode($b->status) ?></td>
+                </tr>
+                <?php endforeach;?>
+            </table>
 
-        <button class="view-history-btn">
-            <a href="/Student/activities/history.php" class="btn-view">View book History</a>
-        </button>
+            <button class="view-history-btn">
+                <a href="/Student/activities/history.php" class="btn-view">View book History</a>
+            </button>
+
+        <?php else:?>
+            <p>No book has borrow yet</p>
+        <?php endif?>
+
     </div>
 
 
