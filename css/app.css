@@ -4653,10 +4653,6 @@ body {
 }
 
 
-/* ==========================================
-   PAGE HEADER
-========================================== */
-
 .reservation-header {
     display: flex;
     justify-content: space-between;
@@ -4676,11 +4672,6 @@ body {
     font-size: 12px;
     margin: 0;
 }
-
-
-/* ==========================================
-   RESERVATION SUMMARY CARDS
-========================================== */
 
 .reservation-stats {
     display: grid;
@@ -4877,10 +4868,38 @@ body {
     font-weight: 500;
 }
 
-.cancel-btn {
-    padding: 7px 14px;
-    font-size: 12px;
+.reservation-table .cancel-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 120px;
+    min-width: 0;
+    height: 35px;
+    margin: 0;                
+    padding: 0 15px;
+    box-sizing: border-box;
+    background: #fff0f0;
+    color: #d94d4d;
+    border: 1px solid #ffd4d4;
+    border-radius: 22px;       
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
+
+.reservation-table .cancel-btn:hover {
+    background: #d94d4d;
+    color: #ffffff;
+    border-color: #d94d4d;
+    transform: translateY(-2px);
+}
+
+
 /* ==========================================
    RESERVATION HISTORY CARD
 ========================================== */
@@ -6515,6 +6534,15 @@ body {
 .admin-reservation-page .reservation-filter input {
     flex: 1;
     min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    position: static;  
+    transform: none;    
 }
 
 .admin-reservation-page .reservation-filter select {
@@ -6595,11 +6623,6 @@ body {
 
 .admin-reservation-table tbody tr:hover {
     background: #fafaff;
-}
-
-.admin-reservation-page .reservation-filter input {
-    position: relative;
-    top: 12px;
 }
 
 
