@@ -4220,6 +4220,160 @@ body {
     overflow-wrap: anywhere;
 }
 
+.book-details-actions .reserve-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 24px;
+    min-height: 42px;
+
+    background: #109688;
+    color: #ffffff;
+    border: 1px solid #109688;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.book-details-actions .reserve-btn:hover {
+    background: #0d8175;
+    border-color: #0d8175;
+    color: #ffffff;
+}
+
+
+.book-details-page {
+    padding: 32px 40px 48px;
+}
+
+.book-details-card {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+}
+
+
+.book-details-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.book-details-info {
+    min-width: 0;
+}
+
+.book-details-info > h1 {
+    line-height: 1.2;
+}
+
+.book-description {
+    max-width: 70ch;
+}
+
+
+.book-details-actions {
+    margin-top: 24px;
+}
+
+.book-details-page .book-details-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    margin: 0;
+    padding: 0 22px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+
+.book-details-page .book-details-actions .back-btn {
+    background: #ffffff;
+    color: #304783;
+    border: 1px solid #c9d0e6;
+}
+
+.book-details-page .book-details-actions .back-btn:hover {
+    background: #f0f3fa;
+    border-color: #304783;
+}
+
+.book-details-actions a:focus-visible {
+    outline: 3px solid #8067d8;
+    outline-offset: 2px;
+}
+
+
+.reviews-header p {
+    margin-bottom: 18px;
+}
+
+
+.rating-summary {
+    padding: 18px 22px;
+    margin-bottom: 26px;
+}
+
+.average-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    text-align: left;
+}
+
+.average-rating h1,
+.average-rating p {
+    margin: 0;
+}
+
+.average-rating h1 {
+    font-size: 32px;
+}
+
+.review-item {
+    padding: 16px 0;
+}
+
+
+.sidebar-title {
+    margin-top: 22px;
+    margin-bottom: 4px;
+}
+
+.sidebar-link {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.book-details-cover img {
+    object-fit: contain; 
+}
+
+.book-details-page .book-details-actions .back-btn {
+    background: #f3f4f6;  
+    color: #374151;
+}
+
+@media (max-width: 900px) {
+    .book-details-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 22px;
+    }
+
+    .book-details-cover {
+        justify-self: center;
+        width: 200px;
+    }
+}
+
 /* ==========================================
    DIVIDER
 ========================================== */

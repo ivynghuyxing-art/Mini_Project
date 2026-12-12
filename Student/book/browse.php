@@ -393,7 +393,7 @@ $popular_books = $stm->fetchAll();
                                 <!-- BOOK UNAVAILABLE -->
 
                                 <p class="unavailable-status">
-                                    <span>●</span> Unavailable
+                                    <span></span> Unavailable
                                 </p>
 
 
