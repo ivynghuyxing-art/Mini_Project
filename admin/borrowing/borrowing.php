@@ -29,10 +29,12 @@ auth(['admin']);
 include '../../admin_header.php';
 ?>
 
-<div class = "borrow-container">
+<div class = "main-content">
     <div class="admin-borrow-managment">
-        <h1>Borrow management</h1>
-        <p>All the borrow record from member</p>
+        <div>
+            <h1>Borrow management</h1>
+            <p>All the borrow record from member</p>
+        </div>
     </div>
 
     <div class="borrow-card">

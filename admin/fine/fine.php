@@ -66,7 +66,7 @@ $fines = array_slice($fines,$offset,$record_per_page);
 
 include '../../admin_header.php';
 ?>
-<div class= "fine-container">
+<div class= "main-content">
     <?php if ($message):?>
         <div class = "success-message">
             <?= encode($message) ?>
@@ -75,7 +75,7 @@ include '../../admin_header.php';
 
     <div class = "fine-header">
         <div>
-            <h2>Fine Management</h2>
+            <h1>Fine Management</h2>
             <p>Manage and monitor member fines record.</p>
         </div>
 

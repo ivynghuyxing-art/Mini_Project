@@ -161,11 +161,6 @@ include '../../admin_header.php';
 
 <main class="main-content">
 
-    <div class="admin-feedback-page">
-
-
-        <!-- PAGE HEADER -->
-
         <div class="admin-feedback-header">
 
             <div>

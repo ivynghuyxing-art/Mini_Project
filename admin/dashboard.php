@@ -18,7 +18,7 @@ $total = $stm->fetchColumn();
 $stm = $_db->prepare('SELECT b.*, c.name FROM book b
                      LEFT JOIN category c ON c.category_id = b.category_id
                      ORDER BY b.book_id DESC
-                     LIMIT 5');
+                     LIMIT 4');
 $stm->execute();
 $book = $stm->fetchAll();
 
@@ -42,46 +42,80 @@ $borrow = $stm->fetchAll();
 include '../admin_header.php';
 
 ?>
-<main class="main-content">
+<main class="main-content admin-dashboard-page">
     <?php if($message):?>
         <div class = "success-message">
             <?= encode($message) ?>
         </div>
     <?php endif;?>
 <form class="admin-dashboard">
-    <h1>Welcome to Story Vault, staff <?= encode($u->username)?></h1>
+    <section class="admin-dashboard-welcome">
+        <div>
+            <h1>Welcome to Story Vault, staff <?= encode($u->username) ?>!</h1>
+            <p>Explore books and manage your library activities.</p>
+        </div>
+    </section>
 
-
-    <h3>Book Details</h3>
-    <p class="total_book_dashboard"> total <strong><?= $total ?> </strong>book(s)</p>
-    <div class="dash-admin">
-        <?php foreach($book as $bok=>$b):?>
-            <div class="card-dash-layout">
-                <span class="number-dash-admin"><?= $bok + 1  ?></span>
-                <div class="card-dash-admin">
-                    <img src="/images/Book_pic/<?= encode($b->image) ?>" class="image-dash-admin" alt="<?= encode($b->title) ?>">            
-                </div>
     
+<!-- Book Details Section -->
+<section class="admin-book-section">
+
+    <div class="admin-section-heading">
+        <div>
+            <h2>Book Details</h2>
+            <p>Total <strong><?= $total ?></strong> book(s)</p>
+        </div>
+
+        <a href="/admin/book_management/read_book.php"
+           class="admin-view-more">
+            View More →
+        </a>
+    </div>
+
+    <div class="dash-admin">
+
+        <?php foreach ($book as $bok => $b): ?>
+
+            <div class="card-dash-layout">
+
+                <span class="number-dash-admin">
+                    <?= $bok + 1 ?>
+                </span>
+
+                <div class="card-dash-admin">
+                    <img
+                        src="/images/Book_pic/<?= encode($b->image) ?>"
+                        class="image-dash-admin"
+                        alt="<?= encode($b->title) ?>"
+                    >
+                </div>
+
                 <div class="book-into-dash">
+
                     <label>Title</label>
-                    <p class="text-message"><?= encode($b->title) ?></p>
+                    <p class="text-message">
+                        <?= encode($b->title) ?>
+                    </p>
 
                     <label>Author</label>
-                    <p class="text-message"><?= encode($b->author) ?></p>
+                    <p class="text-message">
+                        <?= encode($b->author) ?>
+                    </p>
 
                     <label>Genre</label>
-                    <p class="text-category" id="color-category-dash" ><?= encode($b->name) ?></p>
+                    <p class="text-category" id="color-category-dash">
+                        <?= encode($b->name ?? 'Uncategorized') ?>
+                    </p>
+
                 </div>
+
             </div>
-           
+
         <?php endforeach; ?>
 
-        <div class="space-btn-dash">
-            <button class="btn-view-details">
-                    <a href="/admin/book_management/read_book.php" class="check-book">Visit all record</a>
-            </button>
-        </div>
     </div>
+
+</section>
 
     <h3>Top book feedback</h3>
     

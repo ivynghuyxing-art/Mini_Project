@@ -27,10 +27,10 @@ $message = temp('message');
 
     <!-- PAGE HEADER -->
     <div class="admin-category-management">
-
-        <h1>Category Management</h1>
-
-        <p>Manage and organize your book categories.</p>
+        <div>
+            <h1>Category Management</h1>
+            <p>Manage and organize your book categories.</p>
+        </div>
 
     </div>
 

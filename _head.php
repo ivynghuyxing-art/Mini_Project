@@ -69,44 +69,53 @@ $book_guest_member = $stm->fetchAll();
 
 ?>
     
+
 <?php if (empty($_user)): ?>
     <?php $message = temp('message'); ?>
 
-    <main class="main-content">
-        <?php if($message):?>
-            <div class = "success-message">
-                <?= encode($message) ?>
+    <main class="main-content guest-dashboard">
+    <?php if ($message): ?>
+        <div class="success-message">
+            <?= encode($message) ?>
+        </div>
+    <?php endif; ?>
+
+    <h1>Welcome to StoryVault Library</h1>
+
+    <p class="guest-login-message">
+        Please login to access library features and borrow books.
+    </p>
+
+    <a href="/login/login.php" class="guest-login-btn">
+        Login Now
+    </a>
+
+    <h2 class="message-home-member">Top popular story book</h2>
+
+    <div class="box-card-book">
+        <?php foreach ($book_guest_member as $book_look_details): ?>
+            <div class="top_book">
+
+                <div class="box-image-dash">
+                    <img
+                        src="/images/Book_pic/<?= encode($book_look_details->image) ?>"
+                        alt="<?= encode($book_look_details->title) ?>">
+                </div>
+
+                <div class="book-info-dash">
+                    <label>Title</label>
+                    <?= encode($book_look_details->title) ?>
+
+                    <label>Author</label>
+                    <?= encode($book_look_details->author) ?>
+                </div>
+
+                <a href="/login/login.php" class="check-btn">
+                    View details
+                </a>
+
             </div>
-        <?php endif;?>
-        <form>
-            <h1>Welcome to StoryVault Library</h1>
-
-            <h2 class="message-home-member">Top popular story book</h2>
-                <div class="box-card-book">
-                    
-                    <?php foreach($book_guest_member as $book_look_details):?>    
-                        <div class="top_book">
-
-                            <div class="box-image-dash">
-                                <img src="/images/Book_pic/<?= encode($book_look_details->image) ?>" alt="<?=encode($book_look_details->title)?>">
-                            </div>
-                                
-                            <div class="book-info-dash">
-                                <Label>Title</Label>
-                                <?= encode($book_look_details->title)?>
-
-                                <Label>Author</Label>
-                                <?= encode($book_look_details->author) ?>
-                            </div>
-                            
-
-                            <button class="btn-borrow-dash">
-                                <a href="/Student/book/book_details.php?book_id=<?= encode($book_look_details->book_id) ?>" class="check-btn">View details</a>
-                            </button>
-                        </div>
-                    <?php endforeach;?>
-                </div>  
-        </form>
-    </main>
-<?php endif;?>
-            
+        <?php endforeach; ?>
+    </div>
+</main>
+<?php endif; ?>

@@ -132,15 +132,17 @@ include '../../_head.php';
                                 </td>
 
                                 <td>
-                                    <?= encode($fine->title); ?>
+                                    <?= encode($fine->title ?? 'Unknown Book'); ?>
                                 </td>
 
                                 <td>
-                                    <?= encode($fine->due_date); ?>
+                                    <?= encode($fine->due_date ?? '-'); ?>
                                 </td>
 
-                                <td>
-                                    <?= encode($fine->return_date); ?>
+                               <td>
+                                    <?= !empty($fine->return_date)
+                                        ? encode($fine->return_date)
+                                        : 'Not Returned'; ?>
                                 </td>
 
                                 <td>
@@ -148,7 +150,7 @@ include '../../_head.php';
                                 </td>
 
                                 <td>
-                                    <?= encode($fine->reason); ?>
+                                    <?= encode($fine->reason ?? 'No reason provided'); ?>
                                 </td>
 
                                 <td>

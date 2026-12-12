@@ -617,7 +617,7 @@ $chart_descriptions=[
 include '../../admin_header.php';
 ?>
 
-<div class= "report-container">
+<div class= "main-content">
     <div class = "report-header">
         <div>
             <h2>Report Management</h2>

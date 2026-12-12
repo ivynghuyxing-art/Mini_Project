@@ -211,23 +211,13 @@ include '../../admin_header.php';
 
 <main class="main-content">
 
-    <div class="admin-reservation-page">
-
-
-        <!-- ==================================
-             PAGE HEADER
-        =================================== -->
-
         <div class="admin-reservation-header">
 
             <div>
-
                 <h1>Reservation Management</h1>
-
                 <p>
                     Manage and monitor all member book reservations.
                 </p>
-
             </div>
 
         </div>

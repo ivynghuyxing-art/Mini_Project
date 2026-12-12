@@ -86,7 +86,7 @@
 </header>
 
 
-<main class="main-content">
+<main class="main-content login-page">
     <?php if($message):?>
         <div class = "success-message">
             <?= encode($message) ?>
