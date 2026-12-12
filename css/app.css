@@ -4245,134 +4245,80 @@ body {
     color: #ffffff;
 }
 
-
-.book-details-page {
-    padding: 32px 40px 48px;
-}
-
-.book-details-card {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    align-items: start;
-    gap: 40px;
-}
-
-
-.book-details-cover img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.book-details-info {
-    min-width: 0;
-}
-
-.book-details-info > h1 {
-    line-height: 1.2;
-}
-
-.book-description {
-    max-width: 70ch;
-}
-
-
-.book-details-actions {
-    margin-top: 24px;
-}
-
-.book-details-page .book-details-actions a {
-    display: inline-flex;
+.admin-reservation-card > form,
+.admin-reservation-card .reservation-filter {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    margin: 0;
-    padding: 0 22px;
-    border-radius: 8px;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.admin-reservation-card > form input:not([type="hidden"]),
+.admin-reservation-card .reservation-filter input:not([type="hidden"]),
+.admin-reservation-card > form select,
+.admin-reservation-card .reservation-filter select {
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    background: #fff;
     font-size: 14px;
 }
 
-
-.book-details-page .book-details-actions .back-btn {
-    background: #ffffff;
-    color: #304783;
-    border: 1px solid #c9d0e6;
+.admin-reservation-card > form input:not([type="hidden"]),
+.admin-reservation-card .reservation-filter input:not([type="hidden"]) {
+    flex: 1;
+    min-width: 0;
 }
 
-.book-details-page .book-details-actions .back-btn:hover {
-    background: #f0f3fa;
-    border-color: #304783;
+.admin-reservation-card > form select,
+.admin-reservation-card .reservation-filter select {
+    width: 168px;
 }
 
-.book-details-actions a:focus-visible {
-    outline: 3px solid #8067d8;
-    outline-offset: 2px;
-}
-
-
-.reviews-header p {
-    margin-bottom: 18px;
-}
-
-
-.rating-summary {
-    padding: 18px 22px;
-    margin-bottom: 26px;
-}
-
-.average-rating {
-    display: flex;
+.admin-reservation-card > form button,
+.admin-reservation-card > form a,
+.admin-reservation-card .reservation-filter button,
+.admin-reservation-card .reservation-filter a {
+    display: inline-flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    text-align: left;
+    justify-content: center;
+    height: 48px;
+    min-width: 90px;
+    padding: 0 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.average-rating h1,
-.average-rating p {
-    margin: 0;
+.admin-reservation-card > form button,
+.admin-reservation-card .reservation-filter button {
+    background: #4c55bd;
+    color: #fff;
+    border: 1px solid #4c55bd;
 }
 
-.average-rating h1 {
-    font-size: 32px;
+.admin-reservation-card > form a,
+.admin-reservation-card .reservation-filter a {
+    background: #fff;
+    color: #555;
+    border: 1px solid #ddd;
 }
 
-.review-item {
-    padding: 16px 0;
-}
-
-
-.sidebar-title {
-    margin-top: 22px;
-    margin-bottom: 4px;
-}
-
-.sidebar-link {
-    padding-top: 12px;
-    padding-bottom: 12px;
-}
 
 .book-details-cover img {
-    object-fit: contain; 
+    object-fit: contain;
 }
 
 .book-details-page .book-details-actions .back-btn {
-    background: #f3f4f6;  
+    background: #f3f4f6;
     color: #374151;
 }
 
-@media (max-width: 900px) {
-    .book-details-card {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
-        padding: 22px;
-    }
 
-    .book-details-cover {
-        justify-self: center;
-        width: 200px;
-    }
-}
 
 /* ==========================================
    DIVIDER
