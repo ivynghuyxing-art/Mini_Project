@@ -10,9 +10,14 @@ $stm = $_db->prepare('SELECT * FROM user WHERE user_id=?');
 $stm->execute([$id]);
 $u = $stm->fetch();
 
+$stm = $_db->prepare('SELECT COUNT(*) FROM book');
+$stm->execute();
+$total = $stm->fetchColumn();
+
 
 $stm = $_db->prepare('SELECT b.*, c.name FROM book b
-                     JOIN category c ON c.category_id = b.category_id
+                     LEFT JOIN category c ON c.category_id = b.category_id
+                     ORDER BY b.book_id DESC
                      LIMIT 5');
 $stm->execute();
 $book = $stm->fetchAll();
@@ -48,6 +53,7 @@ include '../admin_header.php';
 
 
     <h3>Book Details</h3>
+    <p class="total_book_dashboard"> total <strong><?= $total ?> </strong>book(s)</p>
     <div class="dash-admin">
         <?php foreach($book as $bok=>$b):?>
             <div class="card-dash-layout">
@@ -63,7 +69,7 @@ include '../admin_header.php';
                     <label>Author</label>
                     <p class="text-message"><?= encode($b->author) ?></p>
 
-                    <label>Gerne</label>
+                    <label>Genre</label>
                     <p class="text-category" id="color-category-dash" ><?= encode($b->name) ?></p>
                 </div>
             </div>
@@ -72,7 +78,7 @@ include '../admin_header.php';
 
         <div class="space-btn-dash">
             <button class="btn-view-details">
-                    <a href="/admin/book_management/read_book.php" class="check-book">Visit book record</a>
+                    <a href="/admin/book_management/read_book.php" class="check-book">Visit all record</a>
             </button>
         </div>
     </div>
@@ -86,6 +92,8 @@ include '../admin_header.php';
                         <th>Name</th>
                         <th>Book</th>
                         <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
                     </tr>
 
                     <?php foreach($feedbacks as$f=>$fed):?>
@@ -97,7 +105,12 @@ include '../admin_header.php';
                                 <?= str_repeat('★', $fed->rating) ?><?= str_repeat('☆', 5 - $fed->rating) ?>
                                 / <?= encode($fed->rating) ?>
                             </td>
-
+                            <td>
+                                <?= encode($fed->comment) ?>
+                            </td>
+                            <td>
+                                <?= encode($fed->feedback_date) ?>
+                            </td>
                             
                         </tr>
                     <?php endforeach; ?>
@@ -113,6 +126,7 @@ include '../admin_header.php';
                         <th>Name</th>
                         <th>Book</th>
                         <th>Status</th>
+                        <th>Return date</th>
                     </tr>
 
                     <?php foreach($borrow as $b=>$bor):?>
@@ -124,14 +138,14 @@ include '../admin_header.php';
                                 <td>
                                     <?= encode($bor->status) ?>
                                 </td>
+                                <td>
+                                    <?= encode($bor->return_date) ?>
+                                </td>
                         </tr>
                     <?php endforeach; ?>
                 </table>
 
-            
         </div>
-    
-
 
 
 </form>

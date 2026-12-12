@@ -8731,7 +8731,7 @@ body {
     background-color: #fff;
     padding: 20px;
     margin-top: 10px;
-    width: 600px;
+    width: auto;
 }
 .feedback_card table{
     border-collapse: collapse;
@@ -8743,6 +8743,7 @@ body {
 }
 .feedback_card td{
     text-align: center;
+    padding: 5px;
 }
 
 .borrow_card{
@@ -8753,7 +8754,7 @@ body {
     background-color: #fff;
     padding: 20px;
     margin-top: 10px;
-    width: 600px;
+    width: auto;
 }
 .borrow_card table{
     border-collapse: collapse;
@@ -8775,7 +8776,11 @@ body {
     gap: 24px;
     align-items: flex-start;
 }
-
+.total_book_dashboard{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    
+}
 /* ==============================
    Fine Management - General
 ============================== */
