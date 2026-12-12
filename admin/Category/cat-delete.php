@@ -24,7 +24,7 @@ if (is_post()) {
     $stm->execute([$_cat_id]);
 
     if ($stm->fetchColumn() > 0) {
-        temp('message', 'Category still assigned with the book');
+        temp('message', 'Category '.($cat->name).' still assigned with the book');
         redirect('/admin/Category/home-category.php');
     }
 
@@ -32,10 +32,10 @@ if (is_post()) {
         $stm = $_db->prepare('DELETE FROM category WHERE category_id = ?');
         $stm->execute([$_cat_id]);
 
-        temp('message', 'Category deleted successfully!');
+        temp('message', 'Category '.($cat->name).' deleted successfully!');
 
     } catch (Exception $e) {
-        temp('message', 'Category cannot be deleted!');
+        temp('message', 'Category '.($cat->name).' cannot be deleted!');
     }
 
     redirect('/admin/Category/home-category.php');

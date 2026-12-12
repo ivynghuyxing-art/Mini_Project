@@ -48,7 +48,7 @@ if(is_post()){
     $_photo = $_SESSION['image'] ?? null;
     $f = get_file('image');
     
-    $quantity = (int)req('quantity');
+    $quantity = req('quantity');
     $category_id = req('category_id');
 
     $_newquantity = (int)$quantity;
@@ -87,7 +87,7 @@ if(is_post()){
         $_err['category_id'] = 'Please choose a category';
     }
 
-    if($quantity == ''  || !is_numeric($quantity)){
+    if($quantity === ''  || !is_numeric($quantity)){
         $_err['quantity'] = 'Required, enter numberic';
     }else{
        if($_newquantity < 0){
@@ -103,7 +103,7 @@ if(is_post()){
     // available with the total of borrow
 
     if($_new_available < 0){
-        $_err['available_quantity'] ='Quantity cannot be 0';
+        $_err['available_quantity'] ='Quantity cannot be bellow then currently borrowed book';
     }
     
     if ($f) {
@@ -129,7 +129,7 @@ if(is_post()){
         WHERE book_id =?');
         $stm->execute([$_title, $_author, $_descrip, $category_id, $_newquantity, $_new_available, $photo, $_id]);
 
-        temp('message', 'Record updated');
+        temp('message', 'Record '.($title). ' updated');
         redirect('/admin/book_management/read_book.php');
     }
    
@@ -224,8 +224,10 @@ include '../../admin_header.php';
         </div>
 
         <section>
+        <button type="reset" class="btn-reset">
+            <a href="/admin/book_management/read_book.php" class="btn-reset-book-update">Cancel</a>
+        </button>
         <button class="btn-done">Done</button>
-        <button type="reset" class="btn-reset">Reset</button>
     </section>
 
     </div>

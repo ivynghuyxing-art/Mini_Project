@@ -3228,7 +3228,7 @@ body {
     gap: 7px;
     padding: 9px 17px;
     margin-bottom: 25px;
-    background: #e9e2ff;
+    background: #ff5b4f;
     color: #000000;
     border: 1px solid #d8d6e6;
     border-radius: 8px;
@@ -3240,6 +3240,10 @@ body {
     margin-top: 20px;
     margin-left: 50px;
 }
+.btn-reset-book-update{
+    text-decoration: none;
+    color: #fff;
+}
 .btn-done:hover{
     color: #fff;
     background: #392f7e;
@@ -3248,7 +3252,7 @@ body {
     box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
 }
 .btn-reset:hover{
-    background: #d0cedd;
+    background: #f97d7d;
     color: #000000 !important;
     border-color: #d2cdf9;
     transform: translateY(-2px);
