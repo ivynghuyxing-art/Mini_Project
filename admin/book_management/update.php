@@ -47,7 +47,7 @@ if(is_post()){
     $_descrip = req('description');
     $_photo = $_SESSION['image'] ?? null;
     $f = get_file('image');
-    $available_quantity = req('available_quantity');
+    
     $quantity = (int)req('quantity');
     $category_id = req('category_id');
 
@@ -98,7 +98,7 @@ if(is_post()){
     }
 
     $_dif = $_newquantity - $_oldquantity;
-    $_new_available = ($_oldavailable + $_dif) - $borrowes; 
+    $_new_available = ($_oldavailable + $_dif); 
     // this is to calculate the new 
     // available with the total of borrow
 
