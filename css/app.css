@@ -1034,7 +1034,8 @@ body {
 /*Token password*/
 .tokenForm{
     text-align: center;
-    margin: 10px auto 0;
+    margin: 5px auto 0;
+    margin-left: 300px;
     box-sizing: border-box;
     border: 1px solid rgb(255, 255, 255);
     background-color: #fff ;
@@ -3228,7 +3229,7 @@ body {
     gap: 7px;
     padding: 9px 17px;
     margin-bottom: 25px;
-    background: #e9e2ff;
+    background: #ff5b4f;
     color: #000000;
     border: 1px solid #d8d6e6;
     border-radius: 8px;
@@ -3240,6 +3241,10 @@ body {
     margin-top: 20px;
     margin-left: 50px;
 }
+.btn-reset-book-update{
+    text-decoration: none;
+    color: #fff;
+}
 .btn-done:hover{
     color: #fff;
     background: #392f7e;
@@ -3248,7 +3253,7 @@ body {
     box-shadow: 0 4px 10px rgba(101, 84, 217, 0.18);
 }
 .btn-reset:hover{
-    background: #d0cedd;
+    background: #f97d7d;
     color: #000000 !important;
     border-color: #d2cdf9;
     transform: translateY(-2px);
@@ -4653,10 +4658,6 @@ body {
 }
 
 
-/* ==========================================
-   PAGE HEADER
-========================================== */
-
 .reservation-header {
     display: flex;
     justify-content: space-between;
@@ -4676,11 +4677,6 @@ body {
     font-size: 12px;
     margin: 0;
 }
-
-
-/* ==========================================
-   RESERVATION SUMMARY CARDS
-========================================== */
 
 .reservation-stats {
     display: grid;
@@ -4877,10 +4873,38 @@ body {
     font-weight: 500;
 }
 
-.cancel-btn {
-    padding: 7px 14px;
-    font-size: 12px;
+.reservation-table .cancel-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 120px;
+    min-width: 0;
+    height: 35px;
+    margin: 0;                
+    padding: 0 15px;
+    box-sizing: border-box;
+    background: #fff0f0;
+    color: #d94d4d;
+    border: 1px solid #ffd4d4;
+    border-radius: 22px;       
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
+
+.reservation-table .cancel-btn:hover {
+    background: #d94d4d;
+    color: #ffffff;
+    border-color: #d94d4d;
+    transform: translateY(-2px);
+}
+
+
 /* ==========================================
    RESERVATION HISTORY CARD
 ========================================== */
@@ -6515,6 +6539,15 @@ body {
 .admin-reservation-page .reservation-filter input {
     flex: 1;
     min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    position: static;  
+    transform: none;    
 }
 
 .admin-reservation-page .reservation-filter select {
@@ -6595,11 +6628,6 @@ body {
 
 .admin-reservation-table tbody tr:hover {
     background: #fafaff;
-}
-
-.admin-reservation-page .reservation-filter input {
-    position: relative;
-    top: 12px;
 }
 
 
@@ -8903,7 +8931,7 @@ body {
     background-color: #fff;
     padding: 20px;
     margin-top: 10px;
-    width: 600px;
+    width: auto;
 }
 .feedback_card table{
     border-collapse: collapse;
@@ -8915,6 +8943,7 @@ body {
 }
 .feedback_card td{
     text-align: center;
+    padding: 5px;
 }
 
 .borrow_card{
@@ -8925,7 +8954,7 @@ body {
     background-color: #fff;
     padding: 20px;
     margin-top: 10px;
-    width: 600px;
+    width: auto;
 }
 .borrow_card table{
     border-collapse: collapse;
@@ -8947,7 +8976,11 @@ body {
     gap: 24px;
     align-items: flex-start;
 }
-
+.total_book_dashboard{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    
+}
 /* ==============================
    Fine Management - General
 ============================== */

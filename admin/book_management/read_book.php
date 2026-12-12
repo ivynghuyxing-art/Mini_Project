@@ -138,7 +138,7 @@ include '../../admin_header.php';
                                Genre: <?= encode($book->name) ?>
                             </span> 
                             <span class="category-tag">
-                              Available Book  <?= encode($book->available_quantity)?> / <?= encode($book->quantity) ?>
+                              Availability  <?= encode($book->available_quantity)?> / <?= encode($book->quantity) ?>
                             </span>
 
                             <section>

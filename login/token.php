@@ -95,6 +95,7 @@
         <h1>Reset password</h1>
         <p>Resetting a new password</p>
     </div>
+    
 <form method="post" class="tokenForm">
     
     <label for="password">Password</label>
