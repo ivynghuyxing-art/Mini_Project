@@ -23,6 +23,9 @@ $email= $u->email;
 $profile_photo= $u->profile_photo;
 $photo = $u->profile_photo;
 
+
+
+
 $title = 'Member detail';
 include '../../admin_header.php';
 ?>
@@ -70,6 +73,14 @@ include '../../admin_header.php';
                 <td> <?= encode($b->book_id) ?></td>
                 <td> <?= encode($b->borrow_date) ?></td>
                 <td> <?= encode($b->due_date) ?></td>
+
+                <?php if($b->status == 'REJECT'){
+                    $b->return_date = 'Rejected';
+                }
+                else if($b->status == 'PENDING'){
+                    $b->return_date = 'Waiting approval';
+                }
+                ?>
                 <td> <?= encode($b->return_date ?? 'Not returned')?></td>
                 <td> <?= encode($b->status) ?></td>
                 <td> <?= encode($b->fine_amount) ?></td>

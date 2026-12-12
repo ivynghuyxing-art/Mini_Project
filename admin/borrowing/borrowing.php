@@ -87,6 +87,10 @@ include '../../admin_header.php';
 
                                 <td>Book has rejected</td>
 
+                            <?php elseif($row->status == 'PENDING'): ?>
+
+                                <td>Waiting approval</td>
+
                             <?php else: ?>
 
                                 <td>Not yet return</td>
