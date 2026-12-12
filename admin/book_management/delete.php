@@ -10,7 +10,7 @@ $stm->execute([$book_id]);
     
 $book = $stm->fetch();
 
-if(!$book_id){
+if(!$book){
     temp('message', 'Book not found');
     redirect('/admin/book_management/read_book.php');
 }
