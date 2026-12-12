@@ -8284,6 +8284,205 @@ body {
 
 
 
+/* ==========================================
+   PDF EXPORT LAYOUT
+========================================== */
+
+/* PDF Report Header */
+#reportToExport .pdf-report-header {
+    width: 100%;
+    padding: 20px 20px 22px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border-bottom: 3px solid #7046c8;
+    box-sizing: border-box;
+}
+
+
+/* Report Title */
+#reportToExport .pdf-title {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+#reportToExport .pdf-title h1 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #7046c8;
+    letter-spacing: 2px;
+    margin: 0 0 7px;
+}
+
+#reportToExport .pdf-title h2 {
+    font-size: 21px;
+    color: #263d80;
+    margin: 0 0 5px;
+}
+
+#reportToExport .pdf-title p {
+    font-size: 13px;
+    color: #777;
+    margin: 0;
+}
+
+/* Report Information */
+#reportToExport .pdf-report-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+#reportToExport .pdf-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    background: #f8f7fc;
+    border: 1px solid #e8e3f2;
+    border-radius: 8px;
+}
+
+#reportToExport .pdf-info-item span {
+    font-size: 12px;
+    color: #777;
+}
+
+#reportToExport .pdf-info-item strong {
+    font-size: 14px;
+    color: #30205c;
+}
+
+#reportToExport {
+    background: #ffffff;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    color: #263238;
+}
+
+/* Statistics Cards */
+#reportToExport .statistics-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 20px;
+}
+
+#reportToExport .stat-card {
+    min-width: 0;
+    padding: 15px;
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* Chart Grid */
+#reportToExport .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Chart Container */
+#reportToExport .chart-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: none;
+    box-sizing: border-box;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* Chart Header */
+#reportToExport .chart-header {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+/* Chart Title */
+#reportToExport .chart-header h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* Chart Description */
+#reportToExport .chart-header p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 5px;
+}
+
+/* Normal Chart */
+#reportToExport .chart-content {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}
+
+/* Pie Chart Container */
+#reportToExport .category-pie-container {
+    height: auto !important;
+    min-height: 0 !important;
+}
+/* PDF Pie Chart */
+#reportToExport .category-pie-content {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#reportToExport .category-pie-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    height: 280px;
+    margin: 0 auto;
+}
+
+#reportToExport .category-pie-wrapper canvas {
+    max-width: 100%;
+}
+
+
+/* All Canvas */
+#reportToExport canvas {
+    max-width: 100%;
+}
+
+/* Hide Chart Filters */
+#reportToExport .chart-filter {
+    display: none !important;
+}
+
+/* Avoid Unnecessary Overflow */
+#reportToExport * {
+    box-sizing: border-box;
+}
+
+/* PDF Responsive */
+@media print {
+    #reportToExport .chart-container,
+    #reportToExport .stat-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
 
 /*Verify Email */
 .auth-form-e{
@@ -9285,16 +9484,17 @@ body {
 
 /* Cancel Button */
 .fine-cancel-btn {
+    height: 44px;
     display: inline-block;
-    padding: 11px 22px;
+    padding: 13px 26px 0px;
     background: #f1f5f9;
     color: #475569;
     border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    text-decoration: none;
-    font-size: 14px;
+    border-radius: 8px;
+    font-size: 13px;
     font-weight: 600;
-    transition: background 0.2s;
+    cursor: pointer;
+    text-decoration:none;
 }
 
 .fine-cancel-btn:hover {
@@ -9303,19 +9503,19 @@ body {
 
 /* Submit Button */
 .fine-submit-btn {
-    padding: 11px 24px;
-    background: #2563eb;
-    color: #ffffff;
+    height: 44px;
+    padding: 0 24px;
+    background: #293F80;
+    color: #FFFFFF;
     border: none;
-    border-radius: 7px;
-    font-size: 14px;
+    border-radius: 8px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s;
 }
 
 .fine-submit-btn:hover {
-    background: #1d4ed8;
+    background: #1E3068;
 }
 
 /* Borrowing Search Results */
@@ -9685,6 +9885,7 @@ body {
     background: #F4F5FA;
     color: #293F80;
     border-color: #293F80;
+    transform: translateY(-2px);
 }
 .save-btn{
     height: 44px;
@@ -9696,9 +9897,34 @@ body {
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s ease;
 }
 .save-btn:hover{
     background: #1E3068;
-    transform: translateY(-2px);
+}
+/* Chart Layout */
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* Chart Container */
+.chart-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-width: 0;
+}
+
+/* Chart Content */
+.chart-content {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+.pie-chart-container{
+    min-height:500px;
+    padding:30px;
 }

@@ -32,7 +32,7 @@ if ($filter === 'Paid' || $filter === 'Unpaid'){
 $where_sql = '';
 
 if(!empty($where)){
-    $where_sql=" WHERE " . implode(" AND",$where);
+    $where_sql=" WHERE " . implode(" AND ",$where);
 }
 
 //statistic card sql
@@ -205,7 +205,7 @@ include '../../admin_header.php';
                             </td>
 
                             <td>
-                                <?= $fine->paid_at ? encode((string) $fine->paid_at) : '-' ?>
+                               <?= ($fine->paid_at && !str_starts_with($fine->paid_at, '0000-00-00')) ? encode((string)$fine->paid_at) : 'Not paid yet' ?>
                             </td>
 
                             <td>

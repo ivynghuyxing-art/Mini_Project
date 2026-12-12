@@ -212,6 +212,17 @@ if($report_type === 'borrowing'){
         (int)$total_available,
         (int)$out_of_stock,
     ];
+
+    $stm = $_db->prepare("SELECT c.name,SUM(b.quantity)AS total_quantity FROM book b JOIN category C ON b.category_id = c.category_id GROUP BY c.category_id, c.name ORDER BY total_quantity DESC");
+    $stm->execute();
+    $category_quantity_data=$stm->fetchAll(PDO::FETCH_OBJ);
+
+    $inventory_category_labels=[];
+    $inventory_category_values=[];
+    foreach($category_quantity_data as $category){
+        $inventory_category_labels[]=$category->name;
+        $inventory_category_values[]=(int)$category->total_quantity;
+    }
 }
 
 //member report
@@ -322,6 +333,259 @@ elseif($report_type === 'member'){
 }
 
 //fine report
+elseif($report_type === 'fine'){
+
+    // Total fine amount
+    $stm = $_db->prepare("
+        SELECT COALESCE(SUM(f.amount), 0)
+        FROM fine f
+        WHERE f.created_at >= ?
+        AND f.created_at < DATE_ADD(CURDATE(), INTERVAL 1 DAY)
+    ");
+    $stm->execute([$start_date]);
+    $total_fine = $stm->fetchColumn();
+
+
+    // Total paid fine amount
+    $stm = $_db->prepare("
+        SELECT COALESCE(SUM(f.amount), 0)
+        FROM fine f
+        WHERE f.payment_status = 'Paid'
+        AND f.created_at >= ?
+        AND f.created_at < DATE_ADD(CURDATE(), INTERVAL 1 DAY)
+    ");
+    $stm->execute([$start_date]);
+    $paid_fine = $stm->fetchColumn();
+
+
+    // Total unpaid fine amount
+    $stm = $_db->prepare("
+        SELECT COALESCE(SUM(f.amount), 0)
+        FROM fine f
+        WHERE f.payment_status = 'Unpaid'
+        AND f.created_at >= ?
+        AND f.created_at < DATE_ADD(CURDATE(), INTERVAL 1 DAY)
+    ");
+    $stm->execute([$start_date]);
+    $unpaid_fine = $stm->fetchColumn();
+
+
+    // Total fine records
+    $stm = $_db->prepare("
+        SELECT COUNT(*)
+        FROM fine f
+        WHERE f.created_at >= ?
+        AND f.created_at < DATE_ADD(CURDATE(), INTERVAL 1 DAY)
+    ");
+    $stm->execute([$start_date]);
+    $total_fine_records = $stm->fetchColumn();
+
+
+    // Statistics cards
+    $statistics = [
+        ['Total Fines', 'RM ' . number_format((float)$total_fine, 2), '💰'],
+        ['Total Paid', 'RM ' . number_format((float)$paid_fine, 2), '✅'],
+        ['Total Unpaid', 'RM ' . number_format((float)$unpaid_fine, 2), '⏳'],
+        ['Fine Records', $total_fine_records, '📋']
+    ];
+
+
+    // Fine details
+    $stm = $_db->prepare("
+        SELECT
+            f.fine_id,
+            u.username,
+            b.title,
+            f.amount,
+            f.payment_status,
+            f.created_at,
+            f.paid_at
+        FROM fine f
+        JOIN borrowing br ON f.borrowing_id = br.borrowing_id
+        JOIN user u ON br.user_id = u.user_id
+        JOIN book b ON br.book_id = b.book_id
+        WHERE f.created_at >= ?
+        AND f.created_at < DATE_ADD(CURDATE(), INTERVAL 1 DAY)
+        ORDER BY f.created_at DESC
+    ");
+
+    $stm->execute([$start_date]);
+    $fine_records = $stm->fetchAll(PDO::FETCH_OBJ);
+
+
+    // Table headers
+    $details_headers = [
+        'Fine ID',
+        'Username',
+        'Book Title',
+        'Amount',
+        'Payment Status',
+        'Created At',
+        'Paid At'
+    ];
+
+
+    // Prepare table rows
+    foreach($fine_records as $fine){
+
+        $details_rows[] = [
+            $fine->fine_id,
+            $fine->username,
+            $fine->title,
+            'RM ' . number_format((float)$fine->amount, 2),
+            $fine->payment_status,
+            $fine->created_at,
+            ($fine->paid_at && !str_starts_with($fine->paid_at, '0000-00-00'))
+                ? $fine->paid_at
+                : '-'
+        ];
+    }
+
+
+    // Fine chart period
+    if($chart_period === 'daily'){
+
+        $group_expression = "DATE_FORMAT(f.created_at, '%Y-%m-%d')";
+
+    }elseif($chart_period === 'weekly'){
+
+        $group_expression = "CONCAT(YEAR(f.created_at), '-W', LPAD(WEEK(f.created_at, 1), 2, '0'))";
+
+    }elseif($chart_period === 'monthly'){
+
+        $group_expression = "DATE_FORMAT(f.created_at, '%Y-%m')";
+
+    }else{
+
+        $group_expression = "YEAR(f.created_at)";
+    }
+
+
+    // Fine chart data
+    $stm = $_db->prepare("
+        SELECT $group_expression AS period_label, SUM(f.amount) AS total
+        FROM fine f
+        WHERE f.created_at >= ?
+        AND f.created_at < DATE_ADD(CURDATE(), INTERVAL 1 DAY)
+        GROUP BY period_label
+        ORDER BY period_label ASC
+    ");
+
+    $stm->execute([$start_date]);
+    $chart_data = $stm->fetchAll(PDO::FETCH_OBJ);
+
+
+    // Prepare chart labels and values
+    foreach($chart_data as $data){
+
+        $chart_labels[] = $data->period_label;
+        $chart_values[] = (float)$data->total;
+    }
+
+    $stm = $_db->prepare("SELECT payment_status, SUM(amount) AS total FROM fine WHERE created_at >=? AND created_at < DATE_ADD(CURDATE(),INTERVAL 1 DAY) GROUP BY payment_status");
+    $stm->execute([$start_date]);
+    $pie_data = $stm->fetchAll(PDO::FETCH_OBJ);
+
+    $pie_labels=[];
+    $pie_values=[];
+
+    foreach($pie_data as $data){
+        $pie_labels[]=$data->payment_status;
+        $pie_values[]=(float)$data->total;
+    }
+}
+elseif ( ($report_type === 'reservation')) {
+    //total reservation
+    $stm = $_db->prepare("SELECT COUNT(*) FROM reservation WHERE reservation_date >=? AND reservation_date <=CURDATE()");
+    $stm ->execute([$start_date]);
+    $total_reservations = $stm->fetchColumn();
+
+    //pending reservation
+    $stm = $_db->prepare("SELECT COUNT(*) FROM reservation WHERE reservation_date >=? AND reservation_date <=CURDATE() AND UPPER(status) = 'PENDING' ");
+    $stm->execute([$start_date]);
+    $pending_reservations = $stm->fetchColumn();
+
+    //approved reservations
+    $stm = $_db->prepare("SELECT COUNT(*) FROM reservation WHERE reservation_date >= ? AND reservation_date <=CURDATE() AND UPPER(status)='APPROVED' ");
+    $stm->execute([$start_date]);
+    $approved_reservations = $stm->fetchColumn();
+
+    $stm = $_db->prepare("SELECT COUNT(*) FROM reservation WHERE reservation_date >= ? AND reservation_date <= CURDATE() AND UPPER(status) = 'COMPLETED' ");
+    $stm ->execute([$start_date]);
+    $completed_reservations = $stm->fetchColumn();
+
+    $statistics =[
+        ['Total Reservations',$total_reservations,'📋'],
+        ['Pending',$pending_reservations,'⏳'],
+        ['Approved Reservations',$approved_reservations,'✅'],
+        ['Completed Reservations',$completed_reservations,'📚']
+    ];
+
+    //reservation details
+    $stm = $_db->prepare("SELECT r.reservation_id,r.user_id,u.username,bk.title,r.reservation_date,r.expiry_date,r.status FROM reservation r JOIN book bk ON bk.book_id = r.book_id JOIN user u ON u.user_id = r.user_id WHERE r.reservation_date >= ? AND r.reservation_date <= CURDATE() ORDER BY r.reservation_date DESC");
+    $stm->execute([$start_date]);
+    $reservations = $stm->fetchAll();
+
+    $details_headers=['Reservation ID','Member ID','Username','Book Title','Reservation Date','Expiry Date','Status'];
+    foreach($reservations as $reservation){
+        $details_rows[]=[$reservation->reservation_id,$reservation->user_id,$reservation->username,$reservation->title,$reservation->reservation_date,$reservation->expiry_date ?? 'N/A',$reservation->status];
+    }
+    
+    // Reservation Chart
+    if ($chart_period === 'daily') {
+        $group_expression = "DATE_FORMAT(reservation_date, '%Y-%m-%d')";
+    } elseif ($chart_period === 'weekly') {
+        $group_expression = "CONCAT(YEAR(reservation_date), '-W', LPAD(WEEK(reservation_date, 1), 2, '0'))";
+    } elseif ($chart_period === 'monthly') {
+        $group_expression = "DATE_FORMAT(reservation_date, '%Y-%m')";
+    } else {
+        $group_expression = "YEAR(reservation_date)";
+    }
+
+    $stm = $_db->prepare("
+        SELECT
+            $group_expression AS period_label,
+            COUNT(*) AS total
+        FROM reservation
+        WHERE reservation_date >= ?
+        AND reservation_date <= CURDATE()
+        GROUP BY period_label
+        ORDER BY period_label
+    ");
+
+    $stm->execute([$start_date]);
+    $chart_data = $stm->fetchAll(PDO::FETCH_OBJ);
+
+    foreach ($chart_data as $data) {
+        $chart_labels[] = $data->period_label;
+        $chart_values[] = (int)$data->total;
+    }
+
+// Reservation Status Pie Chart
+$stm = $_db->prepare("
+    SELECT
+        status,
+        COUNT(*) AS total
+    FROM reservation
+    WHERE reservation_date >= ?
+    AND reservation_date <= CURDATE()
+    GROUP BY status
+    ORDER BY status
+");
+
+$stm->execute([$start_date]);
+$reservation_status_data = $stm->fetchAll(PDO::FETCH_OBJ);
+
+$reservation_status_labels = [];
+$reservation_status_values = [];
+
+foreach ($reservation_status_data as $data) {
+    $reservation_status_labels[] = ucfirst(strtolower($data->status));
+    $reservation_status_values[] = (int)$data->total;
+}
+
+
+}
 
 
 $total_borrowing_records = count($details_rows);
@@ -377,18 +641,45 @@ include '../../admin_header.php';
                 </select>
             </div>
 
-        <?php if($report_type === 'borrowing' || $report_type ==='fine' || $report_type ==='reservation'):?>
-            <div class ="filter-group">
-                <label for="dateRange">Date Range</label>
-                <select name="date_range" id ="dateRange">
-                    <option value ="1" <?= $date_range === '1'?'selected':'' ?>>Last 1 month</option>
-                    <option value ="3" <?= $date_range === '3'?'selected':'' ?>>Last 3 month</option>
-                    <option value ="6" <?= $date_range === '6'?'selected':''?>>Last 6 month</option>
-                    <option value ="12" <?= $date_range === '12'?'selected':'' ?>>Last 12 month</option>
-                    <option value="all" <?= $date_range === 'all' ? 'selected':'' ?>>All Time</option>
-                </select>
-            </div>
-        <?php endif ;?>
+        <?php if($report_type === 'member'): ?>
+
+                <div class="filter-group">
+                    <label for="memberPeriod">Date Range</label>
+
+                    <select name="member_period" id="memberPeriod">
+                        <option value="12" <?= $member_period === '12' ? 'selected' : '' ?>>
+                            Last 12 Months
+                        </option>
+
+                        <option value="24" <?= $member_period === '24' ? 'selected' : '' ?>>
+                            Last 2 Years
+                        </option>
+
+                        <option value="36" <?= $member_period === '36' ? 'selected' : '' ?>>
+                            Last 3 Years
+                        </option>
+
+                        <option value="all" <?= $member_period === 'all' ? 'selected' : '' ?>>
+                            All Time
+                        </option>
+                    </select>
+                </div>
+
+            <?php elseif(in_array($report_type, ['borrowing', 'fine', 'reservation'], true)): ?>
+
+                <div class="filter-group">
+                    <label for="dateRange">Date Range</label>
+
+                    <select name="date_range" id="dateRange">
+                        <option value="1" <?= $date_range === '1' ? 'selected' : '' ?>>Last 1 month</option>
+                        <option value="3" <?= $date_range === '3' ? 'selected' : '' ?>>Last 3 months</option>
+                        <option value="6" <?= $date_range === '6' ? 'selected' : '' ?>>Last 6 months</option>
+                        <option value="12" <?= $date_range === '12' ? 'selected' : '' ?>>Last 12 months</option>
+                        <option value="all" <?= $date_range === 'all' ? 'selected' : '' ?>>All Time</option>
+                    </select>
+                </div>
+
+        <?php endif; ?>
 
             <button type ="submit" class ="generate-btn">Generate Report</button>
         </form>
@@ -405,6 +696,7 @@ include '../../admin_header.php';
             </div>
 
             <div id = reportToExport>
+                
                 <div class ="statistics-container">
                     <?php foreach($statistics as $stat):?>
                         <div class ="stat-card">
@@ -427,34 +719,6 @@ include '../../admin_header.php';
                                 <h2><?= encode($chart_titles[$report_type]) ?></h2>
                                 <p><?= encode($chart_descriptions[$report_type]) ?></p>
                             </div>
-
-                        <?php if($report_type === 'member'): ?>
-                            <form method="POST" class="chart-filter">
-                                <input type="hidden" name="report_type" value="member">
-
-                                <select name="member_period" onchange="this.form.submit()">
-
-                                    <option value="12" <?= $member_period === '12' ? 'selected' : '' ?>>
-                                        Last 12 Months
-                                    </option>
-
-                                    <option value="24" <?= $member_period === '24' ? 'selected' : '' ?>>
-                                        Last 2 Years
-                                    </option>
-
-                                    <option value="36" <?= $member_period === '36' ? 'selected' : '' ?>>
-                                        Last 3 Years
-                                    </option>
-
-                                    <option value="all" <?= $member_period === 'all' ? 'selected' : '' ?>>
-                                        All Time
-                                    </option>
-
-                                </select>
-
-                            </form>
-
-                        <?php endif; ?>
 
                         <?php if($report_type === 'borrowing' || $report_type ==='fine' || $report_type ==='reservation'):?>
                             <form method="post" class = "chart-filter" id="chartFilter">
@@ -514,7 +778,54 @@ include '../../admin_header.php';
                             </div>
                         </div>
                     <?php endif; ?>
-                </div>
+
+                    <?php if($report_type === 'book'): ?>
+                        <div class = "chart-container pie-chart-container">
+                            <div class = "chart-header">
+                                <div>
+                                    <h2>Book Quantity by Category</h2>
+                                    <p>Displays the quantity of books in each category</p>
+                                </div>
+                            </div>
+                            <div class = "chart-content">
+                                <canvas id ="bookCategoryPieChart"></canvas>
+                            </div>
+                        </div>
+                    <?php endif;?>
+
+                <?php if($report_type === 'fine'):?>
+                    <div class = "chart-container">
+                        <div class = "chart-header">
+                            <div>
+                                <h2>Fine Payment Status Distribution</h2>
+                                <p>Distribution of paid and unpaid fine amounts</p>
+                            </div>
+                        </div>
+
+                        <div class = "chart-content">
+                            <canvas id="finePaymentPieChart"></canvas>
+                        </div>
+                    </div>
+                <?php endif;?>
+
+                <!-- Reservation Status Pie Chart -->
+                 <?php if($report_type === 'reservation'):?>
+                    <div class="chart-container">
+
+                        <div class="chart-header">
+                            <div>
+                                <h2>Reservation Status Distribution</h2>
+                                <p>Distribution of pending, approved and completed reservations</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-content">
+                            <canvas id="reservationStatusChart"></canvas>
+                        </div>
+
+                    </div>
+                <?php endif;?>
+
             </div>
 
         </div>
@@ -594,6 +905,12 @@ include '../../admin_header.php';
     window.memberStatusValues = <?= json_encode($member_status_values ?? []) ?>;
     window.categoryLabels = <?= json_encode($category_labels ?? []) ?>;
     window.categoryValues = <?= json_encode($category_values ?? []) ?>;
+    window.pieLabels = <?= json_encode($pie_labels ?? []) ?>;
+    window.pieValues = <?= json_encode($pie_values ?? []) ?>;
+    window.reservationStatusLabels = <?= json_encode($reservation_status_labels ?? []) ?>;
+    window.reservationStatusValues = <?= json_encode($reservation_status_values ?? []) ?>;
+    window.inventoryCategoryLabels = <?= json_encode($inventory_category_labels ?? []) ?>;
+    window.inventoryCategoryValues = <?= json_encode($inventory_category_values ?? []) ?>;
 
     function updateChartFilter() {
     const dateRange = document.getElementById('dateRange').value;

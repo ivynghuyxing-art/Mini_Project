@@ -579,6 +579,88 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 });
+
+// ========================================
+// 11. Reservation Status Pie Chart
+// ========================================
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const ctx = document.getElementById('reservationStatusChart');
+
+    if (ctx && typeof Chart !== 'undefined') {
+
+        new Chart(ctx, {
+
+            type: 'pie',
+
+            data: {
+                labels: reservationStatusLabels,
+
+                datasets: [{
+
+                    label: 'Reservations',
+
+                    data: reservationStatusValues,
+
+                    backgroundColor: [
+                        '#f59e0b',
+                        '#8b5cf6',
+                        '#10b981'
+                    ],
+
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            label: function(context) {
+
+                                const total = context.dataset.data.reduce(
+                                    (sum, value) => sum + value, 0
+                                );
+
+                                const value = context.raw;
+
+                                const percentage = total > 0
+                                    ? (value / total * 100).toFixed(1)
+                                    : 0;
+
+                                return context.label + ': ' +
+                                    value + ' (' + percentage + '%)';
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+});
+
 // ==============================
 // Most Borrowed Book Categories Pie Chart
 // ==============================
@@ -618,6 +700,184 @@ document.addEventListener('DOMContentLoaded', function () {
                 responsive: true,
                 maintainAspectRatio: false,
 
+                animation:{
+                    duration:0
+                },
+
+                
+            plugins: {
+
+                legend: {
+                    display: true,
+                    position: 'bottom',
+
+                    labels: {
+                        boxWidth: 40,
+                        boxHeight: 12,
+                        padding: 20,
+                        color: '#888888',
+                        usePointStyle: false
+                    }
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+
+                            const total = context.dataset.data.reduce(
+                                (sum, value) => sum + value, 0
+                            );
+
+                            const value = context.raw;
+
+                            const percentage = total > 0
+                                ? (value / total * 100).toFixed(1)
+                                : 0;
+
+                            return context.label + ': ' +
+                                value + ' books (' +
+                                percentage + '%)';
+                        }
+                    }
+                }
+
+            }
+
+            }
+        });
+    }
+});
+
+// ========================================
+// Book Quantity by Category Pie Chart
+// ========================================
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const ctx = document.getElementById('bookCategoryPieChart');
+    console.log('Inventory Category Labels:', window.inventoryCategoryLabels);
+    console.log('Inventory Category Values:', window.inventoryCategoryValues);
+
+    if (ctx && typeof Chart !== 'undefined') {
+
+        new Chart(ctx, {
+
+            type: 'pie',
+
+            data: {
+
+                labels: window.inventoryCategoryLabels,
+
+                datasets: [{
+
+                    label: 'Book Quantity',
+
+                    data: window.inventoryCategoryValues,
+
+                    backgroundColor: [
+                        '#4F46E5', // Blue
+                        '#F97316', // Orange
+                        '#EF4444', // Red
+                        '#5DB39A', // Green
+                        '#8B5CF6', // Purple
+                        '#F59E0B', // Yellow
+                        '#06B6D4'  // Cyan
+                    ],
+
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels:{
+                            padding:15,
+                            boxWidth:40,
+                            boxHeight:15
+                        }
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            label: function(context) {
+
+                                const total = context.dataset.data.reduce(
+                                    (sum, value) => sum + value, 0
+                                );
+
+                                const value = context.raw;
+
+                                const percentage = total > 0
+                                    ? (value / total * 100).toFixed(1)
+                                    : 0;
+
+                                return context.label + ': ' +
+                                    value + ' books (' +
+                                    percentage + '%)';
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+});
+
+
+// ==============================
+// Fine Payment Status Pie Chart
+// ==============================
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const ctx = document.getElementById('finePaymentPieChart');
+
+    if (ctx && typeof Chart !== 'undefined') {
+
+        new Chart(ctx, {
+            type: 'pie',
+
+            data: {
+                labels: window.pieLabels,
+
+                datasets: [{
+                    label: 'Fine Amount (RM)',
+                    data: window.pieValues,
+
+                    backgroundColor: [
+                        '#10B981',
+                        '#EF4444'
+                    ],
+
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
                 plugins: {
                     legend: {
                         display: true,
@@ -638,8 +898,8 @@ document.addEventListener('DOMContentLoaded', function () {
                                     ? (value / total * 100).toFixed(1)
                                     : 0;
 
-                                return context.label + ': ' +
-                                    value + ' borrowings (' +
+                                return context.label + ': RM ' +
+                                    value.toFixed(2) + ' (' +
                                     percentage + '%)';
                             }
                         }
@@ -649,6 +909,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+
 
 // ==========================================
 // Export Report to PDF
