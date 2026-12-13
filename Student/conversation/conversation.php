@@ -55,7 +55,7 @@ include __DIR__ . '/../../_head.php';
     <!-- Header -->
     <div class="ai-header">
         <div>
-            <h2>Story Vault AI</h2>
+            <h2>StoryVault AI</h2>
             <p>Your personal reading assistant</p>
         </div>
 

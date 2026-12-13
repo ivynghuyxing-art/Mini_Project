@@ -153,7 +153,14 @@ include '../admin_header.php';
         </div>
 
         <h3>Book record history</h3>
+        
         <div class="borrow_card">
+            <div class = "borrow-card-header">
+                <a href="/admin/borrowing/borrowing.php"
+                    class="admin-view-more">
+                        View All →
+                </a>
+            </div>
                 <table>
                     <tr>
                         <th>No.</th>

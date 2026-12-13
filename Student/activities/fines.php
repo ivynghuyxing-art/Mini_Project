@@ -83,8 +83,10 @@ include '../../_head.php';
 <main class="main-content" id="main-content">
 
     <div class="fine-header">
-        <h1>My Fines</h1>
-        <p>View your fines and payment status</p>
+        <div>
+            <h1>My Fines</h1>
+            <p>View your fines and payment status</p>
+        </div>
     </div>
 
         <div class="fine-summary-card">
