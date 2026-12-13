@@ -5862,7 +5862,7 @@ body {
     text-decoration: underline;
 }
 
-/* EMPTY MESSAGE */
+
 .empty-message {
     text-align: center;
     padding: 55px 20px;
@@ -5870,10 +5870,7 @@ body {
     font-size: 14px;
 }
 
-/* POP-UP WINDOW (MODAL) */
 
-/* The dark background covering the whole screen.
-   It is hidden by default and shown when JavaScript adds the class "show" */
 .modal-overlay {
     display: none;
     position: fixed;
@@ -6175,6 +6172,47 @@ body {
     }
 
 }
+
+.rating-item .book-cover,
+.book-result-item .book-cover,
+.selected-book .book-cover {
+    flex-shrink: 0;
+    padding: 6px;
+    border-radius: 6px;
+    background-color: #5365cb;
+    background-image: linear-gradient(135deg, #3d56ad, #7445c4);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+.rating-item .book-cover {
+    width: 76px;
+    height: 110px;
+}
+
+
+.book-result-item .book-cover {
+    width: 36px;
+    height: 52px;
+    padding: 0;
+    font-size: 0;
+}
+
+
+.selected-book .book-cover {
+    width: 50px;
+    height: 72px;
+    font-size: 8px;
+}
+
+.rating-stats .stat-card p {
+    color: #5365cb;
+    margin: 0;
+}
+
 /* =========================
    Report Management
 ========================= */
