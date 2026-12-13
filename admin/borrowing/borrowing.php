@@ -24,12 +24,24 @@ $stm = $_db->prepare('
 ');
 $stm->execute();
 $borrows = $stm->fetchAll();
+// ==========================================
+// GET MESSAGE
+// ==========================================
+
+$message = temp('message');
+
 
 auth(['admin']);
 include '../../admin_header.php';
 ?>
 
 <div class = "main-content">
+    <?php if($message):?>
+        <div class= "success-message">
+            <?= encode($message) ?>
+        </div>
+    <?php endif;?>
+    
     <div class="admin-borrow-managment">
         <div>
             <h1>Borrow management</h1>
