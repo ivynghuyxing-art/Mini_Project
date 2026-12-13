@@ -1,4 +1,3 @@
-
 <?php
 
 include '../../_base.php';
@@ -24,6 +23,7 @@ $stm = $_db->prepare("
         b.image,
         b.author,
         b.description,
+        b.available_quantity,
         c.name AS category_name
     FROM book b
     LEFT JOIN category c
@@ -115,75 +115,65 @@ include '../../_head.php';
     <div class="book-details-card">
 
         <!-- Book Cover -->
-
         <div class="book-details-cover">
-
             <img
                 src="/images/Book_pic/<?= encode($book->image) ?>"
                 alt="<?= encode($book->title) ?>"
             >
-
         </div>
 
-
         <!-- Book Information -->
-
         <div class="book-details-info">
 
-            <h1>
-                <?= encode($book->title) ?>
-            </h1>
+            <h1><?= encode($book->title) ?></h1>
 
             <p class="book-author">
                 By <?= encode($book->author) ?>
             </p>
 
-
             <!-- Category -->
-
             <div class="book-category">
-
                 <?= encode($book->category_name ?? 'Uncategorized') ?>
-
             </div>
-
 
             <!-- Description -->
-
             <div class="book-description">
-
                 <h3>About This Book</h3>
-
-                <p>
-                    <?= nl2br(encode($book->description)) ?>
-                </p>
-
+                <p><?= nl2br(encode($book->description)) ?></p>
             </div>
 
-
             <!-- Action Buttons -->
-
             <div class="book-details-actions">
 
-                <a
-                    href="/Student/book/browse.php"
-                    class="back-btn"
-                >
+                <a href="/Student/book/browse.php" class="back-btn">
                     Back to Browse Books
                 </a>
 
-                <a
-                    href="/Student/activities/my_borrowing.php?book_id=<?= (int)$book->book_id ?>"
-                    class="borrow-btn"
-                >
-                    Borrow This Book
-                </a>
+                <?php if ((int)$book->available_quantity > 0): ?>
+
+                    <a
+                        href="/Student/activities/my_borrowing.php?book_id=<?= (int)$book->book_id ?>"
+                        class="borrow-btn"
+                    >
+                        Borrow This Book
+                    </a>
+
+                <?php else: ?>
+
+                    <a
+                        href="/Student/activities/reservation.php?id=<?= (int)$book->book_id ?>"
+                        class="reserve-btn"
+                    >
+                        Reserve This Book
+                    </a>
+
+                <?php endif; ?>
 
             </div>
 
-        </div>
+        </div><!-- /.book-details-info -->
 
-    </div>
+    </div><!-- /.book-details-card -->
 
 
     <!-- ==================================
@@ -193,55 +183,31 @@ include '../../_head.php';
     <section class="book-reviews">
 
         <div class="reviews-header">
-
             <h2>Book Ratings &amp; Reviews</h2>
-
-            <p>
-                See what other members think about this book.
-            </p>
-
+            <p>See what other members think about this book.</p>
         </div>
 
-
-        <!-- ==================================
-             RATING SUMMARY
-        =================================== -->
-
+        <!-- Rating Summary -->
         <div class="rating-summary">
-
             <div class="average-rating">
 
-                <h1>
-                    <?= encode($average_rating) ?> / 5
-                </h1>
+                <h1><?= encode($average_rating) ?> / 5</h1>
 
                 <div class="review-stars">
-
                     <?php for ($i = 1; $i <= 5; $i++): ?>
-
                         <?= $i <= $rounded_rating ? '★' : '☆' ?>
-
                     <?php endfor; ?>
-
                 </div>
 
-                <p>
-                    <?= $total_ratings ?> Member Rating(s)
-                </p>
+                <p><?= $total_ratings ?> Member Rating(s)</p>
 
             </div>
-
         </div>
 
-
-        <!-- ==================================
-             MEMBER COMMENTS
-        =================================== -->
-
+        <!-- Member Comments -->
         <div class="reviews-list">
 
             <h3>Member Comments</h3>
-
 
             <?php if ($reviews): ?>
 
@@ -250,11 +216,7 @@ include '../../_head.php';
                     <div class="review-item">
 
                         <!-- Member Information and Rating -->
-
                         <div class="review-top">
-
-
-                            <!-- Member Profile -->
 
                             <div class="review-member">
 
@@ -282,86 +244,51 @@ include '../../_head.php';
 
                                 </div>
 
-
                                 <!-- Username and Date -->
-
                                 <div class="review-user-info">
 
                                     <strong>
-
                                         <?= encode($review->username) ?>
 
-                                        <?php if (
-                                            (int)$review->user_id === (int)$current_user_id
-                                        ): ?>
-
-                                            <span class="you-label">
-                                                (You)
-                                            </span>
-
+                                        <?php if ((int)$review->user_id === (int)$current_user_id): ?>
+                                            <span class="you-label">(You)</span>
                                         <?php endif; ?>
-
                                     </strong>
 
                                     <small>
-                                        <?= date(
-                                            'd M Y',
-                                            strtotime($review->feedback_date)
-                                        ) ?>
+                                        <?= date('d M Y', strtotime($review->feedback_date)) ?>
                                     </small>
 
                                 </div>
 
                             </div>
 
-
                             <!-- Individual Rating -->
-
                             <div class="review-stars">
-
                                 <?php for ($i = 1; $i <= 5; $i++): ?>
-
                                     <?= $i <= (int)$review->rating ? '★' : '☆' ?>
-
                                 <?php endfor; ?>
-
                             </div>
 
                         </div>
 
-
                         <!-- Member Comment -->
-
                         <div class="review-comment">
-
                             <?= nl2br(encode($review->comment)) ?>
-
                         </div>
 
                     </div>
 
                 <?php endforeach; ?>
 
-
             <?php else: ?>
 
-
                 <!-- No Reviews -->
-
                 <div class="no-reviews">
-
-                    <div class="no-reviews-icon">
-                        ★
-                    </div>
-
+                    <div class="no-reviews-icon">★</div>
                     <h3>No Reviews Yet</h3>
-
-                    <p>
-                        Be the first member to rate this book!
-                    </p>
-
+                    <p>Be the first member to rate this book!</p>
                 </div>
-
 
             <?php endif; ?>
 
@@ -369,7 +296,7 @@ include '../../_head.php';
 
     </section>
 
-</div>
+</div><!-- /.book-details-page -->
 
 
 <?php

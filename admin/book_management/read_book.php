@@ -9,6 +9,13 @@ $category_id = get('category_id', '');
 
 $all_book = [];
 
+
+// ==========================================
+// GET MESSAGE
+// ==========================================
+
+$message = temp('message');
+
 // Get books with search and category filter
 $sql = "
     SELECT book.*, category.name
@@ -50,12 +57,18 @@ $stm = $_db->prepare("SELECT * FROM category ORDER BY name");
 $stm->execute();
 $categories = $stm->fetchAll();
 
+
 $_title = 'Book Management';
 
 include '../../admin_header.php';
 ?>
 
 <main class="main-content">
+    <?php if($message):?>
+        <div class= "success-message">
+            <?= encode($message) ?>
+        </div>
+    <?php endif;?>
 
     <!-- Page Heading -->
     <div class="book-page-heading">
