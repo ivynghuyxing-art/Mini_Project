@@ -257,7 +257,6 @@ include '../../_head.php';
 ?>
 
 <link rel="stylesheet" href="/css/app.css">
-<link rel="stylesheet" href="/css/rating.css">
 
 <main class="main-content">
     <div class="rating-page">
