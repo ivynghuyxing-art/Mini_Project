@@ -5578,11 +5578,6 @@ body {
 
 
 
-/* ==========================================
-   MY RATINGS PAGE
-========================================== */
-
-
 /* =========================================
    MY RATINGS PAGE
 ========================================= */
@@ -5692,13 +5687,14 @@ body {
 
 /* BOOK COVER */
 .rating-item .book-cover {
-    width: 180px;
-    height: 230px;
-    flex: 0 0 180px;
+    width: 76px;
+    height: 110px;
+    min-width: 76px;
+    flex: 0 0 76px;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    border-radius: 8px;
+    border-radius: 6px;
 }
 
 /* RATING INFORMATION */
@@ -5781,6 +5777,300 @@ body {
     font-size: 14px;
 }
 
+
+/* =========================================
+   RATING MODAL
+========================================= */
+
+/* Modal Background */
+#rating_modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+#rating_modal.show {
+    display: flex;
+}
+
+/* Modal Box */
+#rating_modal .modal-box {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal Header */
+#rating_modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 30px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+#rating_modal .modal-header h2 {
+    color: #293b70;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+}
+
+#rating_modal .modal-close {
+    background: none;
+    border: none;
+    color: #888888;
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#rating_modal .modal-close:hover {
+    color: #3d56ad;
+}
+
+/* Modal Body */
+#rating_modal .modal-body {
+    padding: 28px 30px;
+}
+
+/* Form Group */
+#rating_modal .form-group {
+    margin-bottom: 22px;
+}
+
+#rating_modal .form-group label {
+    display: block;
+    color: #444444;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Comment Textarea */
+#rating_modal .form-group textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 13px 15px;
+    border: 1px solid #dddddd;
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+    resize: vertical;
+}
+
+#rating_modal .form-group textarea:focus {
+    border-color: #5365cb;
+    box-shadow: 0 0 0 3px rgba(83, 101, 203, 0.1);
+}
+
+/* Selected Book */
+#rating_modal .selected-book {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 22px;
+    background: #f1f0ff;
+    border: 1px solid #dcd8ff;
+    border-radius: 10px;
+}
+
+#rating_modal .selected-book-text {
+    flex: 1;
+}
+
+#rating_modal .selected-book strong {
+    display: block;
+    color: #302777;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+#rating_modal .selected-book-text span {
+    color: #555577;
+    font-size: 14px;
+}
+
+/* Star Rating */
+#rating_modal .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#rating_modal .star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+#rating_modal .star-rating input {
+    display: none;
+}
+
+#rating_modal .star-rating label {
+    color: #cccccc;
+    font-size: 34px;
+    cursor: pointer;
+    margin: 0;
+}
+
+#rating_modal .star-rating label:hover,
+#rating_modal .star-rating label:hover ~ label,
+#rating_modal .star-rating input:checked ~ label {
+    color: #f5b400;
+}
+
+#rating_modal .star-text {
+    color: #293b70;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Character Count */
+#rating_modal .char-count {
+    text-align: right;
+    color: #999999;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* Error Message */
+#rating_modal .modal-error {
+    min-height: 20px;
+    color: #dc2626;
+    font-size: 14px;
+}
+
+/* Modal Footer */
+#rating_modal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 30px;
+    border-top: 1px solid #eeeeee;
+}
+
+/* Cancel Button */
+#rating_modal .modal-footer .btn-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    padding: 11px 20px;
+    background: #f3f4f6;
+    color: #555555;
+    border: 1px solid #dcdfe5;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+}
+
+#rating_modal .modal-footer .btn-cancel:hover {
+    background: #e5e7eb;
+    transform: translateY(-2px);
+}
+
+/* Submit / Update Rating Button */
+#rating_modal .modal-footer .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    padding: 11px 20px;
+    background: linear-gradient(135deg, #3d56ad, #7445c4);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+}
+
+#rating_modal .modal-footer .btn-submit:hover {
+    background: linear-gradient(135deg, #30499c, #6238b5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(83, 101, 203, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #rating_modal .modal-box {
+        max-width: 100%;
+    }
+
+    #rating_modal .modal-header,
+    #rating_modal .modal-body,
+    #rating_modal .modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    #rating_modal .rating-row {
+        flex-wrap: wrap;
+    }
+}
+
+/* Rating Error Message */
+.rating-page .error-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    margin: 0 0 20px;
+    background: #fff0f0;
+    color: #d94d4d;
+    border: 1px solid #ffd6d6;
+    border-left: 4px solid #e05252;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    box-shadow: 0 2px 6px rgba(217, 77, 77, 0.05);
+}
+
+/* Error Icon */
+.rating-page .error-message::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background: #d94d4d;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
 
@@ -5798,13 +6088,28 @@ body {
     }
 
     .rating-item {
-        flex-direction: column;
-    }
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    width: 100%;
+    padding: 20px 0;
+    border-bottom: 1px solid #eeeeee;
+    box-sizing: border-box;
+}
 
-    .rating-item .book-cover {
-        width: 140px;
-        height: 180px;
-        flex: none;
+   .rating-item .book-cover {
+    width: 70px;
+    height: 95px;
+    min-width: 70px;
+    flex: 0 0 70px;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
     }
 }
 
