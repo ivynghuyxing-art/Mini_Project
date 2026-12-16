@@ -90,7 +90,7 @@ $book_guest_member = $stm->fetchAll();
         Login Now
     </a>
 
-    <h2 class="message-home-member">Top popular story book</h2>
+    <h2 class="message-home-header">Top popular story book</h2>
 
     <div class="box-card-book">
         <?php foreach ($book_guest_member as $book_look_details): ?>
@@ -109,10 +109,6 @@ $book_guest_member = $stm->fetchAll();
                     <label>Author</label>
                     <?= encode($book_look_details->author) ?>
                 </div>
-
-                <a href="/login/login.php" class="check-btn">
-                    View details
-                </a>
 
             </div>
         <?php endforeach; ?>

@@ -193,12 +193,13 @@ body {
     margin: 0 0 20px;
 }
 
-.message-home-member {
+.message-home-header{
     font-size: 26px;
     font-weight: 600;
     color: #333;
     margin-bottom: 18px;
 }
+
 .guest-login-message {
     font-size: 15px;
     color: #666;
