@@ -179,6 +179,8 @@ $title = 'Verify Email | Library Hub';
         </div>
         </main>
 
+        
+
 </body>
 
 </html>

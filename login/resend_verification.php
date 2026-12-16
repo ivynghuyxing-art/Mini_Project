@@ -241,7 +241,7 @@ if (is_post()) {
 
         temp('message', 'Unable to resend verification code. Please try again.');
 
-        redirect('/resend_verification.php');
+        redirect('resend_verification.php');
     }
 }
 
