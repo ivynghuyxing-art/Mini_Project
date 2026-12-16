@@ -4,7 +4,7 @@ include '../../_base.php';
 
 $_title = 'My Borrowing';
 auth(['member']);
-
+$message = temp('message');
 $book_id = (int)req('book_id');
 $_user = req('user_id');
 $_err = [];
@@ -59,8 +59,6 @@ if(is_post()){
                             WHERE book_id =? AND available_quantity > 0');
             $stm->execute([$book_id]);
 
-            $stm->execute([$book_id]);
-
             if ($stm->rowCount() === 0) {
                 throw new ErrorException("Sorry, the book out of stock");
             }
@@ -83,6 +81,11 @@ include '../../_head.php';
 <main class="main-content">
 
 <form method="post" enctype="multipart/form-data">
+    <?php if($message):?>
+        <div class= "success-message">
+            <?= encode($message) ?>
+        </div>
+    <?php endif;?>
     <div class="borrow-card-member">
         <label>Book details</label>
 
